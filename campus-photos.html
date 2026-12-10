@@ -1,48 +1,15 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Campus Photo Gallery | COM-FSM Student Life</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campus Photo Albums | COM-FSM Student Life</title>
 <style>
-:root{--navy:#102b46;--blue:#1769aa;--ink:#182433;--muted:#6b7785;--line:#e1e8ef;--bg:#f3f7fb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:var(--navy);color:#fff;padding:17px max(4%,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900}.brand strong{display:block;line-height:1.2}.brand small{color:#c5d6e5}
-a{color:var(--blue)}.back{color:#fff;text-decoration:none;border:1px solid #ffffff55;padding:8px 12px;border-radius:8px;font-weight:700}
-main{width:min(1180px,92%);margin:auto;padding:34px 0 50px}.intro{margin-bottom:22px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.intro h1{font-size:clamp(28px,4vw,40px);color:var(--navy);margin:5px 0}.intro p{color:var(--muted);margin:0}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.toolbar input,.toolbar select{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit}.toolbar input{flex:1;min-width:210px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.photo-card{display:block;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}.photo-card:hover{transform:translateY(-2px);box-shadow:0 9px 24px #102b4617}.photo-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#dbe6ef}.copy{padding:13px 14px}.copy strong{display:block;color:var(--navy);font-size:15px}.copy span{display:block;color:var(--muted);font-size:12px;margin-top:4px}.copy small{display:block;color:#8290a0;font-size:11px;margin-top:8px}.state{padding:35px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--muted);grid-column:1/-1}
-footer{text-align:center;color:#7b8794;padding:22px;font-size:11px}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){header{padding:13px 4%}.brand strong{font-size:13px}.grid{grid-template-columns:1fr;gap:12px}main{padding-top:24px}.photo-card img{aspect-ratio:16/10}}
-</style>
-</head>
-<body>
-<header><div class="brand"><div class="logo">SL</div><div><strong>COM-FSM STUDENT LIFE</strong><small>Campus Photo Gallery</small></div></div><a class="back" href="./">← Main Page</a></header>
-<main>
- <div class="intro"><div class="eyebrow">Life on Campus</div><h1>Campus Photo Gallery</h1><p>Browse recent photos and moments shared by the Student Life Office.</p></div>
- <div class="toolbar"><input id="search" type="search" placeholder="Search photos by title or caption" aria-label="Search photos"><select id="category" aria-label="Filter by category"><option value="">All categories</option><option>Student Activities</option><option>Sports &amp; Recreation</option><option>Workshops &amp; Leadership</option><option>Culture &amp; Community</option><option>Campus Life</option></select></div>
- <section class="grid" id="gallery" aria-live="polite"><div class="state">Loading recent photos…</div></section>
-</main>
-<footer>COM-FSM Student Life · National Campus</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-(()=>{
- const db=window.supabase.createClient("https://tahecyfdkpmiuzihcyrq.supabase.co","sb_publishable_pYxiLwSdA6MpsBTj0gWLjw_aqHxU-Fq");
- const host=document.getElementById("gallery"),search=document.getElementById("search"),category=document.getElementById("category");
- const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- let photos=[];
- function draw(){
-  const q=search.value.trim().toLowerCase(),cat=category.value;
-  const rows=photos.filter(p=>(!cat||p.category===cat)&&(!q||[p.title,p.caption,p.category].join(" ").toLowerCase().includes(q)));
-  host.innerHTML=rows.length?rows.map(p=>'<a class="photo-card" href="campus-photo.html?id='+encodeURIComponent(p.id)+'"><img loading="lazy" src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'"><div class="copy"><strong>'+esc(p.title)+'</strong><span>'+esc(p.caption||p.category||"Campus Highlights")+'</span><small>'+esc(p.category||"Campus Life")+' · '+new Date(p.created_at).toLocaleDateString()+'</small></div></a>').join(""):'<div class="state">No photos match your search. Please try another keyword or category.</div>';
- }
- search.addEventListener("input",draw);category.addEventListener("change",draw);
- async function load(){
-  const {data,error}=await db.from("student_life_photos").select("id,title,caption,category,image_url,created_at").eq("is_published",true).order("created_at",{ascending:false});
-  if(error){host.innerHTML='<div class="state">Unable to load campus photos right now. Please try again later.</div>';return;}
-  photos=data||[];if(!photos.length){host.innerHTML='<div class="state">No public photos have been posted yet. Please check back soon.</div>';return;}draw();
- }
- load();
-})();
-</script>
-</body></html>
+:root{--navy:#102b46;--blue:#1769aa;--ink:#182433;--muted:#6b7785;--line:#e1e8ef;--bg:#f3f7fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}header{background:var(--navy);color:#fff;padding:17px max(4%,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900}.brand strong{display:block;line-height:1.2}.brand small{color:#c5d6e5}.back{color:#fff;text-decoration:none;border:1px solid #ffffff55;padding:8px 12px;border-radius:8px;font-weight:700}main{width:min(1180px,92%);margin:auto;padding:34px 0 50px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.intro h1{font-size:clamp(28px,4vw,40px);color:var(--navy);margin:5px 0}.intro p{color:var(--muted);margin:0}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.toolbar input,.toolbar select{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit}.toolbar input{flex:1;min-width:210px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.album{display:block;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}.album:hover{transform:translateY(-2px);box-shadow:0 9px 24px #102b4617}.cover{position:relative}.cover img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#dbe6ef}.count{position:absolute;right:10px;bottom:10px;padding:5px 9px;border-radius:20px;background:#071d32cc;color:#fff;font-size:11px;font-weight:700}.copy{padding:13px 14px}.copy strong{display:block;color:var(--navy);font-size:15px}.copy span{display:block;color:var(--muted);font-size:12px;margin-top:4px}.copy small{display:block;color:#8290a0;font-size:11px;margin-top:8px}.state{padding:35px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--muted);grid-column:1/-1}footer{text-align:center;color:#7b8794;padding:22px;font-size:11px}@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){header{padding:13px 4%}.brand strong{font-size:13px}.grid{grid-template-columns:1fr;gap:12px}main{padding-top:24px}.cover img{aspect-ratio:16/10}}
+</style></head>
+<body><header><div class="brand"><div class="logo">SL</div><div><strong>COM-FSM STUDENT LIFE</strong><small>Campus Photo Albums</small></div></div><a class="back" href="./">← Main Page</a></header>
+<main><div class="intro"><div class="eyebrow">Life on Campus</div><h1>Campus Photo Albums</h1><p>Each album brings together all photos from one topic under its category. Open an album to view its slideshow.</p></div>
+<div class="toolbar"><input id="search" type="search" placeholder="Search album topics" aria-label="Search albums"><select id="category" aria-label="Filter by category"><option value="">All categories</option><option>Student Activities</option><option>Sports &amp; Recreation</option><option>Workshops &amp; Leadership</option><option>Culture &amp; Community</option><option>Campus Life</option></select></div>
+<section class="grid" id="gallery" aria-live="polite"><div class="state">Loading photo albums…</div></section></main><footer>COM-FSM Student Life · National Campus</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+(()=>{const db=window.supabase.createClient("https://tahecyfdkpmiuzihcyrq.supabase.co","sb_publishable_pYxiLwSdA6MpsBTj0gWLjw_aqHxU-Fq"),host=document.getElementById("gallery"),search=document.getElementById("search"),category=document.getElementById("category");const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));let albums=[];
+function draw(){const q=search.value.trim().toLowerCase(),cat=category.value;const rows=albums.filter(a=>(!cat||a.category===cat)&&(!q||(a.title+" "+a.category+" "+(a.caption||"")).toLowerCase().includes(q)));host.innerHTML=rows.length?rows.map(a=>'<a class="album" href="campus-photo.html?category='+encodeURIComponent(a.category)+'&amp;topic='+encodeURIComponent(a.title)+'"><div class="cover"><img loading="lazy" src="'+esc(a.cover)+'" alt="'+esc(a.title)+'"><span class="count">'+a.photos.length+' photo'+(a.photos.length===1?"":"s")+'</span></div><div class="copy"><strong>'+esc(a.title)+'</strong><span>'+esc(a.caption||a.category)+'</span><small>'+esc(a.category)+' · Updated '+new Date(a.latest).toLocaleDateString()+'</small></div></a>').join(""):'<div class="state">No albums match your search. Please try another topic or category.</div>'}
+search.addEventListener("input",draw);category.addEventListener("change",draw);
+async function load(){const {data,error}=await db.from("student_life_photos").select("id,title,caption,category,image_url,created_at").eq("is_published",true).order("created_at",{ascending:false});if(error){host.innerHTML='<div class="state">Unable to load photo albums right now. Please try again later.</div>';return;}const map=new Map();(data||[]).forEach(p=>{const key=p.category+"::"+p.title;if(!map.has(key))map.set(key,{title:p.title,category:p.category,caption:p.caption,cover:p.image_url,latest:p.created_at,photos:[]});const a=map.get(key);a.photos.push(p);if(new Date(p.created_at)>new Date(a.latest)){a.latest=p.created_at;a.cover=p.image_url;}});albums=Array.from(map.values());if(!albums.length){host.innerHTML='<div class="state">No public photo albums have been posted yet. Please check back soon.</div>';return;}draw();}load();})();
+</script></body></html>
