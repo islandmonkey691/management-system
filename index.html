@@ -110,5 +110,7 @@ h1 span{color:var(--gold)}
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) restart();
 })();
 </script>
-</body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script><script src="assets/supabase-client.js"></script><script>
+(async()=>{try{const db=window.studentLifeSupabase;if(!db)return;const {data}=await db.from('student_life_photos').select('image_url,display_order').eq('is_published',true).eq('show_on_main_banner',true).order('display_order').limit(8);if(data?.length){const holder=document.querySelector('.hero-slides');if(holder){holder.innerHTML=data.map((p,i)=>'<div class="hero-slide '+(i===0?'active':'')+'" style="background-image:url(&quot;'+String(p.image_url).replace(/&/g,'&amp;').replace(/&quot;/g,'')+'&quot;)"></div>').join('');const slides=[...holder.querySelectorAll('.hero-slide')];const dots=document.getElementById('slide-dots');if(dots){dots.innerHTML=slides.map((_,i)=>'<button class="slide-dot '+(i===0?'active':'')+'" type="button" aria-label="Show photo '+(i+1)+'"></button>').join('');const controls=[...dots.querySelectorAll('button')];let n=0;const show=i=>{n=(i+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('active',j===n));controls.forEach((d,j)=>d.classList.toggle('active',j===n))};controls.forEach((d,i)=>d.addEventListener('click',()=>show(i)));document.getElementById('slide-prev')?.addEventListener('click',()=>show(n-1));document.getElementById('slide-next')?.addEventListener('click',()=>show(n+1));if(slides.length>1)setInterval(()=>show(n+1),6500)}}}}catch(e){console.error(e)}})();
+</script></body>
 </html>
