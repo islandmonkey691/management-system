@@ -13,7 +13,7 @@
 :root{--navy:#082d49;--blue:#126da7;--ink:#183b56;--muted:#637f94;--pale:#f2f8fd;--line:#d8eaf7}
 *{box-sizing:border-box}body{margin:0;background:var(--pale);color:var(--ink);font-family:'DM Sans',sans-serif}
 header{min-height:70px;background:#e7f3ff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px max(18px,calc((100% - 1160px)/2));gap:14px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#155b91;font-weight:900}.mark{width:38px;height:38px;border-radius:12px;background:#126da7;color:white;display:grid;place-items:center}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#155b91;font-weight:900}.mark{width:42px;height:42px;flex:0 0 42px;object-fit:contain}
 .header-actions{display:flex;align-items:center;gap:10px}.user-label{font-size:12px;color:#426985;font-weight:700}
 .navlink,button{font-size:12px;font-weight:800;text-decoration:none;color:#155b91;background:#dff0ff;padding:10px 14px;border-radius:999px;border:0;cursor:pointer}
 main{max-width:1160px;margin:0 auto;padding:38px 22px 70px}
@@ -42,7 +42,7 @@ footer{text-align:center;padding:23px 15px;color:#648198;font-size:12px;backgrou
 </head>
 <body>
 <header>
-<a class="brand" href="index.html"><span class="mark">SL</span><span>COM-FSM | Student Life</span></a>
+<a class="brand" href="index.html"><img class="mark" src="assets/comfsm-seal.svg" alt="COM-FSM official seal"><span>COM-FSM | Student Life</span></a>
 <div class="header-actions"><span class="user-label" id="admin-label">Checking administrator…</span><button id="signout-button" type="button">SIGN OUT</button></div>
 </header>
 <main id="workspace" class="hidden">
