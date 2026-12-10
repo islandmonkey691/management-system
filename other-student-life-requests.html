@@ -11,15 +11,31 @@
 <div class="field"><label>Organization (if applicable)</label><input name="Organization"></div>
 <div class="field"><label>Date needed (if applicable)</label><input name="Date needed" type="date"></div>
 <div class="field full"><label>Describe your request <span class="required">*</span></label><textarea name="Request details" required></textarea></div>
-<div class="field full"><label>Additional notes</label><textarea name="Additional notes"></textarea></div></div><button class="submit" type="submit">PREPARE OTHER REQUEST →</button></form></section></section></main><footer>COM-FSM | Student Life · Student Life Office</footer><script>
-document.querySelectorAll('form[data-subject]').forEach(form=>form.addEventListener('submit',event=>{
+<div class="field full"><label>Additional notes</label><textarea name="Additional notes"></textarea></div></div><button class="submit" type="submit">PREPARE OTHER REQUEST →</button></form></section></section></main><footer>COM-FSM | Student Life · Student Life Office</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script><script src="assets/supabase-client.js"></script><script>
+const db=window.studentLifeSupabase;
+document.querySelectorAll('form[data-subject]').forEach(form=>form.addEventListener('submit',async event=>{
  event.preventDefault();
  if(!form.reportValidity())return;
- const data=new FormData(form);
- const lines=[];
- for(const [key,value] of data.entries())lines.push(key+': '+value);
- const subject=form.dataset.subject;
- const body='COM-FSM Student Life Request\n\n'+lines.join('\n')+'\n\nPlease review this request. Supporting documents may be attached before sending.';
- window.location.href='mailto:stepmara@comfsm.edu.fm?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ const button=form.querySelector('button[type="submit"],button.submit');
+ const original=button.textContent;button.disabled=true;button.textContent='SUBMITTING REQUEST…';
+ try{
+  if(!db)throw new Error('The request service is unavailable. Please reload and try again.');
+  const values=Object.fromEntries(new FormData(form).entries());
+  const name=String(values["Name"]||'').trim();
+  const email=String(values["Email"]||'').trim();
+  const reference='SL-'+new Date().toISOString().slice(0,10).replaceAll('-','')+'-'+crypto.randomUUID().slice(0,6).toUpperCase();
+  const {data,error}=await db.from('public_service_requests').insert({
+   reference_no:reference,
+   request_type:"other_request",
+   submitter_name:name,
+   submitter_email:email,
+   request_data:{form_type:"Other Student Life Request",...values}
+  }).select('reference_no').single();
+  if(error)throw error;
+  form.innerHTML='<div style="padding:22px;border:1px solid #cce9d4;background:#effaf3;color:#28633c;border-radius:13px"><h3 style="margin:0 0 9px">Request submitted successfully</h3><p>Your request has been received by the COM-FSM Student Life Office.</p><p><strong>Reference number: '+data.reference_no+'</strong></p><p>Keep this reference number for your records. Student Life will review the submission.</p></div>';
+ }catch(error){
+  const note=document.createElement('div');note.className='note';note.style.color='#a63d3d';note.textContent='Your request was not submitted: '+(error.message||'Please try again.');form.appendChild(note);
+  button.disabled=false;button.textContent=original;
+ }
 }));
 </script></body></html>
