@@ -207,7 +207,9 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
 (()=>{
  const SUPABASE_URL="https://tahecyfdkpmiuzihcyrq.supabase.co";
  const SUPABASE_KEY="sb_publishable_pYxiLwSdA6MpsBTj0gWLjw_aqHxU-Fq";
- const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);\n  // Share one Supabase client so staff authentication and request loading use the exact same session.\n  window.studentLifeSupabase=client;
+ const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  // Share one Supabase client so staff authentication and request loading use the exact same session.
+  window.studentLifeSupabase=client;
  const el=id=>document.getElementById(id);
  const msg=(text)=>{el("authMessage").textContent=text;el("authMessage").classList.add("show")};
  const setTab=(register)=>{
