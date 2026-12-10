@@ -40,6 +40,24 @@
 @media(max-width:620px){.public-header{padding:13px 4%}.public-brand strong{font-size:13px}.public-logo{width:42px;height:42px}.public-header-actions>span{display:none}.public-header-actions button{padding:8px 10px;font-size:12px}.public-main{width:92%;padding:18px 0 24px}.public-hero{min-height:300px;border-radius:15px;padding:24px;background-position:58% center;margin-bottom:22px}.public-hero:before{background:linear-gradient(90deg,#0b2238ed 0%,#102b46c9 72%,#102b4666 100%)}.public-hero h1{font-size:32px}.public-content-grid{gap:14px}.request-panel,.public-info-panel{padding:17px}.request-options{grid-template-columns:1fr}.request-option{padding:14px}.public-side-stack{grid-template-columns:1fr}.track-row button{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){.request-option{transition:none;scroll-behavior:auto}}
 
+
+/* Campus Highlights homepage slideshow */
+.campus-slideshow{position:relative;min-height:300px;border-radius:15px;overflow:hidden;background:#102b46;display:grid;place-items:center}
+.campus-slide{position:absolute;inset:0;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.campus-slide.active{opacity:1;pointer-events:auto}
+.campus-slide img{width:100%;height:clamp(250px,38vw,440px);display:block;object-fit:cover}
+.campus-slide:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#071d31d9)}
+.campus-slide-caption{position:absolute;z-index:1;left:24px;right:24px;bottom:55px;color:#fff}
+.campus-slide-caption strong{display:block;font-size:clamp(17px,2.5vw,25px)}
+.campus-slide-caption span{display:block;color:#e1edf6;font-size:13px;margin-top:4px}
+.campus-slide-controls{position:absolute;z-index:3;right:15px;bottom:13px;display:flex;align-items:center;gap:12px;color:#fff;font-size:12px}
+.campus-slide-controls button{width:34px;height:34px;border:1px solid #ffffff88;border-radius:50%;background:#102b46b8;color:#fff;font-size:23px;line-height:1;cursor:pointer}
+.campus-slide-placeholder{min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#fff;text-align:center;padding:25px}
+.campus-slide-placeholder span{font-size:35px}.campus-slide-placeholder small{color:#d5e4f0}
+.campus-slideshow-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 2px 0;color:#718096;font-size:12px}
+.campus-slideshow-footer a{color:#1769aa;font-weight:750;text-decoration:none}
+@media(max-width:620px){.campus-slideshow{min-height:250px}.campus-slide img{height:280px}.campus-slide-caption{left:15px;right:15px;bottom:58px}.campus-slideshow-footer{display:block}.campus-slideshow-footer a{display:inline-block;margin-top:5px}}
+
 /* Public campus content and staff publishing tools */
 .public-page{background:linear-gradient(180deg,#f1f7fc 0%,#f7fafc 45%,#eef5fa 100%)}
 .public-hero{min-height:360px;background-image:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=88');border:1px solid #d9e8f4}
@@ -90,13 +108,12 @@
 <section class="public-hero" aria-label="Student Life welcome banner"><div class="public-hero-content"><div class="public-kicker">COM-FSM · NATIONAL CAMPUS</div><h1>Your Campus.<br>Your Community.</h1><p>Find Student Life services, submit requests, and stay connected with opportunities and support across campus.</p><a class="hero-cta" href="#studentServices">Explore Student Life Services&nbsp; ↓</a></div></section>
 
 <section class="public-highlights" aria-labelledby="highlightsHeading">
- <div class="public-highlights-head"><div><h2 id="highlightsHeading">Campus Highlights</h2><p>Photos and moments from our Student Life community.</p></div><span class="pill">Life on Campus</span></div>
- <div class="public-photo-grid" id="publicPhotoGrid">
-  <article class="public-photo-card"><img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=80" alt="Students on campus"><div class="public-photo-copy"><strong>Student Activities</strong><span>Campus life and student engagement</span></div></article>
-  <article class="public-photo-card"><img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=700&q=80" alt="Sports and recreation"><div class="public-photo-copy"><strong>Sports &amp; Recreation</strong><span>Building teamwork and school spirit</span></div></article>
-  <article class="public-photo-card"><img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=700&q=80" alt="Student workshop"><div class="public-photo-copy"><strong>Workshops &amp; Leadership</strong><span>Learning and growing together</span></div></article>
-  <article class="public-photo-card"><img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=700&q=80" alt="Community event"><div class="public-photo-copy"><strong>Culture &amp; Community</strong><span>Celebrating our island community</span></div></article>
+ <div class="public-highlights-head"><div><h2 id="highlightsHeading">Campus Highlights</h2><p>Recent moments from our Student Life community.</p></div><a class="text-action" href="campus-highlights.html">Explore all photos →</a></div>
+ <div class="campus-slideshow" id="publicPhotoGrid" aria-live="polite">
+  <div class="campus-slide-placeholder"><span>📸</span><strong>Campus moments will appear here</strong><small>Check back for the latest Student Life photos.</small></div>
+  <div class="campus-slide-controls"><button type="button" id="campusSlidePrev" aria-label="Previous photo">‹</button><span id="campusSlideCount">0 / 0</span><button type="button" id="campusSlideNext" aria-label="Next photo">›</button></div>
  </div>
+ <div class="campus-slideshow-footer"><span>Latest photos from COM-FSM Student Life</span><a href="campus-highlights.html">View the full photo gallery</a></div>
 </section>
 <div class="public-content-grid">
 <div>
@@ -452,7 +469,17 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
    db.from("student_life_announcements").select("id,title,body,category,image_url,publish_at").eq("is_published",true).lte("publish_at",new Date().toISOString()).or("expires_at.is.null,expires_at.gt."+new Date().toISOString()).order("publish_at",{ascending:false}).limit(6)
   ]);
   const photoHost=$("publicPhotoGrid");
-  if(photoHost&&!photos.error&&photos.data?.length){photoHost.innerHTML=photos.data.map(p=>'<article class="public-photo-card"><img loading="lazy" src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'"><div class="public-photo-copy"><strong>'+esc(p.title)+'</strong><span>'+esc(p.caption||p.category)+'</span></div></article>').join("");}
+  if(photoHost&&!photos.error){
+   const items=photos.data||[];
+   if(items.length){
+    let active=0;
+    const render=()=>{photoHost.querySelectorAll(".campus-slide").forEach((node,i)=>node.classList.toggle("active",i===active));const count=$("campusSlideCount");if(count)count.textContent=(active+1)+" / "+items.length;};
+    photoHost.innerHTML=items.map((p,i)=>'<article class="campus-slide '+(i===0?"active":"")+'"><img loading="'+(i===0?"eager":"lazy")+'" src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'"><div class="campus-slide-caption"><strong>'+esc(p.title)+'</strong><span>'+esc(p.caption||p.category||"Campus Highlights")+'</span></div></article>').join("")+'<div class="campus-slide-controls"><button type="button" id="campusSlidePrev" aria-label="Previous photo">‹</button><span id="campusSlideCount">1 / '+items.length+'</span><button type="button" id="campusSlideNext" aria-label="Next photo">›</button></div>';
+    $("campusSlidePrev")?.addEventListener("click",()=>{active=(active-1+items.length)%items.length;render();});
+    $("campusSlideNext")?.addEventListener("click",()=>{active=(active+1)%items.length;render();});
+    if(items.length>1)window.setInterval(()=>{active=(active+1)%items.length;render();},5500);
+   }else photoHost.innerHTML='<div class="campus-slide-placeholder"><span>📸</span><strong>No published photos yet</strong><small>New Student Life photos will appear here.</small></div><div class="campus-slide-controls"><span>0 / 0</span></div>';
+  }
   const annHost=$("publicAnnouncements");
   if(annHost&&!announcements.error){annHost.innerHTML=announcements.data?.length?announcements.data.map(a=>'<article class="public-announcement-card"><div class="announcement-meta"><span class="announcement-tag '+(a.category==="Urgent Notice"?"urgent":"")+'">'+esc(a.category)+'</span><span style="font-size:10px;color:#7b8794">'+new Date(a.publish_at).toLocaleDateString()+'</span></div><strong>'+esc(a.title)+'</strong><p>'+esc(a.body)+'</p>'+(a.image_url?'<img loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'">':'')+'</article>').join(""):'<div class="announcement-item"><strong>No new announcements</strong><span>Please check back for Student Life updates.</span></div>';}
  }
