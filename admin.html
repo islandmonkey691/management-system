@@ -77,11 +77,11 @@ function setBusy(busy) {
 
 async function verifyAdministrator(user) {
   if (!user?.id) throw new Error('Your sign-in did not return a valid user session.');
-  const { data: profile, error } = await supabase
+  const { data: profile, error } = await withTimeout(supabase
     .from('staff_profiles')
     .select('role,is_active,approval_status')
     .eq('id', user.id)
-    .maybeSingle();
+    .maybeSingle(), 'Administrator profile verification');
 
   if (error) {
     throw new Error('Your password was accepted, but Student Life could not verify your administrator profile: ' + error.message);
