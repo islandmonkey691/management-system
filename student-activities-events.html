@@ -19,7 +19,7 @@
   document.querySelectorAll('.category-section').forEach(section=>{const heading=section.querySelector('h2');const track=section.querySelector('.gallery-track');if(!heading||!track)return;const categories=groups[heading.textContent.trim()]||[];const items=(photos||[]).filter(p=>categories.includes(p.category));if(!items.length){track.innerHTML='<div class="note">Photos for this category will appear here when published by the Student Life Office.</div>';return}track.innerHTML=items.map(p=>'<article class="gallery-item"><div class="gallery-photo" style="height:190px;padding:0"><img src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div><div class="gallery-caption"><strong>'+esc(p.title)+'</strong><span>'+esc(p.caption||p.category)+'</span></div></article>').join('')});
  }catch(e){console.error('Student Life public content failed to load',e)}
 })();
-</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script><script src="assets/supabase-client.js"></script><script>
+</script><script>
 (async()=>{
  const target=document.getElementById('published-activities');if(!target)return;
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
