@@ -65,9 +65,9 @@
 </div>
 <p class="office-sign-note"><b>Eligibility:</b> Only recognized student club and organization officers may submit Student Activity &amp; Funding Requests. General members and other students should contact their club or organization officers.
 <br><br><b>Office use only:</b> The signature, endorsement, noted-by, confirmed-and-verified, and approval sections are not completed by the student. They will be completed by the Student Life Office and relevant college officials.</p>
-<div class="form-actions"><button class="btn" type="submit">Prepare Request &amp; Print Copy</button></div>
+<div id="submissionMessage" class="office-sign-note" role="status" aria-live="polite" hidden></div><div class="form-actions"><button class="btn" id="submitActivityRequest" type="submit">Submit Request for Review</button></div>
 </form>
-<div id="requestPrint" class="print-copy" hidden></div>
+
 </div>
 </section>
 <p class="public-note">Please select the request type that best matches your needs. Official request forms and submission instructions will appear here as they are finalized.</p>
@@ -81,6 +81,7 @@
  <div class="navlabel">Workspace</div>
  <nav class="nav" id="nav">
   <button class="active" data-view="dashboard"><span>▦</span>Dashboard</button>
+  <button data-view="requests"><span>▤</span>Online Requests</button>
   <button data-view="activities"><span>◷</span>Activity Management</button>
   <button data-view="outgoing"><span>↗</span>Outgoing Correspondence</button>
   <button data-view="incoming"><span>↙</span>Incoming Correspondence</button>
@@ -116,6 +117,7 @@
    </div>
    <div class="notice"><b>Preview mode:</b> This is the first dashboard interface. Entries added here stay only in this browser temporarily. Staff authentication, secure database storage, file uploads, and official reporting are not connected yet. Do not enter confidential or real student/staff information.</div>
   </section>
+  <section class="view" id="requests"><div class="heading"><div><h1>Online Student Activity Requests</h1><p>Review submissions and open uploaded supporting documents.</p></div><button class="btn secondary" id="refreshRequests">Refresh</button></div><div class="panel"><div id="onlineRequestList" class="empty">Sign in with an authorized staff account to load submissions.</div></div></section>
   <section class="view" id="activities"><div class="heading"><div><h1>Activity Management</h1><p>Track Student Life programs, events, organizations, and outcomes.</p></div><button class="btn" data-kind="Activity">＋ New Activity</button></div><div class="panel"><h2>Activity Records</h2><div class="sub">Preview records created during this session.</div><div id="activityList" class="empty">No activity records yet.</div></div></section>
   <section class="view" id="outgoing"><div class="heading"><div><h1>Outgoing Correspondence</h1><p>Track letters, requests, recipients, and responses.</p></div><button class="btn" data-kind="Outgoing">＋ New Outgoing</button></div><div class="panel" id="outList" class="empty">No outgoing records yet.</div></section>
   <section class="view" id="incoming"><div class="heading"><div><h1>Incoming Correspondence</h1><p>Register received documents and assign action.</p></div><button class="btn" data-kind="Incoming">＋ Record Received</button></div><div class="panel" id="inList">No incoming records yet.</div></section>
@@ -163,31 +165,6 @@ document.querySelectorAll("[data-request]").forEach(button=>button.addEventListe
 }));
 $("participantRosterFile").addEventListener("change",e=>{const f=e.target.files[0];$("rosterFileName").textContent=f?f.name+" ("+(f.size/1024/1024).toFixed(2)+" MB)":"No file selected.";});
 $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("proFormaFileName").textContent=f?f.name+" ("+(f.size/1024/1024).toFixed(2)+" MB)":"No file selected.";});
-$("activityRequestForm").addEventListener("submit",e=>{
- e.preventDefault();
- const form=e.currentTarget;
- const data=new FormData(form);
- const rosterFile=data.get("participant_roster_file");
- if(!rosterFile || !rosterFile.name){alert("Please upload the complete participant roster.");return;}
- if(rosterFile.size>10*1024*1024){alert("The participant roster file must be 10 MB or smaller.");return;}
- const proFormaFile=data.get("pro_forma_file");
- if(proFormaFile && proFormaFile.name && proFormaFile.size>10*1024*1024){alert("The pro forma file must be 10 MB or smaller.");return;}
- const labels={
- requester_name:"Requester Full Name",email_address:"Email Address (Requester / Student)",student_id:"Student ID Number",officer_position:"Officer Position / Title",organization:"Name of Recognized Student Organization",organization_type:"Type of Student Organization",request_date:"Date of request",
- activity_description:"Description of the Activity",activity_date:"Date of Activity",activity_time:"Time of Activity",participants:"Anticipated number of participants",
- participant_roster_file:"Uploaded participant roster file",pro_forma_file:"Uploaded pro forma / supporting cost estimate",outcomes:"Intended Outcome(s) of the Activity",benchmarks:"Benchmark(s) for Success",
- assessment:"Type of Assessment (including instrumentation)",funding_details:"Total Fund Assistance Requested",other_assistance:"Other types of assistance requested"
- };
- const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
- let html='<h2>COLLEGE OF MICRONESIA-FSM</h2><h3>DEPARTMENT OF STUDENT SERVICES</h3><h3>STUDENT ACTIVITY &amp; FUNDING REQUEST</h3><p style="text-align:center"><b>DUE TWO WEEKS BEFORE YOUR EVENT IS SCHEDULED TO TAKE PLACE!</b></p>';
- for(const [key,label] of Object.entries(labels)) html+='<div class="print-field"><b>'+esc(label)+':</b><br>'+esc(data.get(key)||"—")+'</div>';
- html+='<div class="print-field"><b>Officer eligibility confirmation:</b><br>'+esc(data.get("officer_confirmation") ? "Confirmed — requester states they are an officially recognized club/organization officer." : "Not confirmed")+'</div>';
- html+='<h3>OFFICE USE ONLY — SIGNATURES &amp; APPROVALS</h3><p>To be completed by the Student Life Office and relevant college officials.</p><div class="signature-grid">';
- const signers=["Requested by — Student Officer Signature over Printed Name / Position Title","Noted by — Advisor Signature over Printed Name / Date","Confirmed &amp; Verified by — Director of Student Life / Date","Endorsed by — Lorenzo Rull, Dining Hall Manager / Date","Endorsed by — Marlou Gorospe, Residence Hall Coordinator / Date","Endorsed by — Juan Santos, MITC Director / Date","Endorsed by — Francisco Mendiola, Director of Maintenance / Date","Endorsed by — Loatis Seneres, Sports &amp; Recreation / Date","Endorsed by — Terry Marcus, Security in Charge / Date","Approved by — Joey Oducado, VP for Enrollment Management and Student Services / Date"];
- signers.forEach(s=>html+='<div class="signature">'+s+'<br><br>________________________________________</div>');
- html+='</div><p style="margin-top:24px;font-size:10px">Student Life Office copy · Generated from the online request.</p><button type="button" onclick="window.print()">Print / Save PDF</button>';
- $("requestPrint").innerHTML=html;$("requestPrint").hidden=false;$("requestPrint").scrollIntoView({behavior:"smooth",block:"start"});
-});
 
 </script>
 
@@ -277,6 +254,54 @@ $("activityRequestForm").addEventListener("submit",e=>{
   const notice=document.querySelector(".notice");if(notice)notice.textContent="Staff access verified. Dashboard records are currently in preview mode and are not yet connected to live database storage.";
  });
  client.auth.getSession().then(async({data})=>{if(data.session){await client.auth.signOut()}});
+})();
+</script>
+
+
+<script>
+(()=>{
+ const URL="https://tahecyfdkpmiuzihcyrq.supabase.co",KEY="sb_publishable_pYxiLwSdA6MpsBTj0gWLjw_aqHxU-Fq";
+ const db=window.supabase.createClient(URL,KEY),$=id=>document.getElementById(id);
+ const form=$("activityRequestForm"),message=$("submissionMessage"),submit=$("submitActivityRequest"),list=$("onlineRequestList");
+ const safeName=f=>(f.name.split(/[\\/]/).pop()||"attachment").replace(/[^a-zA-Z0-9._-]/g,"_").slice(-100);
+ const show=(t,ok=false)=>{message.hidden=false;message.textContent=t;message.style.background=ok?"#edf8f2":"#fff8e9";message.style.color=ok?"#17613f":"#79500e";};
+ $("participantRosterFile").addEventListener("change",e=>{const f=e.target.files[0];$("rosterFileName").textContent=f?f.name+" ("+(f.size/1048576).toFixed(2)+" MB)":"No file selected.";});
+ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("proFormaFileName").textContent=f?f.name+" ("+(f.size/1048576).toFixed(2)+" MB)":"No file selected.";});
+ form.addEventListener("submit",async e=>{
+  e.preventDefault();if(!form.reportValidity())return;
+  const fd=new FormData(form),roster=fd.get("participant_roster_file"),pro=fd.get("pro_forma_file");
+  if(!roster||!roster.name)return show("Please upload the complete participant roster.");
+  if(roster.size>10485760||(pro&&pro.name&&pro.size>10485760))return show("Each attachment must be 10 MB or smaller.");
+  submit.disabled=true;submit.textContent="Submitting…";show("Uploading attachments and submitting your request. Please keep this page open.");
+  const requestId=crypto.randomUUID(),bucket=db.storage.from("student-life-documents");
+  const upload=async(file,kind)=>{if(!file||!file.name)return null;const path="public-intake/"+requestId+"/"+kind+"-"+safeName(file);const {error}=await bucket.upload(path,file,{contentType:file.type||"application/octet-stream",upsert:false});if(error)throw error;return path;};
+  try{
+   const rosterPath=await upload(roster,"roster"),proPath=await upload(pro,"pro-forma"),payload={};
+   for(const [k,v] of fd.entries()){if(k!=="participant_roster_file"&&k!=="pro_forma_file")payload[k]=v;}
+   payload.participant_roster_filename=roster.name;payload.pro_forma_filename=pro&&pro.name?pro.name:null;payload.campus="National Campus";
+   const {data,error}=await db.from("student_activity_requests").insert({request_data:payload,roster_path:rosterPath,pro_forma_path:proPath,status:"Submitted"}).select("reference_no").single();
+   if(error)throw error;
+   show("Your request has been submitted successfully. Reference number: "+data.reference_no+". Student Life will review your submission. If approved, please visit the Student Life Office for the printed form and office routing signatures.",true);
+   form.reset();$("rosterFileName").textContent="No file selected.";$("proFormaFileName").textContent="No file selected.";
+  }catch(err){console.error(err);show("We could not submit your request. Please try again or contact the Student Life Office. "+(err.message||""));}
+  finally{submit.disabled=false;submit.textContent="Submit Request for Review";}
+ });
+ const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+ async function loadRequests(){
+  list.textContent="Loading submissions…";
+  const {data:{session}}=await db.auth.getSession();if(!session){list.textContent="Sign in with an authorized staff account to load submissions.";return;}
+  const {data,error}=await db.from("student_activity_requests").select("*").order("submitted_at",{ascending:false});
+  if(error){list.textContent="Unable to load requests: "+error.message;return;}
+  if(!data.length){list.textContent="No online requests have been submitted yet.";return;}
+  list.innerHTML=data.map(r=>{const d=r.request_data||{};return '<article style="border-bottom:1px solid #e5eaf0;padding:16px 0"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><strong>'+esc(r.reference_no)+'</strong><span class="pill">'+esc(r.status)+'</span></div><p style="margin:7px 0"><b>'+esc(d.organization||"Organization not provided")+'</b> · '+esc(d.requester_name||"")+' · '+esc(d.email_address||"")+'</p><p style="margin:5px 0;color:#6b7785;font-size:12px">Activity: '+esc(d.activity_date||"—")+' · Submitted: '+esc(new Date(r.submitted_at).toLocaleString())+'</p><p style="margin:5px 0;font-size:12px">Funding requested: '+esc(d.funding_details||"—")+'</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn secondary" data-file="'+esc(r.roster_path)+'">Open roster</button>'+(r.pro_forma_path?'<button class="btn secondary" data-file="'+esc(r.pro_forma_path)+'">Open pro forma</button>':'')+(r.status!=="Approved"&&r.status!=="Rejected"&&session.user.app_metadata?.role==="admin"?'<button class="btn" data-review="'+r.id+'" data-status="Approved">Approve</button><button class="btn secondary" data-review="'+r.id+'" data-status="Rejected">Reject</button>':'')+'</div></article>';}).join("");
+ }
+ list.addEventListener("click",async e=>{
+  const file=e.target.closest("button[data-file]");if(file){const {data,error}=await db.storage.from("student-life-documents").createSignedUrl(file.dataset.file,300);if(error){alert("Unable to open file: "+error.message);return;}window.open(data.signedUrl,"_blank","noopener");return;}
+  const b=e.target.closest("button[data-review]");if(b){b.disabled=true;const {data:{user}}=await db.auth.getUser();const {error}=await db.from("student_activity_requests").update({status:b.dataset.status,reviewed_at:new Date().toISOString(),reviewed_by:user.id}).eq("id",b.dataset.review);if(error){alert("Could not update request: "+error.message);b.disabled=false;return;}await loadRequests();}
+ });
+ $("refreshRequests").addEventListener("click",loadRequests);
+ db.auth.onAuthStateChange((event,session)=>{if(session)setTimeout(loadRequests,0);});
+ document.querySelectorAll(".nav button[data-view]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.view==="requests")loadRequests();}));
 })();
 </script>
 
