@@ -46,7 +46,7 @@
 @media(prefers-reduced-motion:reduce){.request-option{transition:none;scroll-behavior:auto}}
 
 /* Campus Highlights slideshow */
-.campus-slideshow{position:relative;min-height:290px;border-radius:15px;overflow:hidden;background:#102b46;display:grid;place-items:center}
+.campus-category-slides{display:grid;grid-template-columns:1fr;gap:18px}.campus-category-block{min-width:0}.campus-category-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;color:#103653;font-size:15px;font-weight:800}.campus-category-title small{font-size:11px;font-weight:600;color:#718096}.campus-category-block .campus-slideshow{position:relative;min-height:290px;border-radius:15px;overflow:hidden;background:#102b46;display:grid;place-items:center}
 .campus-slide{position:relative;display:block;width:100%;min-height:290px;color:#fff;text-decoration:none;background:#102b46}
 .campus-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82}
 .campus-slide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071d32d9,#071d3240 85%)}
@@ -60,7 +60,7 @@
 .campus-gallery-link{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;color:#718096;font-size:12px}
 .campus-gallery-link a{color:#1769aa;font-weight:800;text-decoration:none}
 .campus-gallery-link a:hover{text-decoration:underline}
-@media(max-width:620px){.campus-slideshow,.campus-slide{min-height:235px}.campus-gallery-link{align-items:flex-start;flex-direction:column}}
+@media(max-width:620px){.campus-category-block .campus-slideshow,.campus-slide{min-height:235px}.campus-gallery-link{align-items:flex-start;flex-direction:column}}
 /* Public campus content and staff publishing tools */
 .public-page{background:linear-gradient(180deg,#f1f7fc 0%,#f7fafc 45%,#eef5fa 100%)}
 .public-hero{min-height:360px;background-image:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=88');border:1px solid #d9e8f4}
@@ -112,8 +112,8 @@
 
 <section class="public-highlights" aria-labelledby="highlightsHeading">
  <div class="public-highlights-head"><div><h2 id="highlightsHeading">Campus Highlights</h2><p>Photos and moments from our Student Life community.</p></div><span class="pill">Life on Campus</span></div>
- <div class="campus-slideshow" id="publicPhotoGrid" aria-live="polite">
-  <div class="campus-slide-empty">Loading the latest campus photos…</div>
+ <div class="campus-category-slides" id="publicPhotoGrid" aria-live="polite">
+  <div class="campus-slide-empty">Loading campus photo categories…</div>
  </div>
  <div class="campus-gallery-link"><span>Recent moments from across campus</span><a href="campus-photos.html">View All Photos <b aria-hidden="true">→</b></a></div>
 </section>
@@ -474,16 +474,26 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
   if(photoHost){
    if(photos.error){photoHost.innerHTML='<div class="campus-slide-empty">Campus photos are temporarily unavailable.</div>';}
    else if(photos.data?.length){
-    let active=0;const slides=photos.data;
-    const drawSlide=()=>{
-     const p=slides[active];
-     photoHost.innerHTML='<a class="campus-slide" href="campus-photo.html?category='+encodeURIComponent(p.category)+'&amp;topic='+encodeURIComponent(p.title)+'" aria-label="Open '+esc(p.title)+' album slideshow"><img loading="lazy" src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'"><span class="campus-slide-count">'+(active+1)+' / '+slides.length+'</span><span class="campus-slide-copy"><strong>'+esc(p.title)+'</strong><span>'+esc(p.caption||p.category||"Campus Highlights")+'</span></span></a><div class="campus-slide-controls"><button type="button" data-slide-prev aria-label="Previous photo">‹</button><button type="button" data-slide-next aria-label="Next photo">›</button></div>';
-     photoHost.querySelector("[data-slide-prev]").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();active=(active-1+slides.length)%slides.length;drawSlide();});
-     photoHost.querySelector("[data-slide-next]").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();active=(active+1)%slides.length;drawSlide();});
-    };
-    drawSlide();
-    if(window.campusSlideTimer)clearInterval(window.campusSlideTimer);
-    if(slides.length>1)window.campusSlideTimer=setInterval(()=>{active=(active+1)%slides.length;drawSlide();},5500);
+    const grouped=new Map();
+    photos.data.forEach(photo=>{
+     const category=(photo.category||"Campus Highlights").trim()||"Campus Highlights";
+     if(!grouped.has(category))grouped.set(category,[]);
+     grouped.get(category).push(photo);
+    });
+    photoHost.innerHTML=Array.from(grouped.entries()).map(([category,items],index)=>'<section class="campus-category-block"><h3 class="campus-category-title"><span>'+esc(category)+'</span><small>'+items.length+' photo'+(items.length===1?'':'s')+'</small></h3><div class="campus-slideshow" id="campusCategorySlide'+index+'" aria-label="'+esc(category)+' photo slideshow"></div></section>').join("");
+    if(window.campusSlideTimers)window.campusSlideTimers.forEach(timer=>clearInterval(timer));
+    window.campusSlideTimers=[];
+    Array.from(grouped.entries()).forEach(([category,slides],index)=>{
+     const host=$("campusCategorySlide"+index);let active=0;
+     const drawSlide=()=>{
+      const p=slides[active];
+      host.innerHTML='<a class="campus-slide" href="campus-photo.html?category='+encodeURIComponent(p.category||"Campus Highlights")+'&amp;topic='+encodeURIComponent(p.title)+'" aria-label="Open '+esc(p.title)+' album slideshow"><img loading="lazy" src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'"><span class="campus-slide-count">'+(active+1)+' / '+slides.length+'</span><span class="campus-slide-copy"><strong>'+esc(p.title)+'</strong><span>'+esc(p.caption||category)+'</span></span></a><div class="campus-slide-controls"><button type="button" data-slide-prev aria-label="Previous photo">‹</button><button type="button" data-slide-next aria-label="Next photo">›</button></div>';
+      host.querySelector("[data-slide-prev]").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();active=(active-1+slides.length)%slides.length;drawSlide();});
+      host.querySelector("[data-slide-next]").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();active=(active+1)%slides.length;drawSlide();});
+     };
+     drawSlide();
+     if(slides.length>1)window.campusSlideTimers.push(setInterval(()=>{active=(active+1)%slides.length;drawSlide();},5500));
+    });
    }else{photoHost.innerHTML='<div class="campus-slide-empty">New campus photos will appear here soon.</div>';}
   }
   const annHost=$("publicAnnouncements");
