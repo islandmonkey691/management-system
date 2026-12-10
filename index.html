@@ -335,38 +335,25 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
     ["Lorenzo Rull, Dining Hall Manager","Marlou Gorospe, Residence Hall Coordinator","Juan Santos, MITC Director","Francisco Mendiola, Director of Maintenance","Loatis Seneres, Sports &amp; Recreation","Terry Marcus, Security in Charge"].map(n=>"<div><div class='sigline'></div>"+n+"<br/><span class='muted'>Signature / Date</span></div>").join("")+"</div>"+
     "<div class='section'>APPROVED BY</div><div class='twocol'><div><div class='sigline'></div>Joey Oducado, VP for Enrollment Management and Student Services</div><div><div class='sigline'></div><span class='muted'>Date</span></div></div><div class='foot'>COM-FSM Student Life · National Campus · Office routing copy · "+esc(r.reference_no)+"</div></body></html>");
     w.document.close();w.focus();w.print();return;
+     const print=e.target.closest("button[data-print]");
+   if(print){
+    const r=cachedRequests.find(x=>x.id===print.dataset.print);if(!r)return;
+    const d=r.request_data||{};
+    const val=(x)=>esc(x||"—");
+    const field=(label,value)=>"<div class='field'><b>"+label+"</b><div class='value'>"+val(value).replace(/\\n/g,"<br>")+"</div></div>";
+    const win=window.open("","_blank");if(!win){alert("Please allow pop-ups to preview the request form.");return;}
+    win.document.write("<!doctype html><html><head><title>"+esc(r.reference_no)+" - Request Form Preview</title><style>"+
+    "@page{size:Letter landscape;margin:8mm}*{box-sizing:border-box}body{font:9px Arial,sans-serif;color:#111;margin:0;background:#eef1f4}.toolbar{position:sticky;top:0;background:#102b46;color:white;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;font:13px Arial,sans-serif}.toolbar button{background:white;color:#102b46;border:0;border-radius:5px;padding:8px 16px;font-weight:bold;cursor:pointer}.sheet{width:10in;min-height:7.45in;margin:18px auto;background:white;padding:18px 22px;box-shadow:0 2px 14px #0002}.head{text-align:center}.head h1{font-size:15px;margin:0 0 2px}.head h2{font-size:11px;margin:0}.head p{font-size:8px;margin:3px 0}.due{text-align:center;font-size:12px;font-weight:bold;text-decoration:underline;margin:7px 0}.row{display:grid;grid-template-columns:repeat(3,1fr)}.field{border:1px solid #333;padding:5px;min-height:47px;margin:-.5px 0 0 -.5px;overflow-wrap:anywhere}.field b{font-size:8px;display:block}.value{padding-top:4px;min-height:22px;white-space:normal;line-height:1.25}.desc .value{min-height:48px}.triple{display:grid;grid-template-columns:repeat(3,1fr);margin-top:5px}.triple .field{min-height:104px}.triple .value{min-height:82px}.funding{display:grid;grid-template-columns:1fr 1fr;margin-top:5px}.funding .field{min-height:105px}.funding .value{min-height:78px}.foot{font-size:7px;text-align:right;margin-top:5px;color:#444}.preview-label{font-weight:bold}@media print{body{background:white}.toolbar{display:none!important}.sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}"+
+    "</style></head><body><div class='toolbar'><span class='preview-label'>PRINT PREVIEW · "+esc(r.reference_no)+"</span><button onclick='window.print()'>Print This Form</button></div><main class='sheet'>"+
+    "<div class='head'><h1>COLLEGE OF MICRONESIA-FSM</h1><h2>DEPARTMENT OF STUDENT SERVICES · STUDENT ACTIVITY &amp; FUNDING REQUEST</h2><p>Complete this form in its entirety and return to the Office of Student Life</p></div><div class='due'>DUE TWO WEEKS BEFORE YOUR EVENT IS SCHEDULED TO TAKE PLACE!</div>"+
+    "<div class='row'>"+field("Name of Requester",d.requester_name)+field("Student ID",d.student_id)+field("Email Address",d.email_address)+"</div>"+
+    "<div class='row'>"+field("Name of Recognized Student Organization",d.organization)+field("Type of Student Organization",d.organization_type)+field("Date of Request",d.request_date)+"</div>"+
+    "<div class='row'>"+field("Description of the Activity",d.activity_description)+field("Date / Time of Activity",(d.activity_date||"")+" "+(d.activity_time||""))+field("Anticipated Participants / Complete Roster",String(d.participants||"—")+" participants · Roster: "+(d.participant_roster_filename||"Not attached"))+"</div>"+
+    "<div class='triple'>"+field("Intended Outcome(s) of the Activity",d.outcomes)+field("Benchmark(s) for Success",d.benchmarks)+field("Type of Assessment (including instrumentation)",d.assessment)+"</div>"+
+    "<div class='funding'>"+field("Total Fund Assistance Requested · List all requested items. Attach a pro forma when available.",(d.funding_details||"—")+"\nPro forma: "+(d.pro_forma_filename||"Not attached"))+field("Other Types of Assistance Requested · Transportation, sound/music, COM-FSM rooms, sports equipment, etc. Include times and destinations.",d.other_assistance)+"</div>"+
+    "<div class='foot'>COM-FSM Student Life · National Campus · Reference: "+esc(r.reference_no)+"</div></main></body></html>");
+    win.document.close();return;
    }
-const print=e.target.closest("button[data-print]");
-  if(print){
-   const r=cachedRequests.find(x=>x.id===print.dataset.print);if(!r)return;
-   const d=r.request_data||{};
-   const val=(x)=>esc(x||"");
-   const cell=(label,value,cls="")=>"<td class='"+cls+"'><b>"+label+"</b><div class='entry'>"+val(value||"—").replace(/\\n/g,"<br>")+"</div></td>";
-   const sign=(label,name="",extra="")=>"<div class='sig'><b>"+label+"</b><div class='sigline'></div>"+(name?"<div class='signame'>"+name+"</div>":"")+"<small>"+extra+"</small></div>";
-   const win=window.open("","_blank");if(!win){alert("Please allow pop-ups to print the approved form.");return;}
-   win.document.write("<!doctype html><html><head><title>"+esc(r.reference_no)+" - Activity Form Approval</title><style>"+
-   "@page{size:Letter;margin:10mm}*{box-sizing:border-box}body{font:10.5px 'Times New Roman',serif;color:#111;margin:0}"+
-   ".page{min-height:9.5in;position:relative}.page2{break-before:page;page-break-before:always}"+
-   ".head{text-align:center}.head h1{font-size:17px;margin:2px 0;font-weight:bold}.head h2{font-size:13px;margin:3px 0}.head p{margin:4px 0;font-style:italic}"+
-   ".due{font-size:17px;font-weight:bold;text-decoration:underline;text-align:center;margin:10px 0 7px}"+
-   "table.form{width:100%;border-collapse:collapse;table-layout:fixed}table.form td{border:1px solid #333;padding:5px;vertical-align:top}"+
-   "td .entry{min-height:42px;padding-top:5px;white-space:normal;overflow-wrap:anywhere}.short .entry{min-height:20px}.tall .entry{min-height:92px}.large .entry{min-height:125px}"+
-   ".labelrow{font-size:10px}.subtle{font-size:9px;font-style:italic}.topspace{margin-top:14px}"+
-   ".page2grid{display:grid;grid-template-columns:1fr 1fr;gap:0}.page2grid section{border:1px solid #333;padding:7px;min-height:180px}.page2grid section+section{border-left:0}.page2grid h3{font-size:11px;margin:0 0 5px}.page2grid .entry{min-height:135px;white-space:pre-wrap}"+
-   ".routing{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}.sig{margin:12px 0 17px;min-height:45px}.sigline{border-bottom:1px solid #222;height:22px}.signame{font-size:10px}.sig small{font-size:9px}.routing h3{font-size:11px;margin:0 0 6px}.office-note{font-size:9px;margin-top:8px}"+
-   "@media print{.page{min-height:auto}.page2{break-before:page;page-break-before:always}}"+
-   "</style></head><body>"+
-   "<section class='page'><div class='head'><h1>COLLEGE OF MICRONESIA-FSM</h1><h2>DEPARTMENT OF STUDENT SERVICES</h2><p>*Complete this form in its entirety and return to the Office of Student Life*</p></div>"+
-   "<div class='due'>DUE TWO WEEKS BEFORE YOUR EVENT IS SCHEDULED TO TAKE PLACE!</div>"+
-   "<table class='form'><tr>"+
-   cell("Name of Requester:",d.requester_name,"short")+cell("Student ID:",d.student_id,"short")+cell("Email:",d.email_address,"short")+
-   "</tr><tr>"+cell("Name of Recognized Student Organization:",d.organization,"short")+cell("Type of Student Organization:",d.organization_type,"short")+cell("Date of request:",d.request_date,"short")+
-   "</tr><tr>"+cell("Description of the Activity:",d.activity_description,"tall")+cell("Date/Time of the Activity:",(d.activity_date||"")+" "+(d.activity_time||""),"tall")+cell("Anticipated number of participants for the activity (please include a complete roster of participants):",d.participants+" participants<br><br>Roster: "+(d.participant_roster_filename||"Not attached"),"tall")+
-   "</tr><tr>"+cell("Intended Outcome(s) of the Activity [Why are you doing this activity? What do you hope to achieve? How will this help your club & club participants?]:",d.outcomes,"large")+cell("Benchmark(s) for Success [How will you know it is successful? Be specific & give figures/statistics. What are your goals?]:",d.benchmarks,"large")+cell("Type of Assessment [including instrumentation]:",d.assessment,"large")+"</tr></table></section>"+
-   "<section class='page page2'><div class='page2grid'><section><h3>Total Fund Assistance Requested — List in detail any and all items you are requesting assistance with. To ensure purchases are made to the correct specifications, students are encouraged to submit a Performa along with this form.</h3><div class='entry'>"+val(d.funding_details||"—").replace(/\\n/g,"<br>")+"</div><p class='office-note'>Pro forma attachment: "+val(d.pro_forma_filename||"Not attached")+"</p></section><section><h3>Other types of assistance requested- transportation, sound/music requests, COM-FSM room requests, sport equipment, etc. be specific, include times, destinations, etc.</h3><div class='entry'>"+val(d.other_assistance||"—").replace(/\\n/g,"<br>")+"</div></section></div>"+
-   "<p class='office-note'>COM-FSM Student Life · National Campus · Request form · Reference: "+esc(r.reference_no)+"</p></section></body></html>");
-   win.document.close();win.focus();win.print();return;
-  }
   const b=e.target.closest("button[data-review]");if(b){b.disabled=true;const {data:{user}}=await db.auth.getUser();const {error}=await db.from("student_activity_requests").update({status:b.dataset.status,reviewed_at:new Date().toISOString(),reviewed_by:user.id}).eq("id",b.dataset.review);if(error){alert("Could not update request: "+error.message);b.disabled=false;return;}await loadRequests();}
  });
  $("refreshRequests").addEventListener("click",loadRequests);
