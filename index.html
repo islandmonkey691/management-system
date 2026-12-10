@@ -122,6 +122,31 @@
 .public-announcements-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#eaf4fb;font-size:23px}
 .public-announcements-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;padding-top:5px}
 .public-announcements-list .public-announcement-card{padding:15px 0;border-top:1px solid #e7edf3}
+/* Announcement cards: full-width clickable cards with a dedicated full-post view. */
+.public-announcements-section{padding:25px 28px}
+.public-announcements-list{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:16px}
+.public-announcements-list .public-announcement-card{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,1.35fr);align-items:stretch;gap:24px;padding:0;overflow:hidden;border:1px solid #dce8f1;border-radius:14px;background:#fff;color:inherit;text-decoration:none;box-shadow:0 5px 18px #12324a0b;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.public-announcements-list .public-announcement-card:hover,.public-announcements-list .public-announcement-card:focus-visible{transform:translateY(-2px);border-color:#9bc5df;box-shadow:0 12px 28px #12324a16;outline:none}
+.public-announcement-media{min-height:230px;background:linear-gradient(135deg,#eaf4fb,#d9eaf5);overflow:hidden}
+.public-announcement-media img{display:block;width:100%;height:100%;min-height:230px;max-height:300px;object-fit:cover;margin:0;border-radius:0;transition:transform .35s ease}
+.public-announcement-card:hover .public-announcement-media img{transform:scale(1.035)}
+.public-announcement-media.no-image{display:grid;place-items:center;color:#1769aa;font-size:42px}
+.public-announcement-copy{align-self:center;padding:22px 26px 22px 0;min-width:0}
+.public-announcements-list .public-announcement-card .announcement-meta{margin-bottom:10px}
+.public-announcements-list .public-announcement-card strong{font-size:clamp(17px,2vw,21px);line-height:1.3}
+.public-announcements-list .public-announcement-card p{font-size:14px;line-height:1.65;margin-top:9px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.announcement-read-more{display:inline-flex;margin-top:14px;color:#0878bd;font-size:12px;font-weight:800;align-items:center;gap:7px}
+.announcement-detail-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-start;justify-content:center;padding:5vh 18px;background:#071d30b8;overflow-y:auto}
+.announcement-detail{position:relative;width:min(860px,100%);margin:auto;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 24px 70px #001b2e55}
+.announcement-detail-close{position:absolute;right:16px;top:16px;z-index:2;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:#12324a;font-size:25px;cursor:pointer;box-shadow:0 2px 12px #001b2e30}
+.announcement-detail-image{display:block;width:100%;max-height:440px;object-fit:cover;background:#eaf4fb}
+.announcement-detail-content{padding:clamp(22px,5vw,42px)}
+.announcement-detail-content h1{font:700 clamp(27px,5vw,40px)/1.15 Georgia,serif;color:#12324a;margin:13px 0}
+.announcement-detail-content .announcement-full-body{font-size:16px;line-height:1.85;color:#42596b;white-space:pre-wrap;overflow-wrap:anywhere}
+.announcement-detail-back{display:inline-flex;margin-top:25px;padding:10px 16px;border-radius:24px;background:#edf6fb;color:#075985;text-decoration:none;font-weight:750}
+@media(max-width:700px){.public-announcements-section{padding:18px 15px}.public-announcements-list{gap:12px}.public-announcements-list .public-announcement-card{grid-template-columns:1fr;gap:0}.public-announcement-media{min-height:0;max-height:250px}.public-announcement-media img{min-height:0;height:220px;max-height:250px}.public-announcement-copy{padding:18px}.public-announcements-list .public-announcement-card strong{font-size:18px}.public-announcements-list .public-announcement-card p{font-size:13px}.announcement-detail-overlay{padding:12px}.announcement-detail{border-radius:13px}.announcement-detail-image{max-height:280px}.announcement-detail-content{padding:22px 18px}.announcement-detail-content .announcement-full-body{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.public-announcements-list .public-announcement-card,.public-announcement-media img{transition:none}}
+
 .public-announcements-list .public-announcement-card:first-child{border-top:0}
 .public-announcements-list .public-announcement-card strong{font-size:14px}
 .public-announcements-list .public-announcement-card p{font-size:13px;line-height:1.55}
@@ -675,7 +700,21 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
   const photoHost=$("publicPhotoGrid");
   if(photoHost){if(photos.error){photoHost.innerHTML='<p style="grid-column:1/-1;background:#fff;border:1px solid #dce7f0;border-radius:10px;padding:22px;color:#64788b;text-align:center">Campus photos are temporarily unavailable. Please refresh the page later.</p>';}else if(photos.data?.length){photoHost.innerHTML=photos.data.map(p=>'<article class="public-photo-card"><img loading="lazy" src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'"></article>').join("");}else{photoHost.innerHTML='<p style="grid-column:1/-1;background:#fff;border:1px solid #dce7f0;border-radius:10px;padding:22px;color:#64788b;text-align:center">No campus photos have been published yet. Check back soon.</p>';}}
   const annHost=$("publicAnnouncements");
-  if(annHost&&!announcements.error){annHost.innerHTML=announcements.data?.length?announcements.data.map(a=>'<article class="public-announcement-card"><div class="announcement-meta"><span class="announcement-tag '+(a.category==="Urgent Notice"?"urgent":"")+'">'+esc(a.category)+'</span><span style="font-size:10px;color:#7b8794">'+new Date(a.publish_at).toLocaleDateString()+'</span></div><strong>'+esc(a.title)+'</strong><p>'+esc(a.body)+'</p>'+(a.image_url?'<img loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'">':'')+'</article>').join(""):'<div class="announcement-item"><strong>No new announcements</strong><span>Please check back for Student Life updates.</span></div>';}
+  if(annHost&&!announcements.error){
+   annHost.innerHTML=announcements.data?.length?announcements.data.map(a=>'<a class="public-announcement-card" href="?announcement='+encodeURIComponent(a.id)+'" aria-label="Read full announcement: '+esc(a.title)+'"><div class="public-announcement-media '+(a.image_url?"":"no-image")+'">'+(a.image_url?'<img loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'">':'📢')+'</div><div class="public-announcement-copy"><div class="announcement-meta"><span class="announcement-tag '+(a.category==="Urgent Notice"?"urgent":"")+'">'+esc(a.category)+'</span><span style="font-size:11px;color:#7b8794">'+new Date(a.publish_at).toLocaleDateString()+'</span></div><strong>'+esc(a.title)+'</strong><p>'+esc(a.body)+'</p><span class="announcement-read-more">Read full announcement <span aria-hidden="true">→</span></span></div></a>').join(""):'<div class="announcement-item"><strong>No new announcements</strong><span>Please check back for Student Life updates.</span></div>';
+   const postId=new URLSearchParams(window.location.search).get("announcement");
+   if(postId&&announcements.data?.length){
+    const post=announcements.data.find(a=>String(a.id)===postId);
+    if(post){
+     const overlay=document.createElement("div");
+     overlay.className="announcement-detail-overlay";
+     overlay.setAttribute("role","dialog");overlay.setAttribute("aria-modal","true");overlay.setAttribute("aria-label","Full announcement");
+     overlay.innerHTML='<article class="announcement-detail">'+(post.image_url?'<img class="announcement-detail-image" src="'+esc(post.image_url)+'" alt="'+esc(post.title)+'">':'')+'<button class="announcement-detail-close" type="button" aria-label="Close announcement">×</button><div class="announcement-detail-content"><div class="announcement-meta"><span class="announcement-tag '+(post.category==="Urgent Notice"?"urgent":"")+'">'+esc(post.category)+'</span><span style="font-size:12px;color:#7b8794">'+new Date(post.publish_at).toLocaleDateString()+'</span></div><h1>'+esc(post.title)+'</h1><div class="announcement-full-body">'+esc(post.body)+'</div><a class="announcement-detail-back" href="index.html#announcementsHeading">← Back to announcements</a></div></article>';
+     document.body.appendChild(overlay);document.body.style.overflow="hidden";
+     overlay.querySelector(".announcement-detail-close").addEventListener("click",()=>{window.location.href="index.html#announcementsHeading";});
+    }
+   }
+  }
  }
  let cachedCampusPhotos=[],cachedAnnouncements=[];
  async function loadStaffContent(){
