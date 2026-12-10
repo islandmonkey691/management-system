@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COM-FSM Student Life Management System</title>
+<style>
+:root{--navy:#102b46;--blue:#1769aa;--sky:#eaf3fb;--ink:#182433;--muted:#6b7785;--line:#e5eaf0;--bg:#f5f7fa;--white:#fff;--green:#16835d;--amber:#a76508}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.side{background:var(--navy);color:white;padding:24px 16px}.brand{display:flex;gap:12px;align-items:center;padding:0 8px 25px;border-bottom:1px solid #ffffff26}.logo{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:15px}.brand strong{display:block;font-size:13px;line-height:1.25}.brand small{color:#c4d4e2}.navlabel{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:#9db4c8;margin:22px 10px 8px}.nav button{width:100%;border:0;background:transparent;color:#d9e5ef;text-align:left;padding:10px 12px;border-radius:9px;margin:2px 0;cursor:pointer;font:inherit}.nav button.active,.nav button:hover{background:#ffffff19;color:white}.nav button span{display:inline-block;width:25px;opacity:.9}.sidefoot{margin:30px 8px 0;color:#a9bfd2;font-size:11px}.main{min-width:0}.top{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.crumb{color:var(--muted);font-size:12px}.user{display:flex;align-items:center;gap:10px;font-weight:600}.avatar{width:34px;height:34px;background:var(--sky);color:var(--blue);border-radius:50%;display:grid;place-items:center}.content{padding:30px;max-width:1400px;margin:auto}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:24px}.heading h1{font-size:25px;margin:0 0 4px;color:var(--navy)}.heading p{margin:0;color:var(--muted)}.btn{border:0;background:var(--blue);color:white;padding:10px 15px;border-radius:8px;font-weight:650;cursor:pointer}.btn.secondary{background:white;color:var(--navy);border:1px solid var(--line)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:18px}.cardtop{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.ico{width:34px;height:34px;border-radius:10px;background:var(--sky);color:var(--blue);display:grid;place-items:center;font-size:17px}.num{font-size:29px;font-weight:750;color:var(--navy);margin:13px 0 1px}.hint{font-size:11px;color:var(--muted)}.layout{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin-top:18px}.panel h2{font-size:15px;margin:0 0 4px;color:var(--navy)}.sub{color:var(--muted);font-size:12px;margin-bottom:16px}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.action{padding:13px;border:1px solid var(--line);border-radius:10px;text-align:left;background:white;cursor:pointer;color:var(--ink)}.action:hover{border-color:#8ab6dc;background:#f8fbff}.action b{display:block;margin-bottom:3px}.action small{color:var(--muted)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-weight:600}td:first-child{font-weight:650;color:var(--navy)}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#edf4fb;color:#285b84;font-size:11px}.empty{padding:28px;text-align:center;color:var(--muted);font-size:12px}.notice{margin-top:18px;padding:13px 15px;border-radius:10px;background:#fff8e9;border:1px solid #f1dfb7;color:#79500e;font-size:12px}.view{display:none}.view.active{display:block}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid label{font-size:12px;color:var(--muted)}.formgrid input,.formgrid select,.formgrid textarea{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit}.formgrid textarea{min-height:80px}.wide{grid-column:1/-1}.modal{position:fixed;inset:0;background:#07182788;display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.dialog{background:white;border-radius:14px;padding:22px;width:min(560px,100%);max-height:90vh;overflow:auto}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.dialoghead h2{margin:0;color:var(--navy)}.close{border:0;background:none;font-size:23px;cursor:pointer}.footer{text-align:center;color:#8a96a3;font-size:11px;padding:26px}
+@media(max-width:950px){.shell{grid-template-columns:1fr}.side{padding:12px 14px}.brand{padding-bottom:12px}.nav{display:flex;overflow:auto;gap:4px}.navlabel,.sidefoot{display:none}.nav button{white-space:nowrap;width:auto}.top{height:58px;padding:0 18px}.content{padding:20px}.cards{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}
+@media(max-width:520px){.heading{display:block}.heading .btn{margin-top:14px}.cards{gap:9px}.card{padding:13px}.num{font-size:24px}.content{padding:15px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.top{padding:0 14px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+ <div class="brand"><div class="logo">SL</div><div><strong>COM-FSM<br>STUDENT LIFE</strong><small>Management System</small></div></div>
+ <div class="navlabel">Workspace</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-view="dashboard"><span>▦</span>Dashboard</button>
+  <button data-view="activities"><span>◷</span>Activity Management</button>
+  <button data-view="outgoing"><span>↗</span>Outgoing Correspondence</button>
+  <button data-view="incoming"><span>↙</span>Incoming Correspondence</button>
+  <button data-view="logs"><span>☷</span>Office Daily Logs</button>
+  <button data-view="followups"><span>✓</span>Follow-ups</button>
+  <div class="navlabel">Records</div>
+  <button data-view="reports"><span>▤</span>Reports</button>
+  <button data-view="archive"><span>▣</span>Document Archive</button>
+  <button data-view="staff"><span>♙</span>Staff Management</button>
+  <button data-view="settings"><span>⚙</span>Settings</button>
+ </nav>
+ <div class="sidefoot">National Campus · Internal office workspace</div>
+</aside>
+<main class="main">
+ <header class="top"><div class="crumb">COM-FSM / Student Life / <b id="crumb">Dashboard</b></div><div class="user"><div class="avatar">SL</div><span>Staff Workspace</span></div></header>
+ <div class="content">
+  <section class="view active" id="dashboard">
+   <div class="heading"><div><h1>Student Life Dashboard</h1><p>Overview of office activities, correspondence, and daily records.</p></div><button class="btn" id="newRecord">＋ New Record</button></div>
+   <div class="cards">
+    <div class="card"><div class="cardtop"><span>Activity Records</span><div class="ico">◷</div></div><div class="num" id="activityCount">0</div><div class="hint">Activities recorded</div></div>
+    <div class="card"><div class="cardtop"><span>Outgoing Requests</span><div class="ico">↗</div></div><div class="num" id="outCount">0</div><div class="hint">Correspondence sent</div></div>
+    <div class="card"><div class="cardtop"><span>Incoming Records</span><div class="ico">↙</div></div><div class="num" id="inCount">0</div><div class="hint">Correspondence received</div></div>
+    <div class="card"><div class="cardtop"><span>Pending Actions</span><div class="ico">⌛</div></div><div class="num" id="pendingCount">0</div><div class="hint">Items requiring follow-up</div></div>
+   </div>
+   <div class="layout">
+    <div class="panel"><h2>Recent Office Records</h2><div class="sub">The latest entries added to this preview.</div><div class="tablewrap"><table><thead><tr><th>Reference</th><th>Record</th><th>Subject / Title</th><th>Status</th></tr></thead><tbody id="recent"><tr><td colspan="4" class="empty">No records yet. Use a quick action to add a preview entry.</td></tr></tbody></table></div></div>
+    <div class="panel"><h2>Quick Actions</h2><div class="sub">Start a new office record.</div><div class="actions">
+     <button class="action" data-kind="Activity"><b>＋ New Activity</b><small>Student events and programs</small></button>
+     <button class="action" data-kind="Outgoing"><b>↗ Outgoing Request</b><small>Letters and requests sent</small></button>
+     <button class="action" data-kind="Incoming"><b>↙ Record Received</b><small>Incoming letters and documents</small></button>
+     <button class="action" data-kind="Office Log"><b>☷ Office Daily Log</b><small>Daily office notes and actions</small></button>
+    </div></div>
+   </div>
+   <div class="notice"><b>Preview mode:</b> This is the first dashboard interface. Entries added here stay only in this browser temporarily. Staff authentication, secure database storage, file uploads, and official reporting are not connected yet. Do not enter confidential or real student/staff information.</div>
+  </section>
+  <section class="view" id="activities"><div class="heading"><div><h1>Activity Management</h1><p>Track Student Life programs, events, organizations, and outcomes.</p></div><button class="btn" data-kind="Activity">＋ New Activity</button></div><div class="panel"><h2>Activity Records</h2><div class="sub">Preview records created during this session.</div><div id="activityList" class="empty">No activity records yet.</div></div></section>
+  <section class="view" id="outgoing"><div class="heading"><div><h1>Outgoing Correspondence</h1><p>Track letters, requests, recipients, and responses.</p></div><button class="btn" data-kind="Outgoing">＋ New Outgoing</button></div><div class="panel" id="outList" class="empty">No outgoing records yet.</div></section>
+  <section class="view" id="incoming"><div class="heading"><div><h1>Incoming Correspondence</h1><p>Register received documents and assign action.</p></div><button class="btn" data-kind="Incoming">＋ Record Received</button></div><div class="panel" id="inList">No incoming records yet.</div></section>
+  <section class="view" id="logs"><div class="heading"><div><h1>Office Daily Logs</h1><p>Maintain a dated record of office activities and actions.</p></div><button class="btn" data-kind="Office Log">＋ New Log</button></div><div class="panel" id="logList">No daily logs yet.</div></section>
+  <section class="view" id="followups"><div class="heading"><div><h1>Follow-ups</h1><p>Monitor pending responses, deadlines, and assigned actions.</p></div></div><div class="panel">Follow-up tracking will be connected to correspondence records in the database phase.</div></section>
+  <section class="view" id="reports"><div class="heading"><div><h1>Reports</h1><p>Prepare summaries for office activities and correspondence.</p></div></div><div class="panel">PDF and Excel reporting will be added after database integration.</div></section>
+  <section class="view" id="archive"><div class="heading"><div><h1>Document Archive</h1><p>Central location for supporting documents and attachments.</p></div></div><div class="panel">Secure document storage will be configured with the database and access policies.</div></section>
+  <section class="view" id="staff"><div class="heading"><div><h1>Staff Management</h1><p>Manage authorized Student Life staff accounts and roles.</p></div></div><div class="panel">Admin-managed staff accounts will be available after secure authentication is configured.</div></section>
+  <section class="view" id="settings"><div class="heading"><div><h1>Settings</h1><p>Application configuration and reference numbering.</p></div></div><div class="panel">Campus: National Campus<br>Application: COM-FSM Student Life Management System<br>Reference prefixes: SL-ACT, SL-OUT, SL-IN, SL-LOG, SL-FOL</div></section>
+  <div class="footer">COM-FSM Student Life · Management System · Initial dashboard preview</div>
+ </div>
+</main>
+</div>
+<div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="formTitle">New Record</h2><button class="close" id="close" aria-label="Close">×</button></div>
+<form id="recordForm"><div class="formgrid">
+<label>Record type<select id="kind"><option>Activity</option><option>Outgoing</option><option>Incoming</option><option>Office Log</option></select></label>
+<label>Date<input type="date" id="date" required></label>
+<label class="wide">Subject / Title<input id="subject" required maxlength="120" placeholder="Enter a short subject or title"></label>
+<label>Person / Organization<input id="person" maxlength="100" placeholder="Optional"></label>
+<label>Status<select id="status"><option>Recorded</option><option>Planned</option><option>Pending Approval</option><option>Sent</option><option>Received</option><option>Action Required</option><option>Completed</option></select></label>
+<label class="wide">Notes<textarea id="notes" placeholder="Brief details (use sample information only)"></textarea></label>
+</div><div style="display:flex;justify-content:flex-end;gap:9px;margin-top:18px"><button type="button" class="btn secondary" id="cancel">Cancel</button><button class="btn" type="submit">Add Preview Record</button></div></form>
+</div></div>
+<script>
+const records=[];let sequence={Activity:0,Outgoing:0,Incoming:0,"Office Log":0};
+const $=id=>document.getElementById(id);
+function openForm(kind="Activity"){$("kind").value=kind;$("formTitle").textContent="New "+kind+" Record";$("date").value=new Date().toISOString().slice(0,10);$("modal").classList.add("open")}
+function closeForm(){$("modal").classList.remove("open")}
+document.querySelectorAll("[data-kind]").forEach(b=>b.addEventListener("click",()=>openForm(b.dataset.kind)));
+$("newRecord").addEventListener("click",()=>openForm());
+$("close").addEventListener("click",closeForm);$("cancel").addEventListener("click",closeForm);
+$("kind").addEventListener("change",e=>$("formTitle").textContent="New "+e.target.value+" Record");
+$("recordForm").addEventListener("submit",e=>{e.preventDefault();const kind=$("kind").value;sequence[kind]++;const year=$("date").value.slice(0,4);const prefix={Activity:"ACT",Outgoing:"OUT",Incoming:"IN","Office Log":"LOG"}[kind];const ref="SL-"+prefix+"-"+year+"-"+String(sequence[kind]).padStart(3,"0");records.unshift({kind,ref,date:$("date").value,subject:$("subject").value,person:$("person").value,status:$("status").value,notes:$("notes").value});render();e.target.reset();closeForm()});
+function render(){const count=k=>records.filter(r=>r.kind===k).length;$("activityCount").textContent=count("Activity");$("outCount").textContent=count("Outgoing");$("inCount").textContent=count("Incoming");$("pendingCount").textContent=records.filter(r=>/pending|action required|received/i.test(r.status)).length;
+$("recent").innerHTML=records.slice(0,7).map(r=>'<tr><td>'+r.ref+'</td><td>'+r.kind+'</td><td>'+escapeHtml(r.subject)+'</td><td><span class="pill">'+r.status+'</span></td></tr>').join("")||'<tr><td colspan="4" class="empty">No records yet.</td></tr>';
+const targets={"Activity":"activityList","Outgoing":"outList","Incoming":"inList","Office Log":"logList"};
+Object.entries(targets).forEach(([k,id])=>{const list=records.filter(r=>r.kind===k);$(id).innerHTML=list.length?'<div class="tablewrap"><table><thead><tr><th>Reference</th><th>Date</th><th>Subject</th><th>Person / Organization</th><th>Status</th></tr></thead><tbody>'+list.map(r=>'<tr><td>'+r.ref+'</td><td>'+r.date+'</td><td>'+escapeHtml(r.subject)+'</td><td>'+escapeHtml(r.person||"—")+'</td><td><span class="pill">'+r.status+'</span></td></tr>').join("")+'</tbody></table></div>':'<div class="empty">No records yet.</div>'})}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-view]");if(!b)return;document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===b.dataset.view));$("crumb").textContent=b.textContent.trim()});
+</script>
+</body></html>
