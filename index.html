@@ -467,104 +467,7 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
     "<div class='section'>ENDORSED BY (ONLY ONES THAT APPLY)</div><div class='endorse'>"+
     ["Lorenzo Rull, Dining Hall Manager","Marlou Gorospe, Residence Hall Coordinator","Juan Santos, MITC Director","Francisco Mendiola, Director of Maintenance","Loatis Seneres, Sports &amp; Recreation","Terry Marcus, Security in Charge"].map(n=>"<div><div class='sigline'></div>"+n+"<br/><span class='muted'>Signature / Date</span></div>").join("")+"</div>"+
     "<div class='section'>APPROVED BY</div><div class='twocol'><div><div class='sigline'></div>Joey Oducado, VP for Enrollment Management and Student Services</div><div><div class='sigline'></div><span class='muted'>Date</span></div></div><div class='foot'>COM-FSM Student Life · National Campus · Office routing copy · "+esc(r.reference_no)+"</div>
-<script>
-(()=> {
- const db=window.studentLifeSupabase;
- if(!db)return;
- const $=id=>document.getElementById(id);
- const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const bucket=db.storage.from("student-life-public-media");
- const publicUrl=path=>bucket.getPublicUrl(path).data.publicUrl;
- const feedback=(id,msg,ok=true)=>{const n=$(id);if(n){n.textContent=msg;n.style.background=ok?"#edf8f2":"#fff4ed";n.style.color=ok?"#17613f":"#9b3d24";n.classList.add("show");}};
- const validImage=file=>{if(!file)return "Choose an image file.";if(!["image/jpeg","image/png","image/webp"].includes(file.type))return "Use a JPG, PNG, or WebP image.";if(file.size>10485760)return "Image must be 10 MB or smaller.";return "";};
- const uploadImage=async(file,folder)=>{const err=validImage(file);if(err)throw new Error(err);const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";const path=folder+"/"+crypto.randomUUID()+"."+ext;const {error}=await bucket.upload(path,file,{contentType:file.type,upsert:false,cacheControl:"3600"});if(error)throw error;return {path,url:publicUrl(path)};};
- async function loadPublicContent(){
-  const [photos,announcements,banners]=await Promise.all([
-   db.from("student_life_photos").select("id,title,caption,category,image_url").eq("is_published",true).neq("category","Homepage Banner").order("display_order").order("created_at",{ascending:false}).limit(6),
-   db.from("student_life_announcements").select("id,title,body,category,image_url,publish_at").eq("is_published",true).lte("publish_at",new Date().toISOString()).or("expires_at.is.null,expires_at.gt."+new Date().toISOString()).order("publish_at",{ascending:false}).limit(6),
-   db.from("student_life_photos").select("id,title,image_url").eq("category","Homepage Banner").eq("is_published",true).order("created_at",{ascending:false}).limit(8)
-  ]);
-  const hero=document.querySelector(".public-hero"),heroSlides=(banners.data||[]).filter(x=>x.image_url);
-  const heroFallback="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=88";
-  if(hero){
-   let slideIndex=0;
-   const showSlide=n=>{
-    if(!heroSlides.length){hero.style.backgroundImage='url("'+heroFallback+'")';return;}
-    slideIndex=(n+heroSlides.length)%heroSlides.length;
-    const candidate=String(heroSlides[slideIndex].image_url||"").trim();
-    const probe=new Image();
-    probe.onload=()=>{hero.style.backgroundImage='url("'+candidate.replace(/["\\\n\r]/g,"")+'")';};
-    probe.onerror=()=>{hero.style.backgroundImage='url("'+heroFallback+'")';};
-    probe.src=candidate;
-    const dots=$("heroDots");
-    if(dots)dots.innerHTML=heroSlides.map((x,i)=>'<button type="button" class="'+(i===slideIndex?'active':'')+'" aria-label="Show slide '+(i+1)+'" data-slide="'+i+'"></button>').join("");
-   };
-   hero.style.backgroundImage='url("'+heroFallback+'")';
-   if(heroSlides.length){
-    showSlide(0);
-    $("heroPrev")?.addEventListener("click",()=>showSlide(slideIndex-1));
-    $("heroNext")?.addEventListener("click",()=>showSlide(slideIndex+1));
-    $("heroDots")?.addEventListener("click",e=>{const b=e.target.closest("[data-slide]");if(b)showSlide(Number(b.dataset.slide));});
-    if(heroSlides.length>1)setInterval(()=>showSlide(slideIndex+1),6500);
-   }
-  }
-  const photoHost=$("publicPhotoGrid");
-  if(photoHost){if(photos.error){photoHost.innerHTML='<p style="grid-column:1/-1;background:#fff;border:1px solid #dce7f0;border-radius:10px;padding:22px;color:#64788b;text-align:center">Campus photos are temporarily unavailable. Please refresh the page later.</p>';}else if(photos.data?.length){photoHost.innerHTML=photos.data.map(p=>'<article class="public-photo-card"><img loading="lazy" src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'"></article>').join("");}else{photoHost.innerHTML='<p style="grid-column:1/-1;background:#fff;border:1px solid #dce7f0;border-radius:10px;padding:22px;color:#64788b;text-align:center">No campus photos have been published yet. Check back soon.</p>';}}
-  const annHost=$("publicAnnouncements");
-  if(annHost&&!announcements.error){annHost.innerHTML=announcements.data?.length?announcements.data.map(a=>'<article class="public-announcement-card"><div class="announcement-meta"><span class="announcement-tag '+(a.category==="Urgent Notice"?"urgent":"")+'">'+esc(a.category)+'</span><span style="font-size:10px;color:#7b8794">'+new Date(a.publish_at).toLocaleDateString()+'</span></div><strong>'+esc(a.title)+'</strong><p>'+esc(a.body)+'</p>'+(a.image_url?'<img loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'">':'')+'</article>').join(""):'<div class="announcement-item"><strong>No new announcements</strong><span>Please check back for Student Life updates.</span></div>';}
- }
- async function loadStaffContent(){
-  const [a,p]=await Promise.all([
-   db.from("student_life_announcements").select("*").order("created_at",{ascending:false}),
-   db.from("student_life_photos").select("*").order("created_at",{ascending:false})
-  ]);
-  const ann=$("staffAnnouncementList"),photos=$("staffPhotoList");
-  if(ann)ann.innerHTML=a.error?'<p class="empty">Unable to load announcements: '+esc(a.error.message)+'</p>':a.data?.length?a.data.map(x=>'<article class="content-list-item"><div class="content-item-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(x.category)+' · '+(x.is_published?"Published":"Draft / hidden")+'</small></div><div class="content-item-actions"><button data-ann-toggle="'+x.id+'" data-published="'+x.is_published+'">'+(x.is_published?"Unpublish":"Publish")+'</button><button class="danger" data-ann-delete="'+x.id+'">Delete</button></div></article>').join(""):'<p class="empty">No announcements yet.</p>';
-  if(photos)photos.innerHTML=p.error?'<p class="empty">Unable to load photos: '+esc(p.error.message)+'</p>':p.data?.length?p.data.map(x=>'<article class="content-list-item"><img src="'+esc(x.image_url)+'" alt=""><div class="content-item-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(x.category)+' · '+(x.is_published?"Visible publicly":"Hidden")+'</small></div><div class="content-item-actions"><button data-photo-toggle="'+x.id+'" data-published="'+x.is_published+'">'+(x.is_published?"Hide":"Publish")+'</button><button class="danger" data-photo-delete="'+x.id+'" data-path="'+esc(x.image_path)+'">Delete</button></div></article>').join(""):'<p class="empty">No uploaded photos yet.</p>';
- }
- const announcementForm=$("announcementForm");
- if(announcementForm)announcementForm.addEventListener("submit",async e=>{
-  e.preventDefault();const btn=$("saveAnnouncement"),file=$("announcementImage").files[0];btn.disabled=true;btn.textContent="Saving…";
-  try{
-   let image=null;if(file)image=await uploadImage(file,"announcements");
-   const {error}=await db.from("student_life_announcements").insert({title:$("announcementTitle").value.trim(),body:$("announcementBody").value.trim(),category:$("announcementCategory").value,is_published:$("announcementPublish").checked,image_url:image?.url||null,image_path:image?.path||null});
-   if(error)throw error;announcementForm.reset();$("announcementPublish").checked=true;feedback("announcementFeedback","Announcement saved successfully.");await loadStaffContent();await loadPublicContent();
-  }catch(err){feedback("announcementFeedback",err.message||"Unable to save announcement.",false);}
-  finally{btn.disabled=false;btn.textContent="Save Announcement";}
- });
- const photoForm=$("photoForm");
- if(photoForm)photoForm.addEventListener("submit",async e=>{
-  e.preventDefault();const btn=$("uploadPhoto"),file=$("photoFile").files[0];btn.disabled=true;btn.textContent="Uploading…";
-  try{
-   const image=await uploadImage(file,"campus-photos");
-   const {error}=await db.from("student_life_photos").insert({title:$("photoTitle").value.trim(),caption:$("photoCaption").value.trim()||null,category:$("photoCategory").value,image_url:image.url,image_path:image.path,is_published:$("photoPublish").checked});
-   if(error){await bucket.remove([image.path]);throw error;}photoForm.reset();$("photoPublish").checked=true;feedback("photoFeedback","Photo uploaded successfully.");await loadStaffContent();await loadPublicContent();
-  }catch(err){feedback("photoFeedback",err.message||"Unable to upload photo.",false);}
-  finally{btn.disabled=false;btn.textContent="Upload Photo";}
- });
- document.addEventListener("click",async e=>{
-  const toggleAnn=e.target.closest("[data-ann-toggle]");
-  const delAnn=e.target.closest("[data-ann-delete]");
-  const togglePhoto=e.target.closest("[data-photo-toggle]");
-  const delPhoto=e.target.closest("[data-photo-delete]");
-  try{
-   if(toggleAnn){const {error}=await db.from("student_life_announcements").update({is_published:toggleAnn.dataset.published!=="true",updated_at:new Date().toISOString()}).eq("id",toggleAnn.dataset.annToggle);if(error)throw error;}
-   if(delAnn){if(!confirm("Delete this announcement?"))return;const {error}=await db.from("student_life_announcements").delete().eq("id",delAnn.dataset.annDelete);if(error)throw error;}
-   if(togglePhoto){const {error}=await db.from("student_life_photos").update({is_published:togglePhoto.dataset.published!=="true"}).eq("id",togglePhoto.dataset.photoToggle);if(error)throw error;}
-   if(delPhoto){if(!confirm("Delete this photo from the gallery?"))return;const {error}=await db.from("student_life_photos").delete().eq("id",delPhoto.dataset.photoDelete);if(error)throw error;const path=delPhoto.dataset.path;if(path)await bucket.remove([path]);}
-   if(toggleAnn||delAnn||togglePhoto||delPhoto){await loadStaffContent();await loadPublicContent();}
-  }catch(err){alert("Unable to update public content: "+(err.message||"Please try again."));}
- });
- async function refreshForSession(){
-  const {data:{session}}=await db.auth.getSession();
-  if(session){const contentButton=document.querySelector('.nav button[data-view="content"]');if(contentButton)contentButton.disabled=false;await loadStaffContent();}
- }
- loadPublicContent();
- refreshForSession();
- db.auth.onAuthStateChange((event,session)=>{if(session)setTimeout(refreshForSession,0);});
- const nav=document.getElementById("nav");if(nav)nav.addEventListener("click",e=>{if(e.target.closest('button[data-view="content"]'))loadStaffContent();});
-})();
-<\/script>
++"</body></html>");
 </body></html>");
     w.document.close();w.focus();w.print();return;
     }
@@ -671,4 +574,105 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
 })();
 </script>
 
+
+<script>
+
+(()=> {
+ const db=window.studentLifeSupabase;
+ if(!db)return;
+ const $=id=>document.getElementById(id);
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const bucket=db.storage.from("student-life-public-media");
+ const publicUrl=path=>bucket.getPublicUrl(path).data.publicUrl;
+ const feedback=(id,msg,ok=true)=>{const n=$(id);if(n){n.textContent=msg;n.style.background=ok?"#edf8f2":"#fff4ed";n.style.color=ok?"#17613f":"#9b3d24";n.classList.add("show");}};
+ const validImage=file=>{if(!file)return "Choose an image file.";if(!["image/jpeg","image/png","image/webp"].includes(file.type))return "Use a JPG, PNG, or WebP image.";if(file.size>10485760)return "Image must be 10 MB or smaller.";return "";};
+ const uploadImage=async(file,folder)=>{const err=validImage(file);if(err)throw new Error(err);const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";const path=folder+"/"+crypto.randomUUID()+"."+ext;const {error}=await bucket.upload(path,file,{contentType:file.type,upsert:false,cacheControl:"3600"});if(error)throw error;return {path,url:publicUrl(path)};};
+ async function loadPublicContent(){
+  const [photos,announcements,banners]=await Promise.all([
+   db.from("student_life_photos").select("id,title,caption,category,image_url").eq("is_published",true).neq("category","Homepage Banner").order("display_order").order("created_at",{ascending:false}).limit(6),
+   db.from("student_life_announcements").select("id,title,body,category,image_url,publish_at").eq("is_published",true).lte("publish_at",new Date().toISOString()).or("expires_at.is.null,expires_at.gt."+new Date().toISOString()).order("publish_at",{ascending:false}).limit(6),
+   db.from("student_life_photos").select("id,title,image_url").eq("category","Homepage Banner").eq("is_published",true).order("created_at",{ascending:false}).limit(8)
+  ]);
+  const hero=document.querySelector(".public-hero"),heroSlides=(banners.data||[]).filter(x=>x.image_url);
+  const heroFallback="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=88";
+  if(hero){
+   let slideIndex=0;
+   const showSlide=n=>{
+    if(!heroSlides.length){hero.style.backgroundImage='url("'+heroFallback+'")';return;}
+    slideIndex=(n+heroSlides.length)%heroSlides.length;
+    const candidate=String(heroSlides[slideIndex].image_url||"").trim();
+    const probe=new Image();
+    probe.onload=()=>{hero.style.backgroundImage='url("'+candidate.replace(/["\\\n\r]/g,"")+'")';};
+    probe.onerror=()=>{hero.style.backgroundImage='url("'+heroFallback+'")';};
+    probe.src=candidate;
+    const dots=$("heroDots");
+    if(dots)dots.innerHTML=heroSlides.map((x,i)=>'<button type="button" class="'+(i===slideIndex?'active':'')+'" aria-label="Show slide '+(i+1)+'" data-slide="'+i+'"></button>').join("");
+   };
+   hero.style.backgroundImage='url("'+heroFallback+'")';
+   if(heroSlides.length){
+    showSlide(0);
+    $("heroPrev")?.addEventListener("click",()=>showSlide(slideIndex-1));
+    $("heroNext")?.addEventListener("click",()=>showSlide(slideIndex+1));
+    $("heroDots")?.addEventListener("click",e=>{const b=e.target.closest("[data-slide]");if(b)showSlide(Number(b.dataset.slide));});
+    if(heroSlides.length>1)setInterval(()=>showSlide(slideIndex+1),6500);
+   }
+  }
+  const photoHost=$("publicPhotoGrid");
+  if(photoHost){if(photos.error){photoHost.innerHTML='<p style="grid-column:1/-1;background:#fff;border:1px solid #dce7f0;border-radius:10px;padding:22px;color:#64788b;text-align:center">Campus photos are temporarily unavailable. Please refresh the page later.</p>';}else if(photos.data?.length){photoHost.innerHTML=photos.data.map(p=>'<article class="public-photo-card"><img loading="lazy" src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'"></article>').join("");}else{photoHost.innerHTML='<p style="grid-column:1/-1;background:#fff;border:1px solid #dce7f0;border-radius:10px;padding:22px;color:#64788b;text-align:center">No campus photos have been published yet. Check back soon.</p>';}}
+  const annHost=$("publicAnnouncements");
+  if(annHost&&!announcements.error){annHost.innerHTML=announcements.data?.length?announcements.data.map(a=>'<article class="public-announcement-card"><div class="announcement-meta"><span class="announcement-tag '+(a.category==="Urgent Notice"?"urgent":"")+'">'+esc(a.category)+'</span><span style="font-size:10px;color:#7b8794">'+new Date(a.publish_at).toLocaleDateString()+'</span></div><strong>'+esc(a.title)+'</strong><p>'+esc(a.body)+'</p>'+(a.image_url?'<img loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'">':'')+'</article>').join(""):'<div class="announcement-item"><strong>No new announcements</strong><span>Please check back for Student Life updates.</span></div>';}
+ }
+ async function loadStaffContent(){
+  const [a,p]=await Promise.all([
+   db.from("student_life_announcements").select("*").order("created_at",{ascending:false}),
+   db.from("student_life_photos").select("*").order("created_at",{ascending:false})
+  ]);
+  const ann=$("staffAnnouncementList"),photos=$("staffPhotoList");
+  if(ann)ann.innerHTML=a.error?'<p class="empty">Unable to load announcements: '+esc(a.error.message)+'</p>':a.data?.length?a.data.map(x=>'<article class="content-list-item"><div class="content-item-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(x.category)+' · '+(x.is_published?"Published":"Draft / hidden")+'</small></div><div class="content-item-actions"><button data-ann-toggle="'+x.id+'" data-published="'+x.is_published+'">'+(x.is_published?"Unpublish":"Publish")+'</button><button class="danger" data-ann-delete="'+x.id+'">Delete</button></div></article>').join(""):'<p class="empty">No announcements yet.</p>';
+  if(photos)photos.innerHTML=p.error?'<p class="empty">Unable to load photos: '+esc(p.error.message)+'</p>':p.data?.length?p.data.map(x=>'<article class="content-list-item"><img src="'+esc(x.image_url)+'" alt=""><div class="content-item-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(x.category)+' · '+(x.is_published?"Visible publicly":"Hidden")+'</small></div><div class="content-item-actions"><button data-photo-toggle="'+x.id+'" data-published="'+x.is_published+'">'+(x.is_published?"Hide":"Publish")+'</button><button class="danger" data-photo-delete="'+x.id+'" data-path="'+esc(x.image_path)+'">Delete</button></div></article>').join(""):'<p class="empty">No uploaded photos yet.</p>';
+ }
+ const announcementForm=$("announcementForm");
+ if(announcementForm)announcementForm.addEventListener("submit",async e=>{
+  e.preventDefault();const btn=$("saveAnnouncement"),file=$("announcementImage").files[0];btn.disabled=true;btn.textContent="Saving…";
+  try{
+   let image=null;if(file)image=await uploadImage(file,"announcements");
+   const {error}=await db.from("student_life_announcements").insert({title:$("announcementTitle").value.trim(),body:$("announcementBody").value.trim(),category:$("announcementCategory").value,is_published:$("announcementPublish").checked,image_url:image?.url||null,image_path:image?.path||null});
+   if(error)throw error;announcementForm.reset();$("announcementPublish").checked=true;feedback("announcementFeedback","Announcement saved successfully.");await loadStaffContent();await loadPublicContent();
+  }catch(err){feedback("announcementFeedback",err.message||"Unable to save announcement.",false);}
+  finally{btn.disabled=false;btn.textContent="Save Announcement";}
+ });
+ const photoForm=$("photoForm");
+ if(photoForm)photoForm.addEventListener("submit",async e=>{
+  e.preventDefault();const btn=$("uploadPhoto"),file=$("photoFile").files[0];btn.disabled=true;btn.textContent="Uploading…";
+  try{
+   const image=await uploadImage(file,"campus-photos");
+   const {error}=await db.from("student_life_photos").insert({title:$("photoTitle").value.trim(),caption:$("photoCaption").value.trim()||null,category:$("photoCategory").value,image_url:image.url,image_path:image.path,is_published:$("photoPublish").checked});
+   if(error){await bucket.remove([image.path]);throw error;}photoForm.reset();$("photoPublish").checked=true;feedback("photoFeedback","Photo uploaded successfully.");await loadStaffContent();await loadPublicContent();
+  }catch(err){feedback("photoFeedback",err.message||"Unable to upload photo.",false);}
+  finally{btn.disabled=false;btn.textContent="Upload Photo";}
+ });
+ document.addEventListener("click",async e=>{
+  const toggleAnn=e.target.closest("[data-ann-toggle]");
+  const delAnn=e.target.closest("[data-ann-delete]");
+  const togglePhoto=e.target.closest("[data-photo-toggle]");
+  const delPhoto=e.target.closest("[data-photo-delete]");
+  try{
+   if(toggleAnn){const {error}=await db.from("student_life_announcements").update({is_published:toggleAnn.dataset.published!=="true",updated_at:new Date().toISOString()}).eq("id",toggleAnn.dataset.annToggle);if(error)throw error;}
+   if(delAnn){if(!confirm("Delete this announcement?"))return;const {error}=await db.from("student_life_announcements").delete().eq("id",delAnn.dataset.annDelete);if(error)throw error;}
+   if(togglePhoto){const {error}=await db.from("student_life_photos").update({is_published:togglePhoto.dataset.published!=="true"}).eq("id",togglePhoto.dataset.photoToggle);if(error)throw error;}
+   if(delPhoto){if(!confirm("Delete this photo from the gallery?"))return;const {error}=await db.from("student_life_photos").delete().eq("id",delPhoto.dataset.photoDelete);if(error)throw error;const path=delPhoto.dataset.path;if(path)await bucket.remove([path]);}
+   if(toggleAnn||delAnn||togglePhoto||delPhoto){await loadStaffContent();await loadPublicContent();}
+  }catch(err){alert("Unable to update public content: "+(err.message||"Please try again."));}
+ });
+ async function refreshForSession(){
+  const {data:{session}}=await db.auth.getSession();
+  if(session){const contentButton=document.querySelector('.nav button[data-view="content"]');if(contentButton)contentButton.disabled=false;await loadStaffContent();}
+ }
+ loadPublicContent();
+ refreshForSession();
+ db.auth.onAuthStateChange((event,session)=>{if(session)setTimeout(refreshForSession,0);});
+ const nav=document.getElementById("nav");if(nav)nav.addEventListener("click",e=>{if(e.target.closest('button[data-view="content"]'))loadStaffContent();});
+})();
+
+</script>
 </body></html>
