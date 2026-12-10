@@ -58,6 +58,7 @@
 <label>Benchmark(s) for Success<textarea name="benchmarks" required placeholder="How will you know it is successful? Be specific and give figures/statistics. What are your goals?"></textarea></label>
 <label class="full">Type of Assessment (including instrumentation)<textarea name="assessment" required></textarea></label>
 <label class="full">Total Fund Assistance Requested — list in detail all items you are requesting assistance with. Students are encouraged to submit a pro forma along with this form.<textarea name="funding_details" required></textarea></label>
+<label class="full">Upload Pro Forma (Optional)<input name="pro_forma_file" id="proFormaFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv"><small style="display:block;margin-top:6px;color:#6b7785;font-weight:400">Attach a pro forma or supporting cost estimate (PDF, Word, or Excel). Maximum file size: 10 MB.</small><small id="proFormaFileName" style="display:block;margin-top:4px;color:#1769aa;font-weight:600">No file selected.</small></label>
 <label class="full">Other types of assistance requested — transportation, sound/music requests, COM-FSM room requests, sport equipment, etc. Be specific; include times, destinations, etc.<textarea name="other_assistance"></textarea></label>
 </div>
 <label class="officer-acknowledgement"><input type="checkbox" name="officer_confirmation" value="Confirmed" required> I confirm that I am an officially recognized officer of the student club or organization named above and am authorized to submit this request on its behalf.</label>
@@ -161,6 +162,7 @@ document.querySelectorAll("[data-request]").forEach(button=>button.addEventListe
  $("requestSelection").scrollIntoView({behavior:"smooth",block:"start"});
 }));
 $("participantRosterFile").addEventListener("change",e=>{const f=e.target.files[0];$("rosterFileName").textContent=f?f.name+" ("+(f.size/1024/1024).toFixed(2)+" MB)":"No file selected.";});
+$("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("proFormaFileName").textContent=f?f.name+" ("+(f.size/1024/1024).toFixed(2)+" MB)":"No file selected.";});
 $("activityRequestForm").addEventListener("submit",e=>{
  e.preventDefault();
  const form=e.currentTarget;
@@ -168,10 +170,12 @@ $("activityRequestForm").addEventListener("submit",e=>{
  const rosterFile=data.get("participant_roster_file");
  if(!rosterFile || !rosterFile.name){alert("Please upload the complete participant roster.");return;}
  if(rosterFile.size>10*1024*1024){alert("The participant roster file must be 10 MB or smaller.");return;}
+ const proFormaFile=data.get("pro_forma_file");
+ if(proFormaFile && proFormaFile.name && proFormaFile.size>10*1024*1024){alert("The pro forma file must be 10 MB or smaller.");return;}
  const labels={
  requester_name:"Requester Full Name",email_address:"Email Address (Requester / Student)",student_id:"Student ID Number",officer_position:"Officer Position / Title",organization:"Name of Recognized Student Organization",organization_type:"Type of Student Organization",request_date:"Date of request",
  activity_description:"Description of the Activity",activity_date:"Date of Activity",activity_time:"Time of Activity",participants:"Anticipated number of participants",
- participant_roster_file:"Uploaded participant roster file",outcomes:"Intended Outcome(s) of the Activity",benchmarks:"Benchmark(s) for Success",
+ participant_roster_file:"Uploaded participant roster file",pro_forma_file:"Uploaded pro forma / supporting cost estimate",outcomes:"Intended Outcome(s) of the Activity",benchmarks:"Benchmark(s) for Success",
  assessment:"Type of Assessment (including instrumentation)",funding_details:"Total Fund Assistance Requested",other_assistance:"Other types of assistance requested"
  };
  const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
