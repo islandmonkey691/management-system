@@ -139,12 +139,12 @@
 .announcement-detail-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-start;justify-content:center;padding:5vh 18px;background:#071d30b8;overflow-y:auto}
 .announcement-detail{position:relative;width:min(860px,100%);margin:auto;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 24px 70px #001b2e55}
 .announcement-detail-close{position:absolute;right:16px;top:16px;z-index:2;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:#12324a;font-size:25px;cursor:pointer;box-shadow:0 2px 12px #001b2e30}
-.announcement-detail-image{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;object-position:center;background:#102d3d;padding:10px;box-sizing:border-box}
+.announcement-detail-image{display:block;width:100%;max-height:440px;object-fit:cover;background:#eaf4fb}
 .announcement-detail-content{padding:clamp(22px,5vw,42px)}
 .announcement-detail-content h1{font:700 clamp(27px,5vw,40px)/1.15 Georgia,serif;color:#12324a;margin:13px 0}
 .announcement-detail-content .announcement-full-body{font-size:16px;line-height:1.85;color:#42596b;white-space:pre-wrap;overflow-wrap:anywhere}
 .announcement-detail-back{display:inline-flex;margin-top:25px;padding:10px 16px;border-radius:24px;background:#edf6fb;color:#075985;text-decoration:none;font-weight:750}
-@media(max-width:700px){.public-announcements-section{padding:18px 15px}.public-announcements-list{gap:12px}.public-announcements-list .public-announcement-card{grid-template-columns:1fr;gap:0}.public-announcement-media{min-height:0;max-height:250px}.public-announcement-media img{min-height:0;height:220px;max-height:250px}.public-announcement-copy{padding:18px}.public-announcements-list .public-announcement-card strong{font-size:18px}.public-announcements-list .public-announcement-card p{font-size:13px}.announcement-detail-overlay{padding:12px}.announcement-detail{border-radius:13px}.announcement-detail-image{max-height:65vh;padding:8px}.announcement-detail-content{padding:22px 18px}.announcement-detail-content .announcement-full-body{font-size:14px}}
+@media(max-width:700px){.public-announcements-section{padding:18px 15px}.public-announcements-list{gap:12px}.public-announcements-list .public-announcement-card{grid-template-columns:1fr;gap:0}.public-announcement-media{min-height:0;max-height:250px}.public-announcement-media img{min-height:0;height:220px;max-height:250px}.public-announcement-copy{padding:18px}.public-announcements-list .public-announcement-card strong{font-size:18px}.public-announcements-list .public-announcement-card p{font-size:13px}.announcement-detail-overlay{padding:12px}.announcement-detail{border-radius:13px}.announcement-detail-image{max-height:280px}.announcement-detail-content{padding:22px 18px}.announcement-detail-content .announcement-full-body{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.public-announcements-list .public-announcement-card,.public-announcement-media img{transition:none}}
 
 .public-announcements-list .public-announcement-card:first-child{border-top:0}
@@ -528,7 +528,116 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
       "<div class='section'>ENDORSED BY (ONLY ONES THAT APPLY)</div><div class='endorse'>",endorsementHtml,"</div>",
       "<div class='section'>APPROVED BY</div><div class='twocol'><div><div class='sigline'></div>Joey Oducado, VP for Enrollment Management and Student Services</div><div><div class='sigline'></div><span class='muted'>Date</span></div></div>",
       "<div class='foot'>COM-FSM Student Life · National Campus · Office routing copy · ",esc(r.reference_no),"</div>",
-      "
+      "</body></html>"
+    ].join("");
+    w.document.open();
+    w.document.write(html);
+    w.document.close();
+    w.focus();
+    w.print();
+    return;
+  }
+    const print=e.target.closest("button[data-print]");
+   if(print){
+    const r=cachedRequests.find(x=>x.id===print.dataset.print);if(!r)return;
+    const d=r.request_data||{};
+    const val=(x)=>esc(x||"—");
+    const field=(label,value)=>"<div class='field'><b>"+label+"</b><div class='value'>"+val(value).replace(/\\n/g,"<br>")+"</div></div>";
+    const win=window.open("","_blank");if(!win){alert("Please allow pop-ups to preview the request form.");return;}
+    win.document.write("<!doctype html><html><head><title>"+esc(r.reference_no)+" - Request Form Preview</title><style>"+
+    "@page{size:Letter landscape;margin:8mm}*{box-sizing:border-box}body{font:9px Arial,sans-serif;color:#111;margin:0;background:#eef1f4}.toolbar{position:sticky;top:0;background:#102b46;color:white;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;font:13px Arial,sans-serif}.toolbar button{background:white;color:#102b46;border:0;border-radius:5px;padding:8px 16px;font-weight:bold;cursor:pointer}.sheet{width:10in;min-height:7.45in;margin:18px auto;background:white;padding:18px 22px;box-shadow:0 2px 14px #0002}.head{text-align:center}.head h1{font-size:15px;margin:0 0 2px}.head h2{font-size:11px;margin:0}.head p{font-size:8px;margin:3px 0}.due{text-align:center;font-size:12px;font-weight:bold;text-decoration:underline;margin:7px 0}.row{display:grid;grid-template-columns:repeat(3,1fr)}.field{border:1px solid #333;padding:5px;min-height:47px;margin:-.5px 0 0 -.5px;overflow-wrap:anywhere}.field b{font-size:8px;display:block}.value{padding-top:4px;min-height:22px;white-space:normal;line-height:1.25}.desc .value{min-height:48px}.triple{display:grid;grid-template-columns:repeat(3,1fr);margin-top:5px}.triple .field{min-height:104px}.triple .value{min-height:82px}.funding{display:grid;grid-template-columns:1fr 1fr;margin-top:5px}.funding .field{min-height:105px}.funding .value{min-height:78px}.foot{font-size:7px;text-align:right;margin-top:5px;color:#444}.preview-label{font-weight:bold}@media print{body{background:white}.toolbar{display:none!important}.sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}"+
+    "</style></head><body><div class='toolbar'><span class='preview-label'>PRINT PREVIEW · "+esc(r.reference_no)+"</span><button onclick='window.print()'>Print This Form</button></div><main class='sheet'>"+
+    "<div class='head'><h1>COLLEGE OF MICRONESIA-FSM</h1><h2>DEPARTMENT OF STUDENT SERVICES · STUDENT ACTIVITY &amp; FUNDING REQUEST</h2><p>Complete this form in its entirety and return to the Office of Student Life</p></div><div class='due'>DUE TWO WEEKS BEFORE YOUR EVENT IS SCHEDULED TO TAKE PLACE!</div>"+
+    "<div class='row'>"+field("Name of Requester",d.requester_name)+field("Student ID",d.student_id)+field("Email Address",d.email_address)+"</div>"+
+    "<div class='row'>"+field("Name of Recognized Student Organization",d.organization)+field("Type of Student Organization",d.organization_type)+field("Date of Request",d.request_date)+"</div>"+
+    "<div class='row'>"+field("Description of the Activity",d.activity_description)+field("Date / Time of Activity",(d.activity_date||"")+" "+(d.activity_time||""))+field("Anticipated Participants / Complete Roster",String(d.participants||"—")+" participants · Roster: "+(d.participant_roster_filename||"Not attached"))+"</div>"+
+    "<div class='triple'>"+field("Intended Outcome(s) of the Activity",d.outcomes)+field("Benchmark(s) for Success",d.benchmarks)+field("Type of Assessment (including instrumentation)",d.assessment)+"</div>"+
+    "<div class='funding'>"+field("Total Fund Assistance Requested · List all requested items. Attach a pro forma when available.",(d.funding_details||"—")+"\nPro forma: "+(d.pro_forma_filename||"Not attached"))+field("Other Types of Assistance Requested · Transportation, sound/music, COM-FSM rooms, sports equipment, etc. Include times and destinations.",d.other_assistance)+"</div>"+
+    "<div class='foot'>COM-FSM Student Life · National Campus · Reference: "+esc(r.reference_no)+"</div></main></body></html>");
+    win.document.close();return;
+   }
+  const b=e.target.closest("button[data-review]");if(b){b.disabled=true;const {data:{user}}=await db.auth.getUser();const {error}=await db.from("student_activity_requests").update({status:b.dataset.status,reviewed_at:new Date().toISOString(),reviewed_by:user.id}).eq("id",b.dataset.review);if(error){alert("Could not update request: "+error.message);b.disabled=false;return;}await loadRequests();}
+ });
+
+ let cachedServiceRequests=[];
+ const serviceTypeLabels={club_registration:"Club Registration",complaint:"Complaint",other_request:"Other Request"};
+ const serviceStatusOptions=["Submitted","Under Review","Need Information","Approved","Declined","Completed"];
+ const prettyKey=k=>String(k).replace(/_/g," ");
+ const displayValue=v=>Array.isArray(v)?v.join(", "):(v&&typeof v==="object"?JSON.stringify(v,null,2):(v===true?"Yes":v===false?"No":String(v??"—")));
+ function renderServiceRequests(){
+  const old=document.getElementById("serviceRequestInbox");if(old)old.remove();
+  const host=document.createElement("section");host.id="serviceRequestInbox";host.style.cssText="margin-top:24px;padding-top:18px;border-top:2px solid #dbe5ee";
+  const total=cachedServiceRequests.length;
+  const countType=t=>cachedServiceRequests.filter(r=>r.request_type===t).length;
+  const countStatus=t=>cachedServiceRequests.filter(r=>r.status===t).length;
+  host.innerHTML="<div style='display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap'><div><h2 style='margin:0;color:#102b46'>Other Public Service Requests</h2><p style='margin:4px 0 14px;color:#64748b;font-size:12px'>Club registrations, complaints, and other requests are stored separately from activity and funding requests but reviewed here in the same staff inbox.</p></div><strong style='font-size:13px;color:#102b46'>"+total+" total</strong></div>"+
+  "<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin:0 0 14px'>"+
+  [["Club Registration",countType("club_registration")],["Complaints",countType("complaint")],["Other Requests",countType("other_request")],["Awaiting Review",countStatus("Submitted")+countStatus("Under Review")+countStatus("Need Information")]].map(x=>"<div style='background:#f4f7fb;border:1px solid #e2e8f0;border-radius:9px;padding:10px 12px'><div style='font-size:11px;color:#64748b'>"+x[0]+"</div><strong style='font-size:21px;color:#102b46'>"+x[1]+"</strong></div>").join("")+
+  "</div><div style='display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px'><label style='font-size:12px;color:#475569'>Request type <select id='serviceTypeFilter' style='margin-left:5px;padding:8px;border:1px solid #dbe3eb;border-radius:7px'><option value='all'>All types</option><option value='club_registration'>Club Registration</option><option value='complaint'>Complaints</option><option value='other_request'>Other Requests</option></select></label><label style='font-size:12px;color:#475569'>Status <select id='serviceStatusFilter' style='margin-left:5px;padding:8px;border:1px solid #dbe3eb;border-radius:7px'><option value='all'>All statuses</option>"+serviceStatusOptions.map(x=>"<option>"+x+"</option>").join("")+"</select></label></div><div id='serviceRequestCards'></div>";
+  list.appendChild(host);
+  const cards=host.querySelector("#serviceRequestCards");
+  const draw=()=>{
+   const type=host.querySelector("#serviceTypeFilter").value,status=host.querySelector("#serviceStatusFilter").value;
+   const rows=cachedServiceRequests.filter(r=>(type==="all"||r.request_type===type)&&(status==="all"||r.status===status));
+   if(!rows.length){cards.innerHTML="<p class='empty'>No public service requests match this filter.</p>";return;}
+   cards.innerHTML=rows.map(r=>{
+    const fields=Object.entries(r.request_data||{}).map(([k,v])=>"<div style='padding:9px 10px;background:#f7f9fc;border:1px solid #e8edf3;border-radius:7px;min-width:0'><b style='display:block;color:#526173;font-size:10px;text-transform:uppercase;letter-spacing:.35px;margin-bottom:4px'>"+esc(prettyKey(k))+"</b><div style='font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere'>"+esc(displayValue(v))+"</div></div>").join("");
+    const files=(r.attachment_paths||[]).map((p,i)=>"<button type='button' class='btn secondary' data-service-file='"+esc(p)+"'>Open Attachment "+(i+1)+"</button>").join("");
+    let actions="";
+    if(r.status==="Submitted")actions="<button class='btn secondary' data-service-review='"+r.id+"' data-status='Under Review'>Mark Under Review</button>";
+    if(r.status==="Submitted"||r.status==="Under Review"||r.status==="Need Information"){
+     actions+="<button class='btn secondary' data-service-review='"+r.id+"' data-status='Need Information'>Request Information</button><button class='btn' data-service-review='"+r.id+"' data-status='Approved'>Approve</button><button class='btn secondary' data-service-review='"+r.id+"' data-status='Declined'>Decline</button>";
+    }
+    if(r.status==="Approved")actions="<button class='btn' data-service-review='"+r.id+"' data-status='Completed'>Mark Completed</button>";
+    const reviewed=r.reviewed_at?"<p style='font-size:11px;color:#64748b;margin:8px 0 0'>Last reviewed: "+esc(new Date(r.reviewed_at).toLocaleString())+"</p>":"";
+    const notes=r.review_notes?"<p style='font-size:12px;background:#fff8e9;padding:9px;border-radius:7px;margin:9px 0'><b>Staff review note:</b> "+esc(r.review_notes)+"</p>":"";
+    return "<article style='border:1px solid #dfe7ef;border-radius:11px;padding:15px;margin:10px 0;background:#fff'><div style='display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap'><div><strong style='color:#102b46'>"+esc(r.reference_no)+"</strong><div style='font-size:12px;color:#64748b;margin-top:3px'>"+esc(serviceTypeLabels[r.request_type]||r.request_type)+"</div></div><span class='pill'>"+esc(r.status)+"</span></div><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:12px 0'><div><small style='color:#64748b'>Submitted by</small><div><b>"+esc(r.submitter_name||"Not provided")+"</b></div></div><div><small style='color:#64748b'>Email</small><div>"+esc(r.submitter_email||"Not provided")+"</div></div><div><small style='color:#64748b'>Student ID</small><div>"+esc(r.student_id||"Not provided")+"</div></div><div><small style='color:#64748b'>Received</small><div>"+esc(new Date(r.submitted_at).toLocaleString())+"</div></div></div><details><summary style='cursor:pointer;color:#1769aa;font-weight:650;font-size:12px'>View complete submitted form ("+Object.keys(r.request_data||{}).length+" fields)</summary><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:10px'>"+fields+"</div></details>"+notes+reviewed+"<div style='display:flex;gap:8px;flex-wrap:wrap;margin-top:12px'>"+files+actions+"</div></article>";
+   }).join("");
+  };
+  host.querySelector("#serviceTypeFilter").addEventListener("change",draw);
+  host.querySelector("#serviceStatusFilter").addEventListener("change",draw);
+  draw();
+ }
+ async function loadServiceRequests(){
+  const {data:{session},error:sessionError}=await db.auth.getSession();
+  if(sessionError){list.insertAdjacentHTML("beforeend","<p class='empty'>Unable to verify staff access for public service requests.</p>");return;}
+  if(!session)return;
+  const {data,error}=await db.from("public_service_requests").select("*").order("submitted_at",{ascending:false});
+  if(error){list.insertAdjacentHTML("beforeend","<p class='empty'>Unable to load club registration, complaint, and other requests: "+esc(error.message)+"</p>");return;}
+  cachedServiceRequests=data||[];
+  renderServiceRequests();
+ }
+ async function refreshAllRequests(){
+  await loadRequests();await loadServiceRequests();
+  const all=[...(cachedRequests||[]),...(cachedServiceRequests||[])];
+  const setCount=(id,value)=>{const node=$(id);if(node)node.textContent=String(value)};
+  setCount("requestPendingCount",all.filter(r=>["Submitted","Under Review","Need Information"].includes(r.status)).length);
+  setCount("requestApprovedCount",all.filter(r=>r.status==="Approved").length);
+  setCount("requestRejectedCount",all.filter(r=>["Rejected","Declined"].includes(r.status)).length);
+  setCount("requestTotalCount",all.length);
+ }
+ list.addEventListener("click",async e=>{
+  const file=e.target.closest("button[data-service-file]");
+  if(file){const {data,error}=await db.storage.from("student-life-documents").createSignedUrl(file.dataset.serviceFile,300);if(error){alert("Unable to open attachment: "+error.message);return;}window.open(data.signedUrl,"_blank","noopener");return;}
+  const b=e.target.closest("button[data-service-review]");if(!b)return;
+  const status=b.dataset.status;
+  const update={status,reviewed_at:new Date().toISOString()};
+  if(status==="Need Information"||status==="Declined"){
+   const note=prompt("Add a note for the internal record:");
+   if(note===null)return;
+   update.review_notes=note.trim()||null;
+  }
+  b.disabled=true;const {data:{user}}=await db.auth.getUser();
+  update.reviewed_by=user.id;
+  const {error}=await db.from("public_service_requests").update(update).eq("id",b.dataset.serviceReview);
+  if(error){alert("Could not update request: "+error.message);b.disabled=false;return;}
+  await refreshAllRequests();
+ });
+
+ $("refreshRequests").addEventListener("click",refreshAllRequests);
+ db.auth.onAuthStateChange((event,session)=>{if(session)setTimeout(refreshAllRequests,0);});
+ document.querySelectorAll(".nav button[data-view]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.view==="requests")refreshAllRequests();}));
+})();
 </script>
 
 
@@ -889,162 +998,33 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
 .shell{display:grid!important;grid-template-columns:258px minmax(0,1fr)!important;min-height:100vh;background:#f2f7fc;color:#142b40}
 .shell>.side{position:sticky;top:0;align-self:start;height:100vh;min-height:100vh;overflow-y:auto;display:flex!important;flex-direction:column;background:linear-gradient(180deg,#073b66,#07558a 58%,#06436f);padding:22px 15px 18px;box-shadow:5px 0 24px #052e4d18;border:0}
 .shell .brand{display:flex;align-items:center;gap:11px;padding:0 7px 20px!important;border-bottom:1px solid #ffffff2b}
-.shell .brand strong{font-size:14px;line-height:1.25;color:#fff;letter-spacing:.035em}
-.shell .brand small{display:block;color:#c9e5f8;font-size:11px;margin-top:4px}
+.shell .brand strong{font-size:14px;line-height:1.25;color:#fff;letter-spacing:.035em}.shell .brand small{display:block;color:#c9e5f8;font-size:11px;margin-top:4px}
 .shell .brand .comfsm-seal{width:48px;height:48px;min-width:48px;border:2px solid #fff;border-radius:50%;object-fit:contain;background:#fff}
 .shell .side>.navlabel,.shell .nav .navlabel{display:block!important;color:#9fd5f4;font-size:10px;letter-spacing:1.3px;text-transform:uppercase;margin:20px 10px 7px}
-.shell .nav-slider{display:block;width:100%;min-width:0}
-.shell .nav{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;overflow:visible;padding:0;margin:0}
+.shell .nav-slider{display:block;width:100%;min-width:0}.shell .nav{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;overflow:visible;padding:0;margin:0}
 .shell .nav button{width:100%;min-height:42px;display:flex;align-items:center;gap:10px;white-space:normal;text-align:left;padding:10px 12px;margin:0;border:1px solid transparent;border-radius:9px;background:transparent;color:#e5f3fc;font-size:12px;font-weight:600}
-.shell .nav button span{width:20px;flex:0 0 20px;text-align:center;font-size:16px;color:#a9d9f5}
-.shell .nav button.active,.shell .nav button:hover{background:#ffffff1c;border-color:#ffffff25;color:#fff}
-.shell .nav button:focus-visible,.shell .mobile-nav-toggle:focus-visible{outline:3px solid #8bd8ff;outline-offset:2px}
-.shell .nav-slide-btn{display:none!important}
+.shell .nav button span{width:20px;flex:0 0 20px;text-align:center;font-size:16px;color:#a9d9f5}.shell .nav button.active,.shell .nav button:hover{background:#ffffff1c;border-color:#ffffff25;color:#fff}
+.shell .nav button:focus-visible,.shell .mobile-nav-toggle:focus-visible{outline:3px solid #8bd8ff;outline-offset:2px}.shell .nav-slide-btn{display:none!important}
 .shell .sidefoot{display:block;margin:auto 8px 0;padding-top:18px;color:#b7d8ec;font-size:10px;border-top:1px solid #ffffff26}
-.shell .main{min-width:0;background:#f2f7fc}
-.shell .top{position:sticky;top:0;z-index:20;height:66px;padding:0 clamp(18px,3vw,42px);background:#fff;border-bottom:1px solid #dce8f2;box-shadow:0 3px 14px #0a3b5c0a}
-.shell .crumb{color:#6c8192}.shell .crumb b{color:#07558a}
-.shell .avatar{background:#e2f2fc;color:#07558a;font-weight:800}
-.shell .content{width:min(1400px,94%);padding:30px 0 48px}
-.shell .workspace-welcome{background:linear-gradient(120deg,#073b66,#086da6);border:1px solid #0b659a;box-shadow:0 12px 28px #06436f24}
+.shell .main{min-width:0;background:#f2f7fc}.shell .top{position:sticky;top:0;z-index:20;height:66px;padding:0 clamp(18px,3vw,42px);background:#fff;border-bottom:1px solid #dce8f2;box-shadow:0 3px 14px #0a3b5c0a}
+.shell .crumb{color:#6c8192}.shell .crumb b{color:#07558a}.shell .avatar{background:#e2f2fc;color:#07558a;font-weight:800}
+.shell .content{width:min(1400px,94%);padding:30px 0 48px}.shell .workspace-welcome{background:linear-gradient(120deg,#073b66,#086da6);border:1px solid #0b659a;box-shadow:0 12px 28px #06436f24}
 .shell .workspace-kicker{color:#bceaff}.shell .workspace-welcome p{color:#e0f2fc}
-.shell .btn{background:#0874b5;color:#fff;border:1px solid #0874b5;box-shadow:0 3px 9px #07558a18}
-.shell .btn:hover{background:#075b91}.shell .btn.secondary{background:#fff;color:#07558a;border:1px solid #c8ddeb;box-shadow:none}
-.shell .dashboard-section-title h2,.shell .panel h2{color:#123d5c}
-.shell .card,.shell .panel,.shell .content-tools-card{border:1px solid #dce8f1;box-shadow:0 6px 22px #123d5c0b}
-.shell .ico,.shell .module-icon{background:#e4f3fc;color:#0874b5}.shell .num{color:#07558a}
-.shell .module-card{border-color:#d6e6f1}.shell .module-card:hover{border-color:#78b9df;background:#f5fbff}
-.shell .module-card b{color:#123d5c}.shell .module-card strong,.shell .text-action{color:#0874b5}
-.shell .module-primary{background:#f0f8fe;border-color:#bddcf0}.shell .pill{background:#e6f3fc;color:#07558a}
-.mobile-nav-toggle{display:none}
+.shell .btn{background:#0874b5;color:#fff;border:1px solid #0874b5;box-shadow:0 3px 9px #07558a18}.shell .btn:hover{background:#075b91}
+.shell .btn.secondary{background:#fff;color:#07558a;border:1px solid #c8ddeb;box-shadow:none}.shell .dashboard-section-title h2,.shell .panel h2{color:#123d5c}
+.shell .card,.shell .panel,.shell .content-tools-card{border:1px solid #dce8f1;box-shadow:0 6px 22px #123d5c0b}.shell .ico,.shell .module-icon{background:#e4f3fc;color:#0874b5}.shell .num{color:#07558a}
+.shell .module-card{border-color:#d6e6f1}.shell .module-card:hover{border-color:#78b9df;background:#f5fbff}.shell .module-card b{color:#123d5c}.shell .module-card strong,.shell .text-action{color:#0874b5}
+.shell .module-primary{background:#f0f8fe;border-color:#bddcf0}.shell .pill{background:#e6f3fc;color:#07558a}.mobile-nav-toggle{display:none}
 @media(max-width:900px){.shell{grid-template-columns:220px minmax(0,1fr)!important}.shell>.side{padding:18px 11px}.shell .content{width:94%;padding:24px 0 36px}}
-@media(max-width:700px){
-.shell{display:block!important}.shell>.side{position:relative;top:auto;height:auto;min-height:0;overflow:visible;padding:12px 14px 10px}
+@media(max-width:700px){.shell{display:block!important}.shell>.side{position:relative;top:auto;height:auto;min-height:0;overflow:visible;padding:12px 14px 10px}
 .shell .brand{padding:0 2px 10px!important;border-bottom:1px solid #ffffff26}.shell .brand .comfsm-seal{width:42px;height:42px;min-width:42px}
 .shell .mobile-nav-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:42px;margin-top:10px;border:1px solid #ffffff40;border-radius:9px;background:#ffffff15;color:#fff;font:700 13px sans-serif;cursor:pointer}
-.shell .nav-slider{display:none}.shell .side.menu-open .nav-slider{display:block;padding-top:8px}
-.shell .nav{display:flex;flex-direction:column;max-height:55vh;overflow-y:auto;padding:3px 0}
-.shell .nav button{min-height:43px}.shell .side>.navlabel{display:none!important}
-.shell .side.menu-open>.navlabel{display:block!important;margin:12px 10px 4px}
-.shell .sidefoot{display:none}.shell .top{position:sticky;top:0;height:auto;min-height:56px;padding:9px 14px}
-.shell .content{width:calc(100% - 26px);padding:17px 0 28px}.shell .workspace-welcome{padding:18px}
-.shell .request-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.shell .module-grid,.shell .content-tools-grid{grid-template-columns:1fr}
-}
+.shell .nav-slider{display:none}.shell .side.menu-open .nav-slider{display:block;padding-top:8px}.shell .nav{display:flex;flex-direction:column;max-height:55vh;overflow-y:auto;padding:3px 0}
+.shell .nav button{min-height:43px}.shell .side>.navlabel{display:none!important}.shell .side.menu-open>.navlabel{display:block!important;margin:12px 10px 4px}
+.shell .sidefoot{display:none}.shell .top{position:sticky;top:0;height:auto;min-height:56px;padding:9px 14px}.shell .content{width:calc(100% - 26px);padding:17px 0 28px}
+.shell .workspace-welcome{padding:18px}.shell .request-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.shell .module-grid,.shell .content-tools-grid{grid-template-columns:1fr}}
 @media(max-width:420px){.shell .content{width:calc(100% - 20px)}.shell .panel,.shell .card{padding:12px}.shell .workspace-welcome h1{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.shell *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
-<script id="mobile-admin-navigation">
-(()=>{const side=document.querySelector(".shell>.side"),toggle=document.getElementById("mobileNavToggle"),nav=document.getElementById("nav");if(!side||!toggle||!nav)return;toggle.addEventListener("click",()=>{const open=side.classList.toggle("menu-open");toggle.setAttribute("aria-expanded",String(open));toggle.querySelector("span").textContent=open?"Close menu":"Menu";toggle.firstChild.textContent=open?"✕ ":"☰ ";});nav.addEventListener("click",e=>{if(e.target.closest("button[data-view]")&&window.matchMedia("(max-width:700px)").matches){side.classList.remove("menu-open");toggle.setAttribute("aria-expanded","false");toggle.querySelector("span").textContent="Menu";toggle.firstChild.textContent="☰ ";}});})();
-<\/script>
-</body></html>"
-    ].join("");
-    w.document.open();
-    w.document.write(html);
-    w.document.close();
-    w.focus();
-    w.print();
-    return;
-  }
-    const print=e.target.closest("button[data-print]");
-   if(print){
-    const r=cachedRequests.find(x=>x.id===print.dataset.print);if(!r)return;
-    const d=r.request_data||{};
-    const val=(x)=>esc(x||"—");
-    const field=(label,value)=>"<div class='field'><b>"+label+"</b><div class='value'>"+val(value).replace(/\\n/g,"<br>")+"</div></div>";
-    const win=window.open("","_blank");if(!win){alert("Please allow pop-ups to preview the request form.");return;}
-    win.document.write("<!doctype html><html><head><title>"+esc(r.reference_no)+" - Request Form Preview</title><style>"+
-    "@page{size:Letter landscape;margin:8mm}*{box-sizing:border-box}body{font:9px Arial,sans-serif;color:#111;margin:0;background:#eef1f4}.toolbar{position:sticky;top:0;background:#102b46;color:white;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;font:13px Arial,sans-serif}.toolbar button{background:white;color:#102b46;border:0;border-radius:5px;padding:8px 16px;font-weight:bold;cursor:pointer}.sheet{width:10in;min-height:7.45in;margin:18px auto;background:white;padding:18px 22px;box-shadow:0 2px 14px #0002}.head{text-align:center}.head h1{font-size:15px;margin:0 0 2px}.head h2{font-size:11px;margin:0}.head p{font-size:8px;margin:3px 0}.due{text-align:center;font-size:12px;font-weight:bold;text-decoration:underline;margin:7px 0}.row{display:grid;grid-template-columns:repeat(3,1fr)}.field{border:1px solid #333;padding:5px;min-height:47px;margin:-.5px 0 0 -.5px;overflow-wrap:anywhere}.field b{font-size:8px;display:block}.value{padding-top:4px;min-height:22px;white-space:normal;line-height:1.25}.desc .value{min-height:48px}.triple{display:grid;grid-template-columns:repeat(3,1fr);margin-top:5px}.triple .field{min-height:104px}.triple .value{min-height:82px}.funding{display:grid;grid-template-columns:1fr 1fr;margin-top:5px}.funding .field{min-height:105px}.funding .value{min-height:78px}.foot{font-size:7px;text-align:right;margin-top:5px;color:#444}.preview-label{font-weight:bold}@media print{body{background:white}.toolbar{display:none!important}.sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}"+
-    "</style></head><body><div class='toolbar'><span class='preview-label'>PRINT PREVIEW · "+esc(r.reference_no)+"</span><button onclick='window.print()'>Print This Form</button></div><main class='sheet'>"+
-    "<div class='head'><h1>COLLEGE OF MICRONESIA-FSM</h1><h2>DEPARTMENT OF STUDENT SERVICES · STUDENT ACTIVITY &amp; FUNDING REQUEST</h2><p>Complete this form in its entirety and return to the Office of Student Life</p></div><div class='due'>DUE TWO WEEKS BEFORE YOUR EVENT IS SCHEDULED TO TAKE PLACE!</div>"+
-    "<div class='row'>"+field("Name of Requester",d.requester_name)+field("Student ID",d.student_id)+field("Email Address",d.email_address)+"</div>"+
-    "<div class='row'>"+field("Name of Recognized Student Organization",d.organization)+field("Type of Student Organization",d.organization_type)+field("Date of Request",d.request_date)+"</div>"+
-    "<div class='row'>"+field("Description of the Activity",d.activity_description)+field("Date / Time of Activity",(d.activity_date||"")+" "+(d.activity_time||""))+field("Anticipated Participants / Complete Roster",String(d.participants||"—")+" participants · Roster: "+(d.participant_roster_filename||"Not attached"))+"</div>"+
-    "<div class='triple'>"+field("Intended Outcome(s) of the Activity",d.outcomes)+field("Benchmark(s) for Success",d.benchmarks)+field("Type of Assessment (including instrumentation)",d.assessment)+"</div>"+
-    "<div class='funding'>"+field("Total Fund Assistance Requested · List all requested items. Attach a pro forma when available.",(d.funding_details||"—")+"\nPro forma: "+(d.pro_forma_filename||"Not attached"))+field("Other Types of Assistance Requested · Transportation, sound/music, COM-FSM rooms, sports equipment, etc. Include times and destinations.",d.other_assistance)+"</div>"+
-    "<div class='foot'>COM-FSM Student Life · National Campus · Reference: "+esc(r.reference_no)+"</div></main></body></html>");
-    win.document.close();return;
-   }
-  const b=e.target.closest("button[data-review]");if(b){b.disabled=true;const {data:{user}}=await db.auth.getUser();const {error}=await db.from("student_activity_requests").update({status:b.dataset.status,reviewed_at:new Date().toISOString(),reviewed_by:user.id}).eq("id",b.dataset.review);if(error){alert("Could not update request: "+error.message);b.disabled=false;return;}await loadRequests();}
- });
-
- let cachedServiceRequests=[];
- const serviceTypeLabels={club_registration:"Club Registration",complaint:"Complaint",other_request:"Other Request"};
- const serviceStatusOptions=["Submitted","Under Review","Need Information","Approved","Declined","Completed"];
- const prettyKey=k=>String(k).replace(/_/g," ");
- const displayValue=v=>Array.isArray(v)?v.join(", "):(v&&typeof v==="object"?JSON.stringify(v,null,2):(v===true?"Yes":v===false?"No":String(v??"—")));
- function renderServiceRequests(){
-  const old=document.getElementById("serviceRequestInbox");if(old)old.remove();
-  const host=document.createElement("section");host.id="serviceRequestInbox";host.style.cssText="margin-top:24px;padding-top:18px;border-top:2px solid #dbe5ee";
-  const total=cachedServiceRequests.length;
-  const countType=t=>cachedServiceRequests.filter(r=>r.request_type===t).length;
-  const countStatus=t=>cachedServiceRequests.filter(r=>r.status===t).length;
-  host.innerHTML="<div style='display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap'><div><h2 style='margin:0;color:#102b46'>Other Public Service Requests</h2><p style='margin:4px 0 14px;color:#64748b;font-size:12px'>Club registrations, complaints, and other requests are stored separately from activity and funding requests but reviewed here in the same staff inbox.</p></div><strong style='font-size:13px;color:#102b46'>"+total+" total</strong></div>"+
-  "<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin:0 0 14px'>"+
-  [["Club Registration",countType("club_registration")],["Complaints",countType("complaint")],["Other Requests",countType("other_request")],["Awaiting Review",countStatus("Submitted")+countStatus("Under Review")+countStatus("Need Information")]].map(x=>"<div style='background:#f4f7fb;border:1px solid #e2e8f0;border-radius:9px;padding:10px 12px'><div style='font-size:11px;color:#64748b'>"+x[0]+"</div><strong style='font-size:21px;color:#102b46'>"+x[1]+"</strong></div>").join("")+
-  "</div><div style='display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px'><label style='font-size:12px;color:#475569'>Request type <select id='serviceTypeFilter' style='margin-left:5px;padding:8px;border:1px solid #dbe3eb;border-radius:7px'><option value='all'>All types</option><option value='club_registration'>Club Registration</option><option value='complaint'>Complaints</option><option value='other_request'>Other Requests</option></select></label><label style='font-size:12px;color:#475569'>Status <select id='serviceStatusFilter' style='margin-left:5px;padding:8px;border:1px solid #dbe3eb;border-radius:7px'><option value='all'>All statuses</option>"+serviceStatusOptions.map(x=>"<option>"+x+"</option>").join("")+"</select></label></div><div id='serviceRequestCards'></div>";
-  list.appendChild(host);
-  const cards=host.querySelector("#serviceRequestCards");
-  const draw=()=>{
-   const type=host.querySelector("#serviceTypeFilter").value,status=host.querySelector("#serviceStatusFilter").value;
-   const rows=cachedServiceRequests.filter(r=>(type==="all"||r.request_type===type)&&(status==="all"||r.status===status));
-   if(!rows.length){cards.innerHTML="<p class='empty'>No public service requests match this filter.</p>";return;}
-   cards.innerHTML=rows.map(r=>{
-    const fields=Object.entries(r.request_data||{}).map(([k,v])=>"<div style='padding:9px 10px;background:#f7f9fc;border:1px solid #e8edf3;border-radius:7px;min-width:0'><b style='display:block;color:#526173;font-size:10px;text-transform:uppercase;letter-spacing:.35px;margin-bottom:4px'>"+esc(prettyKey(k))+"</b><div style='font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere'>"+esc(displayValue(v))+"</div></div>").join("");
-    const files=(r.attachment_paths||[]).map((p,i)=>"<button type='button' class='btn secondary' data-service-file='"+esc(p)+"'>Open Attachment "+(i+1)+"</button>").join("");
-    let actions="";
-    if(r.status==="Submitted")actions="<button class='btn secondary' data-service-review='"+r.id+"' data-status='Under Review'>Mark Under Review</button>";
-    if(r.status==="Submitted"||r.status==="Under Review"||r.status==="Need Information"){
-     actions+="<button class='btn secondary' data-service-review='"+r.id+"' data-status='Need Information'>Request Information</button><button class='btn' data-service-review='"+r.id+"' data-status='Approved'>Approve</button><button class='btn secondary' data-service-review='"+r.id+"' data-status='Declined'>Decline</button>";
-    }
-    if(r.status==="Approved")actions="<button class='btn' data-service-review='"+r.id+"' data-status='Completed'>Mark Completed</button>";
-    const reviewed=r.reviewed_at?"<p style='font-size:11px;color:#64748b;margin:8px 0 0'>Last reviewed: "+esc(new Date(r.reviewed_at).toLocaleString())+"</p>":"";
-    const notes=r.review_notes?"<p style='font-size:12px;background:#fff8e9;padding:9px;border-radius:7px;margin:9px 0'><b>Staff review note:</b> "+esc(r.review_notes)+"</p>":"";
-    return "<article style='border:1px solid #dfe7ef;border-radius:11px;padding:15px;margin:10px 0;background:#fff'><div style='display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap'><div><strong style='color:#102b46'>"+esc(r.reference_no)+"</strong><div style='font-size:12px;color:#64748b;margin-top:3px'>"+esc(serviceTypeLabels[r.request_type]||r.request_type)+"</div></div><span class='pill'>"+esc(r.status)+"</span></div><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:12px 0'><div><small style='color:#64748b'>Submitted by</small><div><b>"+esc(r.submitter_name||"Not provided")+"</b></div></div><div><small style='color:#64748b'>Email</small><div>"+esc(r.submitter_email||"Not provided")+"</div></div><div><small style='color:#64748b'>Student ID</small><div>"+esc(r.student_id||"Not provided")+"</div></div><div><small style='color:#64748b'>Received</small><div>"+esc(new Date(r.submitted_at).toLocaleString())+"</div></div></div><details><summary style='cursor:pointer;color:#1769aa;font-weight:650;font-size:12px'>View complete submitted form ("+Object.keys(r.request_data||{}).length+" fields)</summary><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:10px'>"+fields+"</div></details>"+notes+reviewed+"<div style='display:flex;gap:8px;flex-wrap:wrap;margin-top:12px'>"+files+actions+"</div></article>";
-   }).join("");
-  };
-  host.querySelector("#serviceTypeFilter").addEventListener("change",draw);
-  host.querySelector("#serviceStatusFilter").addEventListener("change",draw);
-  draw();
- }
- async function loadServiceRequests(){
-  const {data:{session},error:sessionError}=await db.auth.getSession();
-  if(sessionError){list.insertAdjacentHTML("beforeend","<p class='empty'>Unable to verify staff access for public service requests.</p>");return;}
-  if(!session)return;
-  const {data,error}=await db.from("public_service_requests").select("*").order("submitted_at",{ascending:false});
-  if(error){list.insertAdjacentHTML("beforeend","<p class='empty'>Unable to load club registration, complaint, and other requests: "+esc(error.message)+"</p>");return;}
-  cachedServiceRequests=data||[];
-  renderServiceRequests();
- }
- async function refreshAllRequests(){
-  await loadRequests();await loadServiceRequests();
-  const all=[...(cachedRequests||[]),...(cachedServiceRequests||[])];
-  const setCount=(id,value)=>{const node=$(id);if(node)node.textContent=String(value)};
-  setCount("requestPendingCount",all.filter(r=>["Submitted","Under Review","Need Information"].includes(r.status)).length);
-  setCount("requestApprovedCount",all.filter(r=>r.status==="Approved").length);
-  setCount("requestRejectedCount",all.filter(r=>["Rejected","Declined"].includes(r.status)).length);
-  setCount("requestTotalCount",all.length);
- }
- list.addEventListener("click",async e=>{
-  const file=e.target.closest("button[data-service-file]");
-  if(file){const {data,error}=await db.storage.from("student-life-documents").createSignedUrl(file.dataset.serviceFile,300);if(error){alert("Unable to open attachment: "+error.message);return;}window.open(data.signedUrl,"_blank","noopener");return;}
-  const b=e.target.closest("button[data-service-review]");if(!b)return;
-  const status=b.dataset.status;
-  const update={status,reviewed_at:new Date().toISOString()};
-  if(status==="Need Information"||status==="Declined"){
-   const note=prompt("Add a note for the internal record:");
-   if(note===null)return;
-   update.review_notes=note.trim()||null;
-  }
-  b.disabled=true;const {data:{user}}=await db.auth.getUser();
-  update.reviewed_by=user.id;
-  const {error}=await db.from("public_service_requests").update(update).eq("id",b.dataset.serviceReview);
-  if(error){alert("Could not update request: "+error.message);b.disabled=false;return;}
-  await refreshAllRequests();
- });
-
- $("refreshRequests").addEventListener("click",refreshAllRequests);
- db.auth.onAuthStateChange((event,session)=>{if(session)setTimeout(refreshAllRequests,0);});
- document.querySelectorAll(".nav button[data-view]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.view==="requests")refreshAllRequests();}));
-})();
-</script>
+<script id="mobile-admin-navigation">(()=>{const side=document.querySelector(".shell>.side"),toggle=document.getElementById("mobileNavToggle"),nav=document.getElementById("nav");if(!side||!toggle||!nav)return;toggle.addEventListener("click",()=>{const open=side.classList.toggle("menu-open");toggle.setAttribute("aria-expanded",String(open));toggle.querySelector("span").textContent=open?"Close menu":"Menu";toggle.firstChild.textContent=open?"✕ ":"☰ ";});nav.addEventListener("click",e=>{if(e.target.closest("button[data-view]")&&window.matchMedia("(max-width:700px)").matches){side.classList.remove("menu-open");toggle.setAttribute("aria-expanded","false");toggle.querySelector("span").textContent="Menu";toggle.firstChild.textContent="☰ ";}});})();</script>
 </body></html>
