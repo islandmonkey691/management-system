@@ -4,41 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#082d49">
-<meta name="description" content="COM-FSM Student Life administration portal.">
-<title>Administrator Portal | COM-FSM Student Life</title>
+<meta name="description" content="COM-FSM Student Life administrator sign-in.">
+<title>Administrator Login | COM-FSM Student Life</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#082d49;--blue:#126da7;--sky:#78c7e8;--gold:#e7c879;--ink:#183b56;--muted:#637f94;--pale:#f2f8fd;--line:#d8eaf7}
-*{box-sizing:border-box}body{margin:0;background:var(--pale);color:var(--ink);font-family:'DM Sans',sans-serif}
-header{height:70px;background:#e7f3ff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1160px)/2))}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#155b91;font-weight:900}.mark{width:38px;height:38px;border-radius:12px;background:#126da7;color:white;display:grid;place-items:center}
-.navlink{font-size:13px;font-weight:800;text-decoration:none;color:#155b91;background:#dff0ff;padding:10px 14px;border-radius:999px}
-main{max-width:1160px;margin:0 auto;padding:38px 22px 70px}
+:root{--blue:#126da7;--ink:#183b56;--muted:#637f94;--line:#d8eaf7}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#061f36,#0b4665 58%,#082d49);color:var(--ink);font-family:'DM Sans',sans-serif;display:flex;flex-direction:column}
+header{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1080px)/2))}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#eaf7ff;font-weight:900}.mark{width:38px;height:38px;border-radius:12px;background:#ffffff18;border:1px solid #ffffff55;color:white;display:grid;place-items:center}
+.navlink{font-size:12px;font-weight:800;text-decoration:none;color:#eaf7ff;border:1px solid #ffffff55;padding:10px 14px;border-radius:999px}
+main{width:min(100% - 32px,470px);margin:auto;padding:35px 0 55px}
+.panel{background:white;border:1px solid #ffffffa8;border-radius:22px;padding:30px;box-shadow:0 22px 70px #00182770}
+.login-mark{width:52px;height:52px;border-radius:16px;background:#eaf5ff;display:grid;place-items:center;font-size:23px;margin-bottom:18px}
 .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:900;color:#278bda}
-h1{font:700 clamp(32px,5vw,45px) 'Playfair Display',serif;color:#123f61;margin:9px 0}
-.intro{color:var(--muted);font-size:14px;line-height:1.7;margin:0;max-width:700px}
-.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:20px;margin-top:28px}
-.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 12px 32px #17332f08}
-.panel h2{font:700 23px 'Playfair Display',serif;color:#123f61;margin:0 0 9px}
-.panel p{color:var(--muted);font-size:13px;line-height:1.7}
-.login-mark{width:50px;height:50px;border-radius:16px;background:#eaf5ff;display:grid;place-items:center;font-size:23px;margin-bottom:17px}
+h1{font:700 31px 'Playfair Display',serif;color:#123f61;margin:9px 0}
+p{color:var(--muted);font-size:13px;line-height:1.7}
+.field-label{display:block;font-size:12px;font-weight:800;color:#365b75;margin:19px 0 7px}
+input{width:100%;padding:13px 14px;border:1px solid #cbdfea;border-radius:11px;font:14px 'DM Sans',sans-serif;background:#f3f7fa;color:#8aa0af}
+button{width:100%;margin-top:19px;border:0;border-radius:11px;padding:14px;background:#9bb8ca;color:white;font-weight:900;letter-spacing:.6px;cursor:not-allowed}
 .notice{border:1px solid #f0dfb4;background:#fff9e9;color:#735b27;border-radius:13px;padding:14px 15px;font-size:12px;line-height:1.65;margin-top:20px}
-.field-label{display:block;font-size:12px;font-weight:800;color:#365b75;margin:18px 0 7px}
-input{width:100%;padding:13px 14px;border:1px solid #cbdfea;border-radius:11px;font:14px 'DM Sans',sans-serif;background:#fbfdff;color:var(--ink)}
-input:disabled{background:#f3f7fa;color:#8aa0af}
-button{width:100%;margin-top:18px;border:0;border-radius:11px;padding:14px;background:#9bb8ca;color:white;font-weight:900;letter-spacing:.6px;cursor:not-allowed}
-.secure-note{font-size:11px!important;color:#8298a8!important;margin:12px 0 0}
-.feature-list{display:grid;gap:12px;margin-top:18px}
-.feature{display:flex;gap:13px;align-items:flex-start;padding:14px;border:1px solid #e1edf5;border-radius:13px;background:#fbfdff}
-.feature-icon{width:37px;height:37px;flex:0 0 37px;border-radius:11px;background:#eaf5ff;display:grid;place-items:center;font-size:18px}
-.feature strong{display:block;color:#204d6b;font-size:13px;margin:1px 0 4px}
-.feature span{display:block;color:var(--muted);font-size:12px;line-height:1.55}
-.campus-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
-.campus{background:#edf6fc;color:#28658c;border:1px solid #d9eaf5;padding:8px 11px;border-radius:999px;font-size:11px;font-weight:800}
-footer{text-align:center;padding:23px 15px;color:#648198;font-size:12px;background:#e7f3ff}
-@media(max-width:760px){.layout{grid-template-columns:1fr}main{padding:30px 16px 55px}header{padding:0 14px}.brand{font-size:13px}.navlink{font-size:11px;padding:9px 11px}}
+footer{text-align:center;padding:22px 15px;color:#d9eff8;font-size:11px;letter-spacing:.5px}
+@media(max-width:520px){header{padding:0 14px}.brand{font-size:13px}.navlink{font-size:11px;padding:9px 11px}.panel{padding:25px 21px}}
 </style>
 </head>
 <body>
@@ -47,38 +35,19 @@ footer{text-align:center;padding:23px 15px;color:#648198;font-size:12px;backgrou
 <a class="navlink" href="index.html">← Public website</a>
 </header>
 <main>
-<div class="eyebrow">Student Engagement & Campus Life</div>
-<h1>Administrator Portal</h1>
-<p class="intro">A dedicated workspace for Student Life administrators to review campus activity reports, manage submissions, and keep student engagement records organized.</p>
-<div class="layout">
 <section class="panel">
 <div class="login-mark" aria-hidden="true">🔐</div>
-<h2>Administrator Login</h2>
-<p>Administrator access is separate from the campus activity-report submission area.</p>
+<div class="eyebrow">Student Engagement & Campus Life</div>
+<h1>Administrator Login</h1>
+<p>Sign-in for authorized Student Life administrators. The dashboard workspace is kept on a separate page and is not displayed on this login screen.</p>
 <label class="field-label" for="admin-email">Administrator email</label>
-<input id="admin-email" type="email" placeholder="Authentication setup required" disabled>
+<input id="admin-email" type="email" placeholder="Secure sign-in setup required" disabled>
 <label class="field-label" for="admin-password">Password</label>
-<input id="admin-password" type="password" placeholder="Authentication setup required" disabled>
+<input id="admin-password" type="password" placeholder="Secure sign-in setup required" disabled>
 <button type="button" disabled>SECURE SIGN-IN NOT CONNECTED</button>
-<div class="notice"><strong>Security notice:</strong> This portal's interface has been created, but secure sign-in and live data access have not been connected yet. No password is being collected. Authentication must be configured before administrator access is enabled.</div>
-<p class="secure-note">Do not enter or share your password on this preview page.</p>
+<div class="notice"><strong>Security notice:</strong> Secure authentication and database access have not been connected yet. No password is being collected. Administrator access will be enabled only after secure sign-in and permissions are configured.</div>
 </section>
-<section class="panel">
-<h2>Dashboard workspace</h2>
-<p>The administrator workspace is organized around these Student Life tasks.</p>
-<div class="feature-list">
-<div class="feature"><div class="feature-icon">📋</div><div><strong>Activity Reports</strong><span>Review submitted reports, photos, dates, venues, participants, and outcomes.</span></div></div>
-<div class="feature"><div class="feature-icon">🏫</div><div><strong>Campus Records</strong><span>Keep submissions organized by campus and reporting period.</span></div></div>
-<div class="feature"><div class="feature-icon">👥</div><div><strong>Student Organizations</strong><span>Maintain club information, officers, and membership records.</span></div></div>
-<div class="feature"><div class="feature-icon">📊</div><div><strong>Reports & Summaries</strong><span>Prepare activity summaries and printable records for Student Life reporting.</span></div></div>
-</div>
-<div class="eyebrow" style="margin-top:23px">Campus coverage</div>
-<div class="campus-list">
-<span class="campus">National</span><span class="campus">Chuuk</span><span class="campus">Kosrae</span><span class="campus">Pohnpei</span><span class="campus">Yap</span><span class="campus">CTEC</span><span class="campus">FMI</span>
-</div>
-</section>
-</div>
 </main>
-<footer>COM-FSM | Student Life · Administrator Portal</footer>
+<footer>COM-FSM | Student Life · Administrator Access</footer>
 </body>
 </html>
