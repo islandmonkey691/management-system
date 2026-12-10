@@ -578,7 +578,7 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
 </style>
 <script id="mobile-admin-navigation">
 (()=>{const side=document.querySelector(".shell>.side"),toggle=document.getElementById("mobileNavToggle"),nav=document.getElementById("nav");if(!side||!toggle||!nav)return;toggle.addEventListener("click",()=>{const open=side.classList.toggle("menu-open");toggle.setAttribute("aria-expanded",String(open));toggle.querySelector("span").textContent=open?"Close menu":"Menu";toggle.firstChild.textContent=open?"✕ ":"☰ ";});nav.addEventListener("click",e=>{if(e.target.closest("button[data-view]")&&window.matchMedia("(max-width:700px)").matches){side.classList.remove("menu-open");toggle.setAttribute("aria-expanded","false");toggle.querySelector("span").textContent="Menu";toggle.firstChild.textContent="☰ ";}});})();
-</script>
+<\/script>
 </body></html>"
     ].join("");
     w.document.open();
