@@ -30,7 +30,7 @@
 .public-section-heading{margin:0 0 14px}.public-section-heading h2{font-size:21px;color:#102b46;margin:0 0 4px}.public-section-heading p{font-size:13px;color:#6b7785;margin:0}
 .public-content-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:20px;align-items:start}
 .request-panel,.public-info-panel{background:#fff;border:1px solid #e1e8ef;border-radius:16px;padding:23px;box-shadow:0 8px 25px #102b4609}.request-panel h2,.public-info-panel h2{font-size:18px;color:#102b46;margin:0 0 5px}.request-panel .lead{color:#6b7785;margin:0 0 18px;font-size:13px}
-.request-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.request-option{display:flex;align-items:center;gap:13px;text-align:left;padding:16px;border:1px solid #e1e8ef;border-radius:12px;background:#fff;color:#182433;cursor:pointer;transition:.15s;font:inherit;min-width:0}.request-option:hover,.request-option:focus-visible{border-color:#1769aa;background:#f7fbff;outline:3px solid #1769aa20}.request-option.selected{border-color:#1769aa;background:#edf6ff;box-shadow:inset 0 0 0 1px #1769aa}.request-icon{flex:0 0 42px;width:42px;height:42px;border-radius:11px;background:#eaf3fb;color:#1769aa;display:grid;place-items:center;font-size:20px}.request-option strong{display:block;color:#102b46;font-size:14px}.request-option small{display:block;color:#6b7785;margin-top:3px;font-size:12px}
+.request-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.request-option{display:flex;align-items:center;gap:13px;text-align:left;padding:16px;border:1px solid #e1e8ef;border-radius:12px;background:#fff;color:#182433;cursor:pointer;transition:.15s;font:inherit;min-width:0}.request-option:hover,.request-option:focus-visible{border-color:#1769aa;background:#f7fbff;outline:3px solid #1769aa20}.request-option.selected{border-color:#1769aa;background:#edf6ff;box-shadow:inset 0 0 0 1px #1769aa}.request-option:disabled{cursor:not-allowed;opacity:.62;background:#f8fafc}.request-link{text-decoration:none}.request-link .request-arrow{margin-left:auto;color:#1769aa;font-size:20px;font-weight:800;flex:0 0 auto}.request-icon{flex:0 0 42px;width:42px;height:42px;border-radius:11px;background:#eaf3fb;color:#1769aa;display:grid;place-items:center;font-size:20px}.request-option strong{display:block;color:#102b46;font-size:14px}.request-option small{display:block;color:#6b7785;margin-top:3px;font-size:12px}
 .selection-message{display:none;margin-top:20px;padding:16px;border-radius:12px;background:#f3f8fc;border:1px solid #d8e7f4}.selection-message.show{display:block}.selection-message strong{color:#102b46}.selection-message p{margin:5px 0 0;color:#637386;font-size:13px}
 .public-side-stack{display:grid;gap:16px}.public-info-panel p{color:#6b7785;font-size:12px;margin:0 0 12px}.track-row{display:flex;gap:8px}.track-row input{min-width:0;flex:1;border:1px solid #dbe3eb;border-radius:8px;padding:11px;font:inherit;text-transform:uppercase}.track-row button{border:0;border-radius:8px;background:#1769aa;color:#fff;padding:0 14px;font-weight:700;cursor:pointer}.track-result{display:none;margin-top:12px;padding:12px;border-radius:9px;background:#f3f8fc;border:1px solid #d8e7f4;font-size:12px;color:#28445d;overflow-wrap:anywhere}.track-result.show{display:block}.track-status{display:inline-block;border-radius:20px;padding:3px 9px;background:#e5eff8;color:#24557d;font-weight:750;margin:5px 0}
 .announcement-item{padding:12px 0;border-top:1px solid #edf0f4}.announcement-item:first-of-type{border-top:0;padding-top:5px}.announcement-item strong{display:block;color:#102b46;font-size:13px}.announcement-item span{display:block;color:#6b7785;font-size:11px;margin-top:3px}
@@ -50,46 +50,14 @@
 <section class="request-panel">
 <h2>Student Life Services</h2><p class="lead">Choose the request category that best matches what you need.</p>
 <div class="request-options">
-<button type="button" class="request-option" data-request="Register a Student Club or Organization"><span class="request-icon">♧</span><span><strong>Register a Student Club or Organization</strong><small>Start a new student club or organization registration.</small></span></button>
-<button type="button" class="request-option" data-request="Student Activity & Funding Request"><span class="request-icon">▦</span><span><strong>Student Activity &amp; Funding Request</strong><small>Request approval and funding support for a student activity or event.</small></span></button>
-<button type="button" class="request-option" data-request="Complaint"><span class="request-icon">⚑</span><span><strong>Complaint</strong><small>Share a concern with the Student Life Office.</small></span></button>
-<button type="button" class="request-option" data-request="Other"><span class="request-icon">＋</span><span><strong>Other</strong><small>For requests that do not fit the categories above.</small></span></button>
+<button type="button" class="request-option" disabled aria-disabled="true"><span class="request-icon">♧</span><span><strong>Register a Student Club or Organization</strong><small>Registration form coming soon.</small></span></button>
+<a class="request-option request-link" href="activity-request.html"><span class="request-icon">▦</span><span><strong>Student Activity &amp; Funding Request</strong><small>Open the activity and funding request form.</small></span><span class="request-arrow">→</span></a>
+<button type="button" class="request-option" disabled aria-disabled="true"><span class="request-icon">⚑</span><span><strong>Complaint</strong><small>Complaint form coming soon.</small></span></button>
+<button type="button" class="request-option" disabled aria-disabled="true"><span class="request-icon">＋</span><span><strong>Other</strong><small>Other request form coming soon.</small></span></button>
 </div>
-<div class="selection-message" id="requestSelection" role="region" aria-live="polite">
-<strong id="selectedRequest">Student Activity &amp; Funding Request</strong>
-<p>Complete the official request below. Submit it at least two weeks before your event. Signature, endorsement, verification, and approval sections are reserved for the Student Life Office and college officials.</p>
-<form id="activityRequestForm" class="activity-form">
-<div class="form-section"><h3>College of Micronesia-FSM · Department of Student Services</h3><p><b>Student Activity &amp; Funding Request</b><br><b>DUE TWO WEEKS BEFORE YOUR EVENT IS SCHEDULED TO TAKE PLACE!</b></p>
-<div class="form-fields">
-<label>Requester Full Name<input name="requester_name" autocomplete="name" required></label>
-<label>Email Address (Requester / Student)<input name="email_address" type="email" autocomplete="email" required></label>
-<label>Student ID Number<input name="student_id" required></label>
-<label>Officer Position / Title<input name="officer_position" required placeholder="e.g., President, Vice President, Secretary, Treasurer"></label>
-<label>Name of Recognized Student Organization<input name="organization" required></label>
-<label>Type of Student Organization<input name="organization_type" required></label>
-<label>Date of request<input name="request_date" type="date" required></label>
-<label class="full">Description of the Activity<textarea name="activity_description" required></textarea></label>
-<label>Date of Activity<input name="activity_date" type="date" required></label>
-<label>Time of Activity<input name="activity_time" type="time" required></label>
-<label>Anticipated number of participants<input name="participants" type="number" min="0" required></label>
-<label class="full">Upload Complete Roster of Participants<input name="participant_roster_file" id="participantRosterFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.jpg,.jpeg,.png" required><small style="display:block;margin-top:6px;color:#6b7785;font-weight:400">Upload the participant roster as a PDF, Word, Excel, CSV, or image file. Maximum file size: 10 MB.</small><small id="rosterFileName" style="display:block;margin-top:4px;color:#1769aa;font-weight:600">No file selected.</small></label>
-<label>Intended Outcome(s) of the Activity<textarea name="outcomes" required placeholder="Why are you doing this activity? What do you hope to achieve? How will this help your club and club participants?"></textarea></label>
-<label>Benchmark(s) for Success<textarea name="benchmarks" required placeholder="How will you know it is successful? Be specific and give figures/statistics. What are your goals?"></textarea></label>
-<label class="full">Type of Assessment (including instrumentation)<textarea name="assessment" required></textarea></label>
-<label class="full">Total Fund Assistance Requested — list in detail all items you are requesting assistance with. Students are encouraged to submit a pro forma along with this form.<textarea name="funding_details" required></textarea></label>
-<label class="full">Upload Pro Forma (Optional)<input name="pro_forma_file" id="proFormaFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv"><small style="display:block;margin-top:6px;color:#6b7785;font-weight:400">Attach a pro forma or supporting cost estimate (PDF, Word, or Excel). Maximum file size: 10 MB.</small><small id="proFormaFileName" style="display:block;margin-top:4px;color:#1769aa;font-weight:600">No file selected.</small></label>
-<label class="full">Other types of assistance requested — transportation, sound/music requests, COM-FSM room requests, sport equipment, etc. Be specific; include times, destinations, etc.<textarea name="other_assistance"></textarea></label>
-</div>
-<label class="officer-acknowledgement"><input type="checkbox" name="officer_confirmation" value="Confirmed" required> I confirm that I am an officially recognized officer of the student club or organization named above and am authorized to submit this request on its behalf.</label>
-</div>
-<p class="office-sign-note"><b>Eligibility:</b> Only recognized student club and organization officers may submit Student Activity &amp; Funding Requests. General members and other students should contact their club or organization officers.
-<br><br><b>Office use only:</b> The signature, endorsement, noted-by, confirmed-and-verified, and approval sections are not completed by the student. They will be completed by the Student Life Office and relevant college officials.</p>
-<div id="submissionMessage" class="office-sign-note" role="status" aria-live="polite" hidden></div><div class="form-actions"><button class="btn" id="submitActivityRequest" type="submit">Submit Request for Review</button></div>
-</form>
 
-</div>
 </section>
-<p class="public-note">Only recognized student club and organization officers may submit Student Activity &amp; Funding Requests. Other students may contact the Student Life Office for assistance.</p>
+<p class="public-note">Student Activity &amp; Funding is currently available online. Registration, complaint, and other request forms will be added later.</p>
 </div>
 <aside class="public-side-stack">
 <section class="public-info-panel" aria-labelledby="trackHeading"><h2 id="trackHeading">Track Your Request</h2><p>Enter the reference number you received after submitting your request.</p><form id="trackRequestForm" class="track-row"><input id="trackReference" aria-label="Request reference number" placeholder="SL-REQ-2026-XXXXXXXX" autocomplete="off" required><button type="submit">Check</button></form><div id="trackResult" class="track-result" role="status" aria-live="polite"></div></section>
@@ -181,12 +149,6 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 $("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-view]");if(!b)return;document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===b.dataset.view));$("crumb").textContent=b.textContent.trim()});
 document.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>{const target=document.querySelector('.nav button[data-view="'+b.dataset.jump+'"]');if(target)target.click()}));
 document.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>{const target=document.querySelector('.nav button[data-view="'+b.dataset.jump+'"]');if(target)target.click()}));
-document.querySelectorAll("[data-request]").forEach(button=>button.addEventListener("click",()=>{
- document.querySelectorAll("[data-request]").forEach(item=>item.classList.toggle("selected",item===button));
- $("selectedRequest").textContent=button.dataset.request;
- $("requestSelection").classList.add("show");
- $("requestSelection").scrollIntoView({behavior:"smooth",block:"start"});
-}));
 $("participantRosterFile").addEventListener("change",e=>{const f=e.target.files[0];$("rosterFileName").textContent=f?f.name+" ("+(f.size/1024/1024).toFixed(2)+" MB)":"No file selected.";});
 $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("proFormaFileName").textContent=f?f.name+" ("+(f.size/1024/1024).toFixed(2)+" MB)":"No file selected.";});
 
