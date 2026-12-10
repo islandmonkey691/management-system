@@ -40,6 +40,22 @@
 @media(max-width:620px){.public-header{padding:13px 4%}.public-brand strong{font-size:13px}.public-logo{width:42px;height:42px}.public-header-actions>span{display:none}.public-header-actions button{padding:8px 10px;font-size:12px}.public-main{width:92%;padding:18px 0 24px}.public-hero{min-height:300px;border-radius:15px;padding:24px;background-position:58% center;margin-bottom:22px}.public-hero:before{background:linear-gradient(90deg,#0b2238ed 0%,#102b46c9 72%,#102b4666 100%)}.public-hero h1{font-size:32px}.public-content-grid{gap:14px}.request-panel,.public-info-panel{padding:17px}.request-options{grid-template-columns:1fr}.request-option{padding:14px}.public-side-stack{grid-template-columns:1fr}.track-row button{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){.request-option{transition:none;scroll-behavior:auto}}
 
+/* Campus Highlights slideshow */
+.campus-slideshow{position:relative;min-height:290px;border-radius:15px;overflow:hidden;background:#102b46;display:grid;place-items:center}
+.campus-slide{position:relative;display:block;width:100%;min-height:290px;color:#fff;text-decoration:none;background:#102b46}
+.campus-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82}
+.campus-slide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071d32d9,#071d3240 85%)}
+.campus-slide-copy{position:absolute;z-index:1;left:clamp(18px,4vw,38px);right:70px;bottom:30px;text-shadow:0 2px 10px #0008}
+.campus-slide-copy strong{display:block;font-size:clamp(20px,3vw,30px);line-height:1.15}
+.campus-slide-copy span{display:block;margin-top:7px;font-size:13px;color:#e8f1f8}
+.campus-slide-count{position:absolute;z-index:2;right:18px;top:16px;padding:5px 9px;border-radius:20px;background:#071d3288;color:#fff;font-size:11px}
+.campus-slide-controls{position:absolute;z-index:3;right:14px;bottom:16px;display:flex;gap:7px}
+.campus-slide-controls button{width:36px;height:36px;border:1px solid #ffffff99;border-radius:50%;background:#071d3288;color:#fff;font-size:20px;cursor:pointer}
+.campus-slide-empty{padding:45px 20px;text-align:center;color:#eaf3fb}
+.campus-gallery-link{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;color:#718096;font-size:12px}
+.campus-gallery-link a{color:#1769aa;font-weight:800;text-decoration:none}
+.campus-gallery-link a:hover{text-decoration:underline}
+@media(max-width:620px){.campus-slideshow,.campus-slide{min-height:235px}.campus-gallery-link{align-items:flex-start;flex-direction:column}}
 /* Public campus content and staff publishing tools */
 .public-page{background:linear-gradient(180deg,#f1f7fc 0%,#f7fafc 45%,#eef5fa 100%)}
 .public-hero{min-height:360px;background-image:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=88');border:1px solid #d9e8f4}
@@ -91,12 +107,10 @@
 
 <section class="public-highlights" aria-labelledby="highlightsHeading">
  <div class="public-highlights-head"><div><h2 id="highlightsHeading">Campus Highlights</h2><p>Photos and moments from our Student Life community.</p></div><span class="pill">Life on Campus</span></div>
- <div class="public-photo-grid" id="publicPhotoGrid">
-  <article class="public-photo-card"><img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=80" alt="Students on campus"><div class="public-photo-copy"><strong>Student Activities</strong><span>Campus life and student engagement</span></div></article>
-  <article class="public-photo-card"><img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=700&q=80" alt="Sports and recreation"><div class="public-photo-copy"><strong>Sports &amp; Recreation</strong><span>Building teamwork and school spirit</span></div></article>
-  <article class="public-photo-card"><img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=700&q=80" alt="Student workshop"><div class="public-photo-copy"><strong>Workshops &amp; Leadership</strong><span>Learning and growing together</span></div></article>
-  <article class="public-photo-card"><img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=700&q=80" alt="Community event"><div class="public-photo-copy"><strong>Culture &amp; Community</strong><span>Celebrating our island community</span></div></article>
+ <div class="campus-slideshow" id="publicPhotoGrid" aria-live="polite">
+  <div class="campus-slide-empty">Loading the latest campus photos…</div>
  </div>
+ <div class="campus-gallery-link"><span>Recent moments from across campus</span><a href="campus-photos.html">View All Photos <b aria-hidden="true">→</b></a></div>
 </section>
 <div class="public-content-grid">
 <div>
@@ -452,7 +466,21 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
    db.from("student_life_announcements").select("id,title,body,category,image_url,publish_at").eq("is_published",true).lte("publish_at",new Date().toISOString()).or("expires_at.is.null,expires_at.gt."+new Date().toISOString()).order("publish_at",{ascending:false}).limit(6)
   ]);
   const photoHost=$("publicPhotoGrid");
-  if(photoHost&&!photos.error&&photos.data?.length){photoHost.innerHTML=photos.data.map(p=>'<article class="public-photo-card"><img loading="lazy" src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'"><div class="public-photo-copy"><strong>'+esc(p.title)+'</strong><span>'+esc(p.caption||p.category)+'</span></div></article>').join("");}
+  if(photoHost){
+   if(photos.error){photoHost.innerHTML='<div class="campus-slide-empty">Campus photos are temporarily unavailable.</div>';}
+   else if(photos.data?.length){
+    let active=0;const slides=photos.data;
+    const drawSlide=()=>{
+     const p=slides[active];
+     photoHost.innerHTML='<a class="campus-slide" href="campus-photo.html?id='+encodeURIComponent(p.id)+'" aria-label="View '+esc(p.title)+' photo details"><img loading="lazy" src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'"><span class="campus-slide-count">'+(active+1)+' / '+slides.length+'</span><span class="campus-slide-copy"><strong>'+esc(p.title)+'</strong><span>'+esc(p.caption||p.category||"Campus Highlights")+'</span></span></a><div class="campus-slide-controls"><button type="button" data-slide-prev aria-label="Previous photo">‹</button><button type="button" data-slide-next aria-label="Next photo">›</button></div>';
+     photoHost.querySelector("[data-slide-prev]").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();active=(active-1+slides.length)%slides.length;drawSlide();});
+     photoHost.querySelector("[data-slide-next]").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();active=(active+1)%slides.length;drawSlide();});
+    };
+    drawSlide();
+    if(window.campusSlideTimer)clearInterval(window.campusSlideTimer);
+    if(slides.length>1)window.campusSlideTimer=setInterval(()=>{active=(active+1)%slides.length;drawSlide();},5500);
+   }else{photoHost.innerHTML='<div class="campus-slide-empty">New campus photos will appear here soon.</div>';}
+  }
   const annHost=$("publicAnnouncements");
   if(annHost&&!announcements.error){annHost.innerHTML=announcements.data?.length?announcements.data.map(a=>'<article class="public-announcement-card"><div class="announcement-meta"><span class="announcement-tag '+(a.category==="Urgent Notice"?"urgent":"")+'">'+esc(a.category)+'</span><span style="font-size:10px;color:#7b8794">'+new Date(a.publish_at).toLocaleDateString()+'</span></div><strong>'+esc(a.title)+'</strong><p>'+esc(a.body)+'</p>'+(a.image_url?'<img loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'">':'')+'</article>').join(""):'<div class="announcement-item"><strong>No new announcements</strong><span>Please check back for Student Life updates.</span></div>';}
  }
