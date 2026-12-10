@@ -95,25 +95,7 @@ async function verifyAdministrator(user) {
 if (!supabase?.auth) {
   showNotice('The secure sign-in service did not load. Reload this page. If the problem continues, contact Student Life support.');
   setBusy(true);
-} else {
-  // Restore an existing valid session without racing the sign-in form.
-  (async () => {
-    try {
-      const { data: { session }, error } = await supabase.auth.getSession();
-      if (error) throw error;
-      if (!session?.user) return;
-      await verifyAdministrator(session.user);
-      redirecting = true;
-      showNotice('Administrator access verified. Opening your dashboard…', 'info');
-      window.location.replace(new URL('dashboard.html', window.location.href).href);
-    } catch (error) {
-      // A stale browser session must never block a fresh password sign-in.
-      try { await supabase.auth.signOut({ scope: 'local' }); } catch (_) {}
-      showNotice('Please sign in to continue.', 'info');
-    }
-  })();
 }
-
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (redirecting || !supabase?.auth) return;
