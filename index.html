@@ -114,7 +114,7 @@
     <button class="module-card" data-jump="reports"><span class="module-icon">▥</span><span><b>Reports & Summaries</b><small>Access activity, request, and office reporting areas.</small></span><strong>Open reports →</strong></button>
     <button class="module-card admin-only" data-jump="staff"><span class="module-icon">♙</span><span><b>Staff & Access Management</b><small>Administer staff access and account permissions.</small></span><strong>Manage staff →</strong></button>
    </div>
-   <div class="notice" id="dashboardNotice">Your workspace is ready. Use the modules above to manage Student Life office work.</div>
+   <div hidden aria-hidden="true"><span id="activityCount">0</span><span id="outCount">0</span><span id="inCount">0</span><span id="pendingCount">0</span><table><tbody id="recent"></tbody></table></div><div class="notice" id="dashboardNotice">Your workspace is ready. Use the modules above to manage Student Life office work.</div>
   </section>
   <section class="view" id="requests"><div class="heading"><div><h1>Online Student Activity Requests</h1><p>Review submissions and open uploaded supporting documents.</p></div><button class="btn secondary" id="refreshRequests">Refresh</button></div><div class="panel"><div id="onlineRequestList" class="empty">Sign in with an authorized staff account to load submissions.</div></div></section>
   <section class="view" id="activities"><div class="heading"><div><h1>Activity Management</h1><p>Track Student Life programs, events, organizations, and outcomes.</p></div><button class="btn" data-kind="Activity">＋ New Activity</button></div><div class="panel"><h2>Activity Records</h2><div class="sub">Preview records created during this session.</div><div id="activityList" class="empty">No activity records yet.</div></div></section>
@@ -255,7 +255,7 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
    document.querySelector(".user span").textContent=(profile.role==="admin"?"Administrator · ":"Staff · ")+(profile.full_name||user.email);
    const avatar=document.querySelector(".avatar");if(avatar)avatar.textContent=(profile.full_name||"SL").split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
    const old=document.getElementById("staffLogout");if(!old){const b=document.createElement("button");b.id="staffLogout";b.className="btn secondary";b.textContent="Sign Out";b.addEventListener("click",async()=>{await client.auth.signOut();location.reload()});document.querySelector(".top").appendChild(b)}
-   const notice=document.querySelector(".notice");if(notice)notice.textContent="Staff access verified. Dashboard records are currently in preview mode and are not yet connected to live database storage.";return true;
+   const notice=document.getElementById("dashboardNotice");if(notice)notice.textContent=profile.role==="admin"?"Administrator access verified. Review incoming student requests and manage office operations from this console.":"Staff access verified. Use the workspace modules to review assigned work and manage office records.";return true;
   }
   el("staffLoginForm").addEventListener("submit",async e=>{
    e.preventDefault();
