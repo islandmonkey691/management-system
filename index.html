@@ -237,6 +237,7 @@
   <div id="photoEditFeedback" class="content-feedback" role="status"></div>
  </form></div></div>
 </section>
+<div class="modal" id="announcementEditModal" aria-hidden="true"><div class="dialog"><div class="dialoghead"><h2>Edit Announcement</h2><button type="button" class="close" id="closeAnnouncementEdit">×</button></div><form id="announcementEditForm" class="content-form"><label>Title<input id="editAnnouncementTitle" maxlength="140" required></label><label>Category<select id="editAnnouncementCategory"><option>General Update</option><option>Urgent Notice</option><option>Upcoming Event</option><option>Office Reminder</option></select></label><label>Details<textarea id="editAnnouncementBody" maxlength="5000" required></textarea></label><label>Replace photo (optional)<input id="editAnnouncementImage" type="file" accept="image/jpeg,image/png,image/webp"></label><label class="content-check"><input id="editAnnouncementPublish" type="checkbox"> Publish on public homepage</label><div class="actions"><button type="button" class="btn secondary" id="cancelAnnouncementEdit">Cancel</button><button class="btn" id="saveAnnouncementEdit" type="submit">Save Changes</button></div><div id="announcementEditFeedback" class="content-feedback"></div></form></div></div>
   <section class="view" id="activities"><div class="heading"><div><h1>Activity Management</h1><p>Track Student Life programs, events, organizations, and outcomes.</p></div><button class="btn" data-kind="Activity">＋ New Activity</button></div><div class="panel"><h2>Activity Records</h2><div class="sub">Preview records created during this session.</div><div id="activityList" class="empty">No activity records yet.</div></div></section>
   <section class="view" id="outgoing"><div class="heading"><div><h1>Outgoing Correspondence</h1><p>Track letters, requests, recipients, and responses.</p></div><button class="btn" data-kind="Outgoing">＋ New Outgoing</button></div><div class="panel" id="outList" class="empty">No outgoing records yet.</div></section>
   <section class="view" id="incoming"><div class="heading"><div><h1>Incoming Correspondence</h1><p>Register received documents and assign action.</p></div><button class="btn" data-kind="Incoming">＋ Record Received</button></div><div class="panel" id="inList">No incoming records yet.</div></section>
@@ -476,7 +477,22 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
     "<div class='section'>CONFIRMED &amp; VERIFIED BY</div><div class='twocol'><div><div class='sigline'></div><b>DIRECTOR OF STUDENT LIFE</b></div><div><div class='sigline'></div><div class='muted'>Date</div></div></div>"+
     "<div class='section'>ENDORSED BY (ONLY ONES THAT APPLY)</div><div class='endorse'>"+
     ["Lorenzo Rull, Dining Hall Manager","Marlou Gorospe, Residence Hall Coordinator","Juan Santos, MITC Director","Francisco Mendiola, Director of Maintenance","Loatis Seneres, Sports &amp; Recreation","Terry Marcus, Security in Charge"].map(n=>"<div><div class='sigline'></div>"+n+"<br/><span class='muted'>Signature / Date</span></div>").join("")+"</div>"+
-    "<div class='section'>APPROVED BY</div><div class='twocol'><div><div class='sigline'></div>Joey Oducado, VP for Enrollment Management and Student Services</div><div><div class='sigline'></div><span class='muted'>Date</span></div></div><div class='foot'>COM-FSM Student Life · National Campus · Office routing copy · "+esc(r.reference_no)+"</div></body></html>");
+    "<div class='section'>APPROVED BY</div><div class='twocol'><div><div class='sigline'></div>Joey Oducado, VP for Enrollment Management and Student Services</div><div><div class='sigline'></div><span class='muted'>Date</span></div></div><div class='foot'>COM-FSM Student Life · National Campus · Office routing copy · "+esc(r.reference_no)+"</div><style id="kamorale-admin-dashboard">
+.shell{grid-template-columns:1fr!important;min-height:100vh;background:#f3faff}
+.shell>.side{display:block!important;background:#083b63;padding:12px max(3%,calc((100% - 1280px)/2));border-bottom:1px solid #ffffff22}
+.shell .brand{padding:4px 0 12px;border:0;gap:12px}.shell .brand .logo{border-radius:50%;width:44px;height:44px}
+.shell .nav{display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;padding:8px 0 2px;scrollbar-width:thin}
+.shell .navlabel{display:none!important}.shell .nav button{width:auto;flex:0 0 auto;white-space:nowrap;margin:0;padding:9px 12px;border:1px solid transparent;border-radius:8px;color:#e5f3fb;font-size:12px}
+.shell .nav button.active,.shell .nav button:hover{background:#ffffff20;border-color:#ffffff35;color:#fff}.shell .nav button:disabled{opacity:.45}
+.shell .sidefoot{display:none}.shell .main{min-width:0}
+.shell .top{position:sticky;top:0;z-index:5;height:62px;padding:0 max(3%,calc((100% - 1280px)/2));box-shadow:0 3px 12px #12324a0b}
+.shell .content{width:min(1280px,94%);padding:28px 0 42px}
+.shell .panel,.shell .card,.shell .content-tools-card{border-radius:12px;box-shadow:0 5px 20px #12324a0b}
+.shell .content-tools-grid{gap:16px}.shell .content-tools-card{border:1px solid #cfe2ee;background:#fff;padding:22px}
+.shell .content-list-item{border-radius:9px}.shell .btn{border-radius:7px}
+@media(max-width:700px){.shell>.side{padding:10px 12px}.shell .brand{padding-bottom:8px}.shell .nav{margin:0 -2px}.shell .nav button{padding:9px 10px}.shell .top{padding:0 14px}.shell .content{width:94%;padding:18px 0 30px}}
+</style>
+</body></html>");
     w.document.close();w.focus();w.print();return;
     }
     const print=e.target.closest("button[data-print]");
@@ -630,26 +646,38 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
   const annHost=$("publicAnnouncements");
   if(annHost&&!announcements.error){annHost.innerHTML=announcements.data?.length?announcements.data.map(a=>'<article class="public-announcement-card"><div class="announcement-meta"><span class="announcement-tag '+(a.category==="Urgent Notice"?"urgent":"")+'">'+esc(a.category)+'</span><span style="font-size:10px;color:#7b8794">'+new Date(a.publish_at).toLocaleDateString()+'</span></div><strong>'+esc(a.title)+'</strong><p>'+esc(a.body)+'</p>'+(a.image_url?'<img loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'">':'')+'</article>').join(""):'<div class="announcement-item"><strong>No new announcements</strong><span>Please check back for Student Life updates.</span></div>';}
  }
- let cachedCampusPhotos=[];
+ let cachedCampusPhotos=[],cachedAnnouncements=[];
  async function loadStaffContent(){
   const [a,p]=await Promise.all([
    db.from("student_life_announcements").select("*").order("created_at",{ascending:false}),
    db.from("student_life_photos").select("*").order("created_at",{ascending:false})
   ]);
   const ann=$("staffAnnouncementList"),photos=$("staffPhotoList");
-  cachedCampusPhotos=p.data||[];
-  if(ann)ann.innerHTML=a.error?'<p class="empty">Unable to load announcements: '+esc(a.error.message)+'</p>':a.data?.length?a.data.map(x=>'<article class="content-list-item"><div class="content-item-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(x.category)+' · '+(x.is_published?"Published":"Draft / hidden")+'</small></div><div class="content-item-actions"><button data-ann-toggle="'+x.id+'" data-published="'+x.is_published+'">'+(x.is_published?"Unpublish":"Publish")+'</button><button class="danger" data-ann-delete="'+x.id+'">Delete</button></div></article>').join(""):'<p class="empty">No announcements yet.</p>';
+  cachedAnnouncements=a.data||[];cachedCampusPhotos=p.data||[];
+  if(ann)ann.innerHTML=a.error?'<p class="empty">Unable to load announcements: '+esc(a.error.message)+'</p>':a.data?.length?a.data.map(x=>'<article class="content-list-item"><div class="content-item-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(x.category)+' · '+(x.is_published?"Published":"Draft / hidden")+'</small></div><div class="content-item-actions"><button data-ann-edit="'+x.id+'">Edit</button><button data-ann-toggle="'+x.id+'" data-published="'+x.is_published+'">'+(x.is_published?"Unpublish":"Publish")+'</button><button class="danger" data-ann-delete="'+x.id+'">Delete</button></div></article>').join(""):'<p class="empty">No announcements yet.</p>';
   if(photos)photos.innerHTML=p.error?'<p class="empty">Unable to load photos: '+esc(p.error.message)+'</p>':p.data?.length?p.data.map(x=>'<article class="content-list-item"><img src="'+esc(x.image_url)+'" alt=""><div class="content-item-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(x.category)+(x.show_on_main_banner?" · Main Banner":"")+(x.is_published?" · Visible publicly":" · Hidden")+'</small></div><div class="content-item-actions"><button data-photo-edit="'+x.id+'">Edit</button><button data-photo-toggle="'+x.id+'" data-published="'+x.is_published+'">'+(x.is_published?"Hide":"Publish")+'</button><button class="danger" data-photo-delete="'+x.id+'" data-path="'+esc(x.image_path)+'">Delete</button></div></article>').join(""):'<p class="empty">No uploaded photos yet.</p>';
  }
  const announcementForm=$("announcementForm");
  if(announcementForm)announcementForm.addEventListener("submit",async e=>{
   e.preventDefault();const btn=$("saveAnnouncement"),file=$("announcementImage").files[0];btn.disabled=true;btn.textContent="Saving…";
-  try{
-   let image=null;if(file)image=await uploadImage(file,"announcements");
+  try{let image=null;if(file)image=await uploadImage(file,"announcements");
    const {error}=await db.from("student_life_announcements").insert({title:$("announcementTitle").value.trim(),body:$("announcementBody").value.trim(),category:$("announcementCategory").value,is_published:$("announcementPublish").checked,image_url:image?.url||null,image_path:image?.path||null});
    if(error)throw error;announcementForm.reset();$("announcementPublish").checked=true;feedback("announcementFeedback","Announcement saved successfully.");await loadStaffContent();await loadPublicContent();
   }catch(err){feedback("announcementFeedback",err.message||"Unable to save announcement.",false);}
   finally{btn.disabled=false;btn.textContent="Save Announcement";}
+ });
+ const announcementEditModal=$("announcementEditModal");
+ const closeAnnouncementEdit=()=>{announcementEditModal?.classList.remove("open");announcementEditModal?.setAttribute("aria-hidden","true");};
+ $("closeAnnouncementEdit")?.addEventListener("click",closeAnnouncementEdit);$("cancelAnnouncementEdit")?.addEventListener("click",closeAnnouncementEdit);
+ announcementEditModal?.addEventListener("click",e=>{if(e.target===announcementEditModal)closeAnnouncementEdit();});
+ $("announcementEditForm")?.addEventListener("submit",async e=>{
+  e.preventDefault();const id=$("announcementEditForm").dataset.announcementId,btn=$("saveAnnouncementEdit");btn.disabled=true;btn.textContent="Saving…";
+  try{const existing=cachedAnnouncements.find(x=>String(x.id)===String(id));if(!existing)throw new Error("Announcement not found. Refresh and try again.");
+   let imageUrl=existing.image_url||null,imagePath=existing.image_path||null;const file=$("editAnnouncementImage").files[0];if(file){const image=await uploadImage(file,"announcements");imageUrl=image.url;imagePath=image.path;}
+   const {error}=await db.from("student_life_announcements").update({title:$("editAnnouncementTitle").value.trim(),body:$("editAnnouncementBody").value.trim(),category:$("editAnnouncementCategory").value,is_published:$("editAnnouncementPublish").checked,image_url:imageUrl,image_path:imagePath,updated_at:new Date().toISOString()}).eq("id",id);
+   if(error)throw error;closeAnnouncementEdit();feedback("announcementFeedback","Announcement updated.");await loadStaffContent();await loadPublicContent();
+  }catch(err){feedback("announcementEditFeedback",err.message||"Unable to update announcement.",false);}
+  finally{btn.disabled=false;btn.textContent="Save Changes";}
  });
  const photoForm=$("photoForm");
  if(photoForm)photoForm.addEventListener("submit",async e=>{
@@ -675,6 +703,10 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
   finally{btn.disabled=false;btn.textContent="Save Changes";}
  });
  document.addEventListener("click",async e=>{
+  const editAnnouncement=e.target.closest("[data-ann-edit]");
+  if(editAnnouncement){const item=cachedAnnouncements.find(x=>String(x.id)===editAnnouncement.dataset.annEdit);if(!item){alert("Announcement not found. Refresh the list.");return;}
+   $("announcementEditForm").dataset.announcementId=item.id;$("editAnnouncementTitle").value=item.title||"";$("editAnnouncementBody").value=item.body||"";$("editAnnouncementCategory").value=item.category||"General Update";$("editAnnouncementPublish").checked=!!item.is_published;$("editAnnouncementImage").value="";$("announcementEditFeedback").classList.remove("show");announcementEditModal.classList.add("open");announcementEditModal.setAttribute("aria-hidden","false");return;
+  }
   const editPhoto=e.target.closest("[data-photo-edit]");
   if(editPhoto){const photo=cachedCampusPhotos.find(x=>String(x.id)===editPhoto.dataset.photoEdit);if(!photo){alert("This photo could not be found. Refresh the list and try again.");return;}
    $("photoEditForm").dataset.photoId=photo.id;$("editPhotoTitle").value=photo.title||"";$("editPhotoCaption").value=photo.caption||"";$("editPhotoCategory").value=photo.category||"Student Activities";$("editPhotoPublish").checked=!!photo.is_published;$("editPhotoBanner").checked=!!photo.show_on_main_banner;$("photoEditFeedback").classList.remove("show");photoEditModal.classList.add("open");photoEditModal.setAttribute("aria-hidden","false");return;
