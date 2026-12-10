@@ -79,15 +79,12 @@ footer{background:#e7f3ff;color:#426985;text-align:center;padding:24px 16px;font
 <p class="branch-intro">Explore the ways to connect, participate, and make your college experience memorable.</p>
 <a class="activity-banner" id="activities-banner" href="student-activities-events.html" aria-label="Explore Student Activities and Events" style="--slide-image:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=85')">
 <div class="banner-copy"><div class="banner-label">Discover what's happening</div><h3>Activities & Events</h3><p>Explore workshops, celebrations, cultural programs, wellness activities, and campus events that bring the COM-FSM community together.</p><span class="banner-cta" style="display:inline-block;margin-top:19px">EXPLORE ACTIVITIES & EVENTS →</span></div>
-<div class="slider-controls" aria-label="Banner photo controls"><button type="button" id="banner-prev" aria-label="Previous photo">‹</button><div class="slider-dots" id="banner-dots"><button type="button" aria-label="Show photo 1" aria-current="true"></button><button type="button" aria-label="Show photo 2" aria-current="false"></button><button type="button" aria-label="Show photo 3" aria-current="false"></button></div><button type="button" id="banner-next" aria-label="Next photo">›</button></div>
 </a>
 <a class="activity-banner" id="clubs-banner" href="clubs-organizations.html" aria-label="Explore Clubs and Organizations" style="--slide-image:url('https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1600&q=85')">
 <div class="banner-copy"><div class="banner-label">Find your community</div><h3>Clubs & Organizations</h3><p>Discover recognized student clubs and organizations, meet their elected officers, and find opportunities to participate, lead, and build connections across COM-FSM.</p><span class="banner-cta" style="display:inline-block;margin-top:19px">EXPLORE CLUBS & ORGANIZATIONS →</span></div>
-<div class="slider-controls" aria-label="Banner photo controls"><button type="button" class="banner-prev" aria-label="Previous photo">‹</button><div class="slider-dots"><button type="button" aria-label="Show photo 1" aria-current="true"></button><button type="button" aria-label="Show photo 2" aria-current="false"></button><button type="button" aria-label="Show photo 3" aria-current="false"></button></div><button type="button" class="banner-next" aria-label="Next photo">›</button></div>
 </a>
 <a class="activity-banner" id="engagement-banner" href="campus-engagement.html" aria-label="Explore Campus Engagement" style="--slide-image:url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1600&q=85')">
 <div class="banner-copy"><div class="banner-label">Connect across our campuses</div><h3>Campus Engagement</h3><p>Explore campus updates, student stories, articles, and photo galleries that showcase activities and community involvement across all six COM-FSM campuses.</p><span class="banner-cta" style="display:inline-block;margin-top:19px">EXPLORE CAMPUS ENGAGEMENT →</span></div>
-<div class="slider-controls" aria-label="Banner photo controls"><button type="button" class="banner-prev" aria-label="Previous photo">‹</button><div class="slider-dots"><button type="button" aria-label="Show photo 1" aria-current="true"></button><button type="button" aria-label="Show photo 2" aria-current="false"></button><button type="button" aria-label="Show photo 3" aria-current="false"></button></div><button type="button" class="banner-next" aria-label="Next photo">›</button></div>
 </a>
 </div>
 <section class="offices"><div class="section-head"><div class="eyebrow" style="color:#278bda">Student Life services</div><h2>Student Life Office</h2><p>Access Student Life offices and campus services from one place.</p></div><div class="office-entry"><div class="office-entry-icon" aria-hidden="true">🏢</div><div class="office-entry-copy"><h3>Student Life Offices</h3><p>Explore the Student Life Office, Residence Hall, Sport & Recreation, and College Clinic.</p></div><a class="office-entry-button" href="student-life-office.html">VIEW OFFICE OPTIONS →</a></div></section>
@@ -121,24 +118,11 @@ const imageSets={
 Object.entries(imageSets).forEach(([id,images])=>{
   const banner=document.getElementById(id);
   if(!banner)return;
-  const dots=[...banner.querySelectorAll('.slider-dots button')];
-  const previous=banner.querySelector('.banner-prev')||document.getElementById('banner-prev');
-  const next=banner.querySelector('.banner-next')||document.getElementById('banner-next');
-  let current=0,timer;
-  function show(i){
-    current=(i+images.length)%images.length;
+  let current=0;
+  window.setInterval(()=>{
+    current=(current+1)%images.length;
     banner.style.setProperty('--slide-image',"url('"+images[current]+"')");
-    dots.forEach((dot,n)=>dot.setAttribute('aria-current',String(n===current)));
-  }
-  function restart(){clearInterval(timer);timer=setInterval(()=>show(current+1),5000);}
-  previous.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();show(current-1);restart();});
-  next.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();show(current+1);restart();});
-  dots.forEach((dot,i)=>dot.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();show(i);restart();}));
-  banner.addEventListener('mouseenter',()=>clearInterval(timer));
-  banner.addEventListener('mouseleave',restart);
-  banner.addEventListener('focusin',()=>clearInterval(timer));
-  banner.addEventListener('focusout',restart);
-  show(0);restart();
+  },5000);
 });
 })();
 </script>>
