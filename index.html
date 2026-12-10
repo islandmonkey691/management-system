@@ -87,7 +87,7 @@
 <section class="public-page" aria-label="COM-FSM Student Life Main Dashboard">
 <header class="public-header"><div class="public-brand"><div class="public-logo">SL</div><div><strong>COM-FSM<br>STUDENT LIFE</strong><small>National Campus · Main Dashboard</small></div></div><div class="public-header-actions"><span style="font-size:12px;color:#d8e5ef">Student Life Office</span><button type="button" id="openStaffAuth">Staff Login</button></div></header>
 <main class="public-main">
-<section class="public-hero" aria-label="Student Life welcome banner"><div class="public-hero-content"><div class="public-kicker">COM-FSM · NATIONAL CAMPUS</div><h1>Your Campus.<br>Your Community.</h1><p>Find Student Life services, submit requests, and stay connected with opportunities and support across campus.</p><a class="hero-cta" href="#studentServices">Explore Student Life Services&nbsp; ↓</a></div></section>
+<section class="public-hero" aria-label="Student Life welcome banner"><div class="public-hero-content"><div class="public-kicker">COM-FSM · NATIONAL CAMPUS</div><h1>Your Campus.<br>Your Community.</h1><p>Find Student Life services, submit requests, and stay connected with opportunities and support across campus.</p><a class="hero-cta" href="explore-student-life.html">Explore Student Life&nbsp; ↓</a></div></section>
 
 <section class="public-highlights" aria-labelledby="highlightsHeading">
  <div class="public-highlights-head"><div><h2 id="highlightsHeading">Campus Highlights</h2><p>Photos and moments from our Student Life community.</p></div><span class="pill">Life on Campus</span></div>
@@ -100,18 +100,7 @@
 </section>
 <div class="public-content-grid">
 <div>
-<div class="public-section-heading" id="studentServices"><h2>How can we help you?</h2><p>Select a service to begin your submission.</p></div>
-<section class="request-panel">
-<h2>Student Life Services</h2><p class="lead">Choose the request category that best matches what you need.</p>
-<div class="request-options">
-<a class="request-option request-link" href="previews/public-club-registration/"><span class="request-icon">♧</span><span><strong>Register a Student Club or Organization</strong><small>Submit a new registration, renewal, or organization update.</small></span><span class="request-arrow">→</span></a>
-<a class="request-option request-link" href="activity-request.html"><span class="request-icon">▦</span><span><strong>Student Activity &amp; Funding Request</strong><small>Open the activity and funding request form.</small></span><span class="request-arrow">→</span></a>
-<a class="request-option request-link" href="previews/public-complaints/"><span class="request-icon">⚑</span><span><strong>Complaint</strong><small>Submit a private concern to Student Life.</small></span><span class="request-arrow">→</span></a>
-<a class="request-option request-link" href="previews/public-other-requests/"><span class="request-icon">＋</span><span><strong>Other</strong><small>Submit a general Student Life request.</small></span><span class="request-arrow">→</span></a>
-</div>
-
-</section>
-<p class="public-note">Student Activity &amp; Funding, club registration, complaints, and other requests are available online.</p>
+<section class="public-section-heading" aria-label="Student Life services introduction"><h2>Student Life Services</h2><p>Explore services and submit your request online.</p><a class="hero-cta" href="explore-student-life.html">Explore Student Life&nbsp; →</a></section>
 </div>
 <aside class="public-side-stack">
 <section class="public-info-panel" aria-labelledby="trackHeading"><h2 id="trackHeading">Track Your Request</h2><p>Enter your reference number and the email address used when submitting.</p><form id="trackRequestForm" class="track-row"><input id="trackReference" aria-label="Request reference number" placeholder="SL-REQ-2026-XXXXXXXX" autocomplete="off" required><input id="trackEmail" type="email" aria-label="Email address used at submission" placeholder="Email used at submission" autocomplete="email" required><button type="submit">Check</button></form><div id="trackResult" class="track-result" role="status" aria-live="polite"></div></section>
@@ -180,10 +169,10 @@
    </form>
   </section>
   <section class="content-tools-card">
-   <h2>▧ Upload a Campus Photo</h2><p>Add a photo to Campus Highlights. JPG, PNG, and WebP images up to 10 MB are supported.</p>
+   <h2>▧ Upload a Campus Photo</h2><p>Upload a photo to Campus Highlights or choose <strong>Homepage Banner</strong> to change the large welcome image. JPG, PNG, and WebP images up to 10 MB are supported.</p>
    <form id="photoForm" class="content-form">
     <label>Photo title<input id="photoTitle" maxlength="120" required placeholder="e.g. Intramural Volleyball"></label>
-    <label>Photo category<select id="photoCategory"><option>Student Activities</option><option>Sports &amp; Recreation</option><option>Workshops &amp; Leadership</option><option>Culture &amp; Community</option><option>Campus Life</option></select></label>
+    <label>Photo category<select id="photoCategory"><option>Homepage Banner</option><option>Student Activities</option><option>Sports &amp; Recreation</option><option>Workshops &amp; Leadership</option><option>Culture &amp; Community</option><option>Campus Life</option></select></label>
     <label>Caption<input id="photoCaption" maxlength="240" placeholder="Short description (optional)"></label>
     <label>Select photo<input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" required></label>
     <label class="content-check"><input id="photoPublish" type="checkbox" checked> Show on public homepage</label>
@@ -448,9 +437,12 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
  const uploadImage=async(file,folder)=>{const err=validImage(file);if(err)throw new Error(err);const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";const path=folder+"/"+crypto.randomUUID()+"."+ext;const {error}=await bucket.upload(path,file,{contentType:file.type,upsert:false,cacheControl:"3600"});if(error)throw error;return {path,url:publicUrl(path)};};
  async function loadPublicContent(){
   const [photos,announcements]=await Promise.all([
-   db.from("student_life_photos").select("id,title,caption,category,image_url").eq("is_published",true).order("display_order").order("created_at",{ascending:false}).limit(8),
+   db.from("student_life_photos").select("id,title,caption,category,image_url").eq("is_published",true).neq("category","Homepage Banner").order("display_order").order("created_at",{ascending:false}).limit(8),
    db.from("student_life_announcements").select("id,title,body,category,image_url,publish_at").eq("is_published",true).lte("publish_at",new Date().toISOString()).or("expires_at.is.null,expires_at.gt."+new Date().toISOString()).order("publish_at",{ascending:false}).limit(6)
   ]);
+  const [banner]=await Promise.all([db.from("student_life_photos").select("image_url").eq("category","Homepage Banner").eq("is_published",true).order("created_at",{ascending:false}).limit(1)]);
+  const hero=document.querySelector(".public-hero");
+  if(hero&&!banner.error&&banner.data?.length&&banner.data[0].image_url){hero.style.backgroundImage='url("'+String(banner.data[0].image_url).replace(/["\\\n\r]/g,"")+'")';}
   const photoHost=$("publicPhotoGrid");
   if(photoHost&&!photos.error&&photos.data?.length){photoHost.innerHTML=photos.data.map(p=>'<article class="public-photo-card"><img loading="lazy" src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'"><div class="public-photo-copy"><strong>'+esc(p.title)+'</strong><span>'+esc(p.caption||p.category)+'</span></div></article>').join("");}
   const annHost=$("publicAnnouncements");
