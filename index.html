@@ -75,7 +75,7 @@
  <div class="navlabel">Main workspace</div>
   <nav class="nav" id="nav">
    <button class="active" data-view="dashboard"><span>⌂</span>Overview</button>
-   <div class="navlabel">Student services</div><button data-view="requests"><span>▤</span>Online Request Inbox</button><button data-view="activities"><span>◷</span>Activity Management</button>
+   <div class="navlabel">Student services</div><button data-view="dashboard"><span>▤</span>All Incoming Requests</button><button data-view="activities"><span>◷</span>Activity Management</button>
    <div class="navlabel">Office operations</div><button data-view="incoming"><span>↙</span>Incoming Correspondence</button><button data-view="outgoing"><span>↗</span>Outgoing Correspondence</button><button data-view="logs"><span>☷</span>Daily Office Logs</button><button data-view="followups"><span>✓</span>Follow-up Tasks</button>
    <div class="navlabel">Information</div><button data-view="reports"><span>▤</span>Reports & Summaries</button><button data-view="archive"><span>▣</span>Document Archive</button>
    <div class="navlabel admin-only">Administration</div><button class="admin-only" data-view="staff"><span>♙</span>Staff & Access</button><button class="admin-only" data-view="settings"><span>⚙</span>System Settings</button>
@@ -87,16 +87,18 @@
  <div class="content">
   <section class="view active" id="dashboard">
    <div class="workspace-welcome"><div><div class="workspace-kicker" id="roleKicker">STUDENT LIFE WORKSPACE</div><h1 id="dashboardTitle">Student Life Overview</h1><p id="dashboardSubtitle">Manage requests, activities, and daily office operations from one place.</p></div><button class="btn" id="newRecord">＋ Create Office Record</button></div>
-   <div class="dashboard-section-title"><div><h2>Request activity</h2><p>Live status of online submissions</p></div><button class="text-action" data-jump="requests">Open request inbox →</button></div>
+   <div class="dashboard-section-title"><div><h2>Request activity</h2><p>Live status of online submissions across the combined inbox</p></div></div>
    <div class="cards request-stats">
     <div class="card stat-pending"><div class="cardtop"><span>Awaiting Review</span><div class="ico">⌛</div></div><div class="num" id="requestPendingCount">—</div><div class="hint">Submitted / under review</div></div>
     <div class="card"><div class="cardtop"><span>Approved Requests</span><div class="ico">✓</div></div><div class="num" id="requestApprovedCount">—</div><div class="hint">Approved by Student Life</div></div>
     <div class="card"><div class="cardtop"><span>Rejected Requests</span><div class="ico">×</div></div><div class="num" id="requestRejectedCount">—</div><div class="hint">Not approved</div></div>
     <div class="card"><div class="cardtop"><span>Total Submissions</span><div class="ico">▤</div></div><div class="num" id="requestTotalCount">—</div><div class="hint">All online requests</div></div>
    </div>
+   <div class="dashboard-section-title"><div><h2>All Incoming Student Requests</h2><p>One combined staff inbox for Student Activity &amp; Funding and all other public request types.</p></div><button class="btn secondary" id="refreshRequests">Refresh requests</button></div>
+   <div class="panel"><div id="onlineRequestList" class="empty">Sign in with an authorized staff account to load submissions.</div></div>
    <div class="dashboard-section-title"><div><h2>Office workspace</h2><p>Go directly to the area you need</p></div></div>
    <div class="module-grid">
-    <button class="module-card module-primary" data-jump="requests"><span class="module-icon">▤</span><span><b>Online Request Inbox</b><small>Review student activity and funding requests, check attachments, and record decisions.</small></span><strong>Open inbox →</strong></button>
+    <button class="module-card module-primary" data-jump="dashboard"><span class="module-icon">▤</span><span><b>Online Request Inbox</b><small>Review student activity and funding requests, check attachments, and record decisions.</small></span><strong>Open inbox →</strong></button>
     <button class="module-card" data-jump="activities"><span class="module-icon">◷</span><span><b>Activity Management</b><small>Organize events, activity records, outcomes, and supporting reports.</small></span><strong>Manage activities →</strong></button>
     <button class="module-card" data-jump="incoming"><span class="module-icon">↙</span><span><b>Incoming Correspondence</b><small>Register letters, forms, and documents received by the office.</small></span><strong>View incoming →</strong></button>
     <button class="module-card" data-jump="outgoing"><span class="module-icon">↗</span><span><b>Outgoing Correspondence</b><small>Track official letters, requests, and documents sent out.</small></span><strong>View outgoing →</strong></button>
@@ -107,7 +109,6 @@
    </div>
    <div hidden aria-hidden="true"><span id="activityCount">0</span><span id="outCount">0</span><span id="inCount">0</span><span id="pendingCount">0</span><table><tbody id="recent"></tbody></table></div><div class="notice" id="dashboardNotice">Your workspace is ready. Use the modules above to manage Student Life office work.</div>
   </section>
-  <section class="view" id="requests"><div class="heading"><div><h1>Incoming Public Requests</h1><p>Central inbox for Student Activity &amp; Funding, Club Registration, Complaints, and Other Requests. Review the complete submission, attachments, current status, and staff review record.</p></div><button class="btn secondary" id="refreshRequests">Refresh</button></div><div class="panel"><div id="onlineRequestList" class="empty">Sign in with an authorized staff account to load submissions.</div></div></section>
   <section class="view" id="activities"><div class="heading"><div><h1>Activity Management</h1><p>Track Student Life programs, events, organizations, and outcomes.</p></div><button class="btn" data-kind="Activity">＋ New Activity</button></div><div class="panel"><h2>Activity Records</h2><div class="sub">Preview records created during this session.</div><div id="activityList" class="empty">No activity records yet.</div></div></section>
   <section class="view" id="outgoing"><div class="heading"><div><h1>Outgoing Correspondence</h1><p>Track letters, requests, recipients, and responses.</p></div><button class="btn" data-kind="Outgoing">＋ New Outgoing</button></div><div class="panel" id="outList" class="empty">No outgoing records yet.</div></section>
   <section class="view" id="incoming"><div class="heading"><div><h1>Incoming Correspondence</h1><p>Register received documents and assign action.</p></div><button class="btn" data-kind="Incoming">＋ Record Received</button></div><div class="panel" id="inList">No incoming records yet.</div></section>
