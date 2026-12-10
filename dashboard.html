@@ -105,6 +105,7 @@ async function loadRequests(){
 function reviewRequest(type,id){
  const item=(type==='general'?cache.requests:cache.activityRequests).find(x=>x.id===id);if(!item)return;
  const statuses=type==='general'?['Submitted','Under Review','Need Information','Approved','Declined','Completed']:['Submitted','Under Review','Approved','Rejected'];
+ alert('Request '+(item.reference_no||'')+'\\n\\n'+JSON.stringify(item.request_data||{},null,2));
  const status=prompt('Set request status:\n'+statuses.join(' / '),item.status);if(status===null)return;if(!statuses.includes(status)){toast('Choose a valid status.',true);return}
  const notes=prompt('Internal review notes (optional):',item.review_notes||'');if(notes===null)return;
  const patch={status,review_notes:notes,reviewed_at:new Date().toISOString(),reviewed_by:currentUser.id};
