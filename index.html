@@ -199,14 +199,14 @@
    </form>
   </section>
   <section class="content-tools-card">
-   <h2>▧ Upload a Campus Photo</h2><p>Add a photo to Campus Highlights. JPG, PNG, and WebP images up to 10 MB are supported.</p>
+   <h2>▧ Create a Campus Photo Album</h2><p>Create one topic under a category, then upload multiple photos into that album. JPG, PNG, and WebP images up to 10 MB each are supported.</p>
    <form id="photoForm" class="content-form">
-    <label>Photo title<input id="photoTitle" maxlength="120" required placeholder="e.g. Intramural Volleyball"></label>
-    <label>Photo category<select id="photoCategory"><option>Student Activities</option><option>Sports &amp; Recreation</option><option>Workshops &amp; Leadership</option><option>Culture &amp; Community</option><option>Campus Life</option></select></label>
-    <label>Caption<input id="photoCaption" maxlength="240" placeholder="Short description (optional)"></label>
-    <label>Select photo<input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" required></label>
-    <label class="content-check"><input id="photoPublish" type="checkbox" checked> Show on public homepage</label>
-    <button class="btn" id="uploadPhoto" type="submit">Upload Photo</button>
+    <label>Album topic / title<input id="photoTitle" maxlength="120" required placeholder="e.g. Intramural Volleyball 2026"></label>
+    <label>Album category<select id="photoCategory"><option>Student Activities</option><option>Sports &amp; Recreation</option><option>Workshops &amp; Leadership</option><option>Culture &amp; Community</option><option>Campus Life</option></select></label>
+    <label>Album caption<input id="photoCaption" maxlength="240" placeholder="Short description for this album (optional)"></label>
+    <label>Select multiple photos<input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" multiple required><small id="photoFileCount">You can select many photos for this one album.</small></label>
+    <label class="content-check"><input id="photoPublish" type="checkbox" checked> Publish this album on the public gallery</label>
+    <button class="btn" id="uploadPhoto" type="submit">Upload Album Photos</button>
     <div id="photoFeedback" class="content-feedback" role="status"></div>
    </form>
   </section>
@@ -467,7 +467,7 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
  const uploadImage=async(file,folder)=>{const err=validImage(file);if(err)throw new Error(err);const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";const path=folder+"/"+crypto.randomUUID()+"."+ext;const {error}=await bucket.upload(path,file,{contentType:file.type,upsert:false,cacheControl:"3600"});if(error)throw error;return {path,url:publicUrl(path)};};
  async function loadPublicContent(){
   const [photos,announcements]=await Promise.all([
-   db.from("student_life_photos").select("id,title,caption,category,image_url").eq("is_published",true).order("display_order").order("created_at",{ascending:false}).limit(8),
+   db.from("student_life_photos").select("id,title,caption,category,image_url,created_at").eq("is_published",true).order("created_at",{ascending:false}),
    db.from("student_life_announcements").select("id,title,body,category,image_url,publish_at").eq("is_published",true).lte("publish_at",new Date().toISOString()).or("expires_at.is.null,expires_at.gt."+new Date().toISOString()).order("publish_at",{ascending:false}).limit(6)
   ]);
   const photoHost=$("publicPhotoGrid");
@@ -509,14 +509,28 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
   finally{btn.disabled=false;btn.textContent="Save Announcement";}
  });
  const photoForm=$("photoForm");
+ const photoFiles=$("photoFile"),photoFileCount=$("photoFileCount");
+ if(photoFiles&&photoFileCount)photoFiles.addEventListener("change",()=>{photoFileCount.textContent=photoFiles.files.length?photoFiles.files.length+" photo(s) selected for this album.":"You can select many photos for this one album.";});
  if(photoForm)photoForm.addEventListener("submit",async e=>{
-  e.preventDefault();const btn=$("uploadPhoto"),file=$("photoFile").files[0];btn.disabled=true;btn.textContent="Uploading…";
+  e.preventDefault();const btn=$("uploadPhoto"),files=Array.from($("photoFile").files||[]),uploaded=[];
+  if(!files.length){feedback("photoFeedback","Select at least one photo.",false);return;}
+  const invalid=files.find(file=>validImage(file));if(invalid){feedback("photoFeedback",validImage(invalid),false);return;}
+  btn.disabled=true;btn.textContent="Uploading 0 / "+files.length+"…";
   try{
-   const image=await uploadImage(file,"campus-photos");
-   const {error}=await db.from("student_life_photos").insert({title:$("photoTitle").value.trim(),caption:$("photoCaption").value.trim()||null,category:$("photoCategory").value,image_url:image.url,image_path:image.path,is_published:$("photoPublish").checked});
-   if(error){await bucket.remove([image.path]);throw error;}photoForm.reset();$("photoPublish").checked=true;feedback("photoFeedback","Photo uploaded successfully.");await loadStaffContent();await loadPublicContent();
-  }catch(err){feedback("photoFeedback",err.message||"Unable to upload photo.",false);}
-  finally{btn.disabled=false;btn.textContent="Upload Photo";}
+   const title=$("photoTitle").value.trim(),caption=$("photoCaption").value.trim()||null,category=$("photoCategory").value,isPublished=$("photoPublish").checked;
+   for(let i=0;i<files.length;i++){
+    const image=await uploadImage(files[i],"campus-photos");uploaded.push(image);
+    btn.textContent="Uploading "+(i+1)+" / "+files.length+"…";
+   }
+   const rows=uploaded.map(image=>({title,caption,category,image_url:image.url,image_path:image.path,is_published:isPublished}));
+   const {error}=await db.from("student_life_photos").insert(rows);
+   if(error)throw error;
+   photoForm.reset();$("photoPublish").checked=true;if(photoFileCount)photoFileCount.textContent="You can select many photos for this one album.";
+   feedback("photoFeedback",files.length+" photos added to album “"+title+"”.");await loadStaffContent();await loadPublicContent();
+  }catch(err){
+   const paths=uploaded.map(x=>x.path);if(paths.length)await bucket.remove(paths);
+   feedback("photoFeedback",err.message||"Unable to upload album photos.",false);
+  }finally{btn.disabled=false;btn.textContent="Upload Album Photos";}
  });
  document.addEventListener("click",async e=>{
   const toggleAnn=e.target.closest("[data-ann-toggle]");
