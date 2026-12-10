@@ -53,7 +53,7 @@
 <label>Date of Activity<input name="activity_date" type="date" required></label>
 <label>Time of Activity<input name="activity_time" type="time" required></label>
 <label>Anticipated number of participants<input name="participants" type="number" min="0" required></label>
-<label class="full">Complete roster of participants<textarea name="participant_roster" required placeholder="Include the complete roster of participants"></textarea></label>
+<label class="full">Upload Complete Roster of Participants<input name="participant_roster_file" id="participantRosterFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.jpg,.jpeg,.png" required><small style="display:block;margin-top:6px;color:#6b7785;font-weight:400">Upload the participant roster as a PDF, Word, Excel, CSV, or image file. Maximum file size: 10 MB.</small><small id="rosterFileName" style="display:block;margin-top:4px;color:#1769aa;font-weight:600">No file selected.</small></label>
 <label>Intended Outcome(s) of the Activity<textarea name="outcomes" required placeholder="Why are you doing this activity? What do you hope to achieve? How will this help your club and club participants?"></textarea></label>
 <label>Benchmark(s) for Success<textarea name="benchmarks" required placeholder="How will you know it is successful? Be specific and give figures/statistics. What are your goals?"></textarea></label>
 <label class="full">Type of Assessment (including instrumentation)<textarea name="assessment" required></textarea></label>
@@ -160,14 +160,18 @@ document.querySelectorAll("[data-request]").forEach(button=>button.addEventListe
  $("requestSelection").classList.add("show");
  $("requestSelection").scrollIntoView({behavior:"smooth",block:"start"});
 }));
+$("participantRosterFile").addEventListener("change",e=>{const f=e.target.files[0];$("rosterFileName").textContent=f?f.name+" ("+(f.size/1024/1024).toFixed(2)+" MB)":"No file selected.";});
 $("activityRequestForm").addEventListener("submit",e=>{
  e.preventDefault();
  const form=e.currentTarget;
  const data=new FormData(form);
+ const rosterFile=data.get("participant_roster_file");
+ if(!rosterFile || !rosterFile.name){alert("Please upload the complete participant roster.");return;}
+ if(rosterFile.size>10*1024*1024){alert("The participant roster file must be 10 MB or smaller.");return;}
  const labels={
  requester_name:"Requester Full Name",email_address:"Email Address (Requester / Student)",student_id:"Student ID Number",officer_position:"Officer Position / Title",organization:"Name of Recognized Student Organization",organization_type:"Type of Student Organization",request_date:"Date of request",
  activity_description:"Description of the Activity",activity_date:"Date of Activity",activity_time:"Time of Activity",participants:"Anticipated number of participants",
- participant_roster:"Complete roster of participants",outcomes:"Intended Outcome(s) of the Activity",benchmarks:"Benchmark(s) for Success",
+ participant_roster_file:"Uploaded participant roster file",outcomes:"Intended Outcome(s) of the Activity",benchmarks:"Benchmark(s) for Success",
  assessment:"Type of Assessment (including instrumentation)",funding_details:"Total Fund Assistance Requested",other_assistance:"Other types of assistance requested"
  };
  const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
