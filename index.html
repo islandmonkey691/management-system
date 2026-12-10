@@ -477,9 +477,7 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
     "<div class='section'>CONFIRMED &amp; VERIFIED BY</div><div class='twocol'><div><div class='sigline'></div><b>DIRECTOR OF STUDENT LIFE</b></div><div><div class='sigline'></div><div class='muted'>Date</div></div></div>"+
     "<div class='section'>ENDORSED BY (ONLY ONES THAT APPLY)</div><div class='endorse'>"+
     ["Lorenzo Rull, Dining Hall Manager","Marlou Gorospe, Residence Hall Coordinator","Juan Santos, MITC Director","Francisco Mendiola, Director of Maintenance","Loatis Seneres, Sports &amp; Recreation","Terry Marcus, Security in Charge"].map(n=>"<div><div class='sigline'></div>"+n+"<br/><span class='muted'>Signature / Date</span></div>").join("")+"</div>"+
-    "<div class='section'>APPROVED BY</div><div class='twocol'><div><div class='sigline'></div>Joey Oducado, VP for Enrollment Management and Student Services</div><div><div class='sigline'></div><span class='muted'>Date</span></div></div><div class='foot'>COM-FSM Student Life · National Campus · Office routing copy · "+esc(r.reference_no)+"</div>
-
-</body></html>");
+    "<div class='section'>APPROVED BY</div><div class='twocol'><div><div class='sigline'></div>Joey Oducado, VP for Enrollment Management and Student Services</div><div><div class='sigline'></div><span class='muted'>Date</span></div></div><div class='foot'>COM-FSM Student Life · National Campus · Office routing copy · "+esc(r.reference_no)+"</div></body></html>");
     w.document.close();w.focus();w.print();return;
     }
     const print=e.target.closest("button[data-print]");
