@@ -207,7 +207,7 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
 (()=>{
  const SUPABASE_URL="https://tahecyfdkpmiuzihcyrq.supabase.co";
  const SUPABASE_KEY="sb_publishable_pYxiLwSdA6MpsBTj0gWLjw_aqHxU-Fq";
- const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);\n  // Share one Supabase client so staff authentication and request loading use the exact same session.\n  window.studentLifeSupabase=client;
  const el=id=>document.getElementById(id);
  const msg=(text)=>{el("authMessage").textContent=text;el("authMessage").classList.add("show")};
  const setTab=(register)=>{
@@ -269,7 +269,7 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
 <script>
 (()=>{
  const URL="https://tahecyfdkpmiuzihcyrq.supabase.co",KEY="sb_publishable_pYxiLwSdA6MpsBTj0gWLjw_aqHxU-Fq";
- const db=window.supabase.createClient(URL,KEY),$=id=>document.getElementById(id);
+ const db=window.studentLifeSupabase||window.supabase.createClient(URL,KEY),$=id=>document.getElementById(id);
  const form=$("activityRequestForm"),message=$("submissionMessage"),submit=$("submitActivityRequest"),list=$("onlineRequestList");
  const safeName=f=>(f.name.split(/[\\/]/).pop()||"attachment").replace(/[^a-zA-Z0-9._-]/g,"_").slice(-100);
  const show=(t,ok=false)=>{message.hidden=false;message.textContent=t;message.style.background=ok?"#edf8f2":"#fff8e9";message.style.color=ok?"#17613f":"#79500e";};
@@ -298,7 +298,7 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
  let cachedRequests=[];
  async function loadRequests(){
   list.textContent="Loading submissions…";
-  const {data:{session}}=await db.auth.getSession();if(!session){list.textContent="Sign in with an authorized staff account to load submissions.";return;}
+  const {data:{session},error:sessionError}=await db.auth.getSession();if(sessionError){list.textContent="Unable to verify your staff session: "+sessionError.message;return;}if(!session){list.textContent="Your staff session is not available to the requests panel. Please sign out, sign in again, then reopen Online Requests.";return;}
   const {data,error}=await db.from("student_activity_requests").select("*").order("submitted_at",{ascending:false});
   if(error){list.textContent="Unable to load requests: "+error.message;return;}
   if(!data.length){list.textContent="No online requests have been submitted yet.";return;} cachedRequests=data;
