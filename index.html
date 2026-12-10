@@ -273,15 +273,15 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
   if(!roster||!roster.name)return show("Please upload the complete participant roster.");
   if(roster.size>10485760||(pro&&pro.name&&pro.size>10485760))return show("Each attachment must be 10 MB or smaller.");
   submit.disabled=true;submit.textContent="Submitting…";show("Uploading attachments and submitting your request. Please keep this page open.");
-  const requestId=crypto.randomUUID(),bucket=db.storage.from("student-life-documents");
+  const requestId=crypto.randomUUID(),referenceNo="SL-REQ-"+new Date().getFullYear()+"-"+requestId.slice(0,8).toUpperCase(),bucket=db.storage.from("student-life-documents");
   const upload=async(file,kind)=>{if(!file||!file.name)return null;const path="public-intake/"+requestId+"/"+kind+"-"+safeName(file);const {error}=await bucket.upload(path,file,{contentType:file.type||"application/octet-stream",upsert:false});if(error)throw error;return path;};
   try{
    const rosterPath=await upload(roster,"roster"),proPath=await upload(pro,"pro-forma"),payload={};
    for(const [k,v] of fd.entries()){if(k!=="participant_roster_file"&&k!=="pro_forma_file")payload[k]=v;}
    payload.participant_roster_filename=roster.name;payload.pro_forma_filename=pro&&pro.name?pro.name:null;payload.campus="National Campus";
-   const {data,error}=await db.from("student_activity_requests").insert({request_data:payload,roster_path:rosterPath,pro_forma_path:proPath,status:"Submitted"}).select("reference_no").single();
+   const {error}=await db.from("student_activity_requests").insert({reference_no:referenceNo,request_data:payload,roster_path:rosterPath,pro_forma_path:proPath});
    if(error)throw error;
-   show("Your request has been submitted successfully. Reference number: "+data.reference_no+". Student Life will review your submission. If approved, please visit the Student Life Office for the printed form and office routing signatures.",true);
+   show("Your request has been submitted successfully. Reference number: "+referenceNo+". Student Life will review your submission. If approved, please visit the Student Life Office for the printed form and office routing signatures.",true);
    form.reset();$("rosterFileName").textContent="No file selected.";$("proFormaFileName").textContent="No file selected.";
   }catch(err){console.error(err);show("We could not submit your request. Please try again or contact the Student Life Office. "+(err.message||""));}
   finally{submit.disabled=false;submit.textContent="Submit Request for Review";}
