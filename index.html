@@ -181,4 +181,94 @@ $("activityRequestForm").addEventListener("submit",e=>{
 });
 
 </script>
+
+<style>
+.auth-entry{border:1px solid #ffffff80;background:#ffffff;color:#102b46;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+.auth-screen{position:fixed;inset:0;z-index:10000;background:linear-gradient(135deg,#102b46,#1769aa);display:flex;align-items:center;justify-content:center;padding:20px}
+.auth-card{background:#fff;width:min(440px,100%);padding:28px;border-radius:18px;box-shadow:0 20px 60px #06182a55}
+.auth-card h2{color:#102b46;margin:0 0 5px}.auth-muted{color:#6b7785;font-size:13px;margin:0 0 20px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:18px}.auth-tabs button{flex:1;padding:10px;border:1px solid #dbe3eb;border-radius:8px;background:#f6f8fa;cursor:pointer}.auth-tabs button.active{background:#eaf3fb;border-color:#1769aa;color:#1769aa;font-weight:700}
+.auth-card label{display:block;font-size:12px;color:#425466;margin:11px 0}.auth-card input{display:block;width:100%;padding:11px;margin-top:5px;border:1px solid #dbe3eb;border-radius:8px;font:inherit}
+.auth-card .btn{width:100%;margin-top:10px}.auth-msg{font-size:12px;margin-top:14px;padding:10px;border-radius:8px;background:#f3f8fc;color:#28445d;display:none}.auth-msg.show{display:block}.auth-close{border:0;background:none;float:right;font-size:22px;cursor:pointer;color:#6b7785}
+#staffAuth{display:none}
+</style>
+<button class="auth-entry" id="openStaffAuth" style="position:absolute;right:6%;top:25px">Staff Login</button>
+<section id="staffAuth" class="auth-screen" aria-label="Staff authentication">
+ <div class="auth-card">
+  <button class="auth-close" id="closeStaffAuth" aria-label="Close">×</button>
+  <div class="public-kicker">COM-FSM · NATIONAL CAMPUS</div>
+  <h2>Staff Access</h2><p class="auth-muted">Sign in or request a staff account for the Student Life Management System.</p>
+  <div class="auth-tabs"><button type="button" id="loginTab" class="active">Staff Login</button><button type="button" id="registerTab">Create Account</button></div>
+  <form id="staffLoginForm">
+   <label>Email address<input id="loginEmail" type="email" autocomplete="username" required></label>
+   <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+   <button class="btn" type="submit">Sign In</button>
+  </form>
+  <form id="staffRegisterForm" hidden>
+   <label>Full name<input id="regName" required autocomplete="name"></label>
+   <label>COM-FSM email address<input id="regEmail" type="email" required autocomplete="email"></label>
+   <label>Staff ID<input id="regStaffId" required></label>
+   <label>Create password<input id="regPassword" type="password" minlength="8" required autocomplete="new-password"></label>
+   <label>Confirm password<input id="regPassword2" type="password" minlength="8" required autocomplete="new-password"></label>
+   <button class="btn" type="submit">Create Staff Account</button>
+  </form>
+  <div id="authMessage" class="auth-msg" role="status" aria-live="polite"></div>
+  <p class="auth-muted" style="margin:16px 0 0">New accounts require administrator approval. Creating an account does not grant dashboard access.</p>
+ </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{
+ const SUPABASE_URL="https://tahecyfdkpmiuzihcyrq.supabase.co";
+ const SUPABASE_KEY="sb_publishable_pYxiLwSdA6MpsBTj0gWLjw_aqHxU-Fq";
+ const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ const el=id=>document.getElementById(id);
+ const msg=(text)=>{el("authMessage").textContent=text;el("authMessage").classList.add("show")};
+ const setTab=(register)=>{
+  el("loginTab").classList.toggle("active",!register);el("registerTab").classList.toggle("active",register);
+  el("staffLoginForm").hidden=register;el("staffRegisterForm").hidden=!register;el("authMessage").classList.remove("show");
+ };
+ el("openStaffAuth").addEventListener("click",()=>{el("staffAuth").style.display="flex"});
+ el("closeStaffAuth").addEventListener("click",()=>{el("staffAuth").style.display="none"});
+ el("loginTab").addEventListener("click",()=>setTab(false));el("registerTab").addEventListener("click",()=>setTab(true));
+ el("staffRegisterForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const name=el("regName").value.trim(),email=el("regEmail").value.trim().toLowerCase(),staffId=el("regStaffId").value.trim(),password=el("regPassword").value;
+  if(password!==el("regPassword2").value)return msg("Your passwords do not match.");
+  if(!email.endsWith("@comfsm.edu.fm"))return msg("Please use your COM-FSM email address.");
+  const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:name,staff_id:staffId}}});
+  if(error)return msg(error.message);
+  if(data.session){await createPendingProfile(data.user,name,email,staffId);return;}
+  msg("Account created. Check your COM-FSM email to confirm your address. After confirmation, return here and sign in. Your account will remain pending until an administrator approves it.");
+ });
+ async function createPendingProfile(user,name,email,staffId){
+  const {error}=await client.from("staff_profiles").upsert({id:user.id,full_name:name||user.user_metadata?.full_name||email,email,staff_id:staffId||user.user_metadata?.staff_id||"",role:"staff",is_active:false,approval_status:"pending"},{onConflict:"id"});
+  if(error){msg("Your sign-in succeeded, but your staff request could not be saved. Contact the Student Life system administrator. "+error.message);return false}
+  msg("Staff account request submitted. It is pending administrator approval. You cannot access the dashboard yet.");return true;
+ }
+ el("staffLoginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const {data,error}=await client.auth.signInWithPassword({email:el("loginEmail").value.trim().toLowerCase(),password:el("loginPassword").value});
+  if(error)return msg(error.message);
+  const user=data.user;
+  let {data:profile,error:profileError}=await client.from("staff_profiles").select("id,full_name,role,is_active,approval_status").eq("id",user.id).maybeSingle();
+  if(!profile&&!profileError){
+   await createPendingProfile(user,user.user_metadata?.full_name,user.email,user.user_metadata?.staff_id);
+   await client.auth.signOut();return;
+  }
+  if(profileError){msg("Unable to verify your staff access. Please contact the administrator.");await client.auth.signOut();return}
+  if(!profile.is_active||profile.approval_status==="pending"){msg("Your account is awaiting administrator approval. Please contact the Student Life Office.");await client.auth.signOut();return}
+  if(profile.role!=="admin"&&profile.role!=="staff"){msg("Your account does not have staff dashboard permission.");await client.auth.signOut();return}
+  el("staffAuth").style.display="none";
+  document.querySelector(".public-page").style.display="none";
+  document.querySelector(".shell").style.setProperty("display","grid","important");
+  document.querySelector(".user span").textContent=profile.full_name||user.email;
+  const avatar=document.querySelector(".avatar");if(avatar)avatar.textContent=(profile.full_name||"SL").split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
+  const old=document.getElementById("staffLogout");if(!old){const b=document.createElement("button");b.id="staffLogout";b.className="btn secondary";b.textContent="Sign Out";b.addEventListener("click",async()=>{await client.auth.signOut();location.reload()});document.querySelector(".top").appendChild(b)}
+  const notice=document.querySelector(".notice");if(notice)notice.textContent="Staff access verified. Dashboard records are currently in preview mode and are not yet connected to live database storage.";
+ });
+ client.auth.getSession().then(async({data})=>{if(data.session){await client.auth.signOut()}});
+})();
+</script>
+
 </body></html>
