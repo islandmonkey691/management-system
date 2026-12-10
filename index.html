@@ -226,7 +226,16 @@
   </section>
  </div>
  <section class="content-tools-card content-list"><h2>Manage Announcements</h2><p>Publish, unpublish, or remove announcements from the public homepage.</p><div id="staffAnnouncementList" class="empty">Loading announcements…</div></section>
- <section class="content-tools-card content-list"><h2>Manage Campus Photos</h2><p>Control which uploaded photos appear in Campus Highlights.</p><div id="staffPhotoList" class="empty">Loading photos…</div></section>
+ <section class="content-tools-card content-list"><h2>Manage Campus Photos</h2><p>Edit photo details and control whether each photo appears in Campus Highlights or the Main Banner slideshow.</p><div id="staffPhotoList" class="empty">Loading photos…</div></section>
+ <div id="photoEditModal" class="modal" aria-hidden="true"><div class="dialog"><div class="dialoghead"><h2>Edit Campus Photo</h2><button type="button" class="close" id="closePhotoEdit" aria-label="Close">×</button></div><form id="photoEditForm" class="content-form">
+  <label>Photo title<input id="editPhotoTitle" maxlength="120" required></label>
+  <label>Caption<input id="editPhotoCaption" maxlength="240" placeholder="Short description (optional)"></label>
+  <label>Photo category<select id="editPhotoCategory"><option>Student Activities</option><option>Campus Life</option><option>Sports &amp; Recreation</option><option>Workshops &amp; Leadership</option><option>Culture &amp; Community</option><option>Homepage Banner</option></select></label>
+  <label class="content-check"><input id="editPhotoPublish" type="checkbox"> Show on public homepage</label>
+  <label class="content-check"><input id="editPhotoBanner" type="checkbox"> Also show on the Main Banner slideshow</label>
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px"><button type="button" class="btn secondary" id="cancelPhotoEdit">Cancel</button><button class="btn" id="savePhotoEdit" type="submit">Save Changes</button></div>
+  <div id="photoEditFeedback" class="content-feedback" role="status"></div>
+ </form></div></div>
 </section>
   <section class="view" id="activities"><div class="heading"><div><h1>Activity Management</h1><p>Track Student Life programs, events, organizations, and outcomes.</p></div><button class="btn" data-kind="Activity">＋ New Activity</button></div><div class="panel"><h2>Activity Records</h2><div class="sub">Preview records created during this session.</div><div id="activityList" class="empty">No activity records yet.</div></div></section>
   <section class="view" id="outgoing"><div class="heading"><div><h1>Outgoing Correspondence</h1><p>Track letters, requests, recipients, and responses.</p></div><button class="btn" data-kind="Outgoing">＋ New Outgoing</button></div><div class="panel" id="outList" class="empty">No outgoing records yet.</div></section>
@@ -621,14 +630,16 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
   const annHost=$("publicAnnouncements");
   if(annHost&&!announcements.error){annHost.innerHTML=announcements.data?.length?announcements.data.map(a=>'<article class="public-announcement-card"><div class="announcement-meta"><span class="announcement-tag '+(a.category==="Urgent Notice"?"urgent":"")+'">'+esc(a.category)+'</span><span style="font-size:10px;color:#7b8794">'+new Date(a.publish_at).toLocaleDateString()+'</span></div><strong>'+esc(a.title)+'</strong><p>'+esc(a.body)+'</p>'+(a.image_url?'<img loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'">':'')+'</article>').join(""):'<div class="announcement-item"><strong>No new announcements</strong><span>Please check back for Student Life updates.</span></div>';}
  }
+ let cachedCampusPhotos=[];
  async function loadStaffContent(){
   const [a,p]=await Promise.all([
    db.from("student_life_announcements").select("*").order("created_at",{ascending:false}),
    db.from("student_life_photos").select("*").order("created_at",{ascending:false})
   ]);
   const ann=$("staffAnnouncementList"),photos=$("staffPhotoList");
+  cachedCampusPhotos=p.data||[];
   if(ann)ann.innerHTML=a.error?'<p class="empty">Unable to load announcements: '+esc(a.error.message)+'</p>':a.data?.length?a.data.map(x=>'<article class="content-list-item"><div class="content-item-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(x.category)+' · '+(x.is_published?"Published":"Draft / hidden")+'</small></div><div class="content-item-actions"><button data-ann-toggle="'+x.id+'" data-published="'+x.is_published+'">'+(x.is_published?"Unpublish":"Publish")+'</button><button class="danger" data-ann-delete="'+x.id+'">Delete</button></div></article>').join(""):'<p class="empty">No announcements yet.</p>';
-  if(photos)photos.innerHTML=p.error?'<p class="empty">Unable to load photos: '+esc(p.error.message)+'</p>':p.data?.length?p.data.map(x=>'<article class="content-list-item"><img src="'+esc(x.image_url)+'" alt=""><div class="content-item-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(x.category)+(x.show_on_main_banner?" · Main Banner":"")+(x.is_published?" · Visible publicly":" · Hidden")+'</small></div><div class="content-item-actions"><button data-photo-toggle="'+x.id+'" data-published="'+x.is_published+'">'+(x.is_published?"Hide":"Publish")+'</button><button class="danger" data-photo-delete="'+x.id+'" data-path="'+esc(x.image_path)+'">Delete</button></div></article>').join(""):'<p class="empty">No uploaded photos yet.</p>';
+  if(photos)photos.innerHTML=p.error?'<p class="empty">Unable to load photos: '+esc(p.error.message)+'</p>':p.data?.length?p.data.map(x=>'<article class="content-list-item"><img src="'+esc(x.image_url)+'" alt=""><div class="content-item-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(x.category)+(x.show_on_main_banner?" · Main Banner":"")+(x.is_published?" · Visible publicly":" · Hidden")+'</small></div><div class="content-item-actions"><button data-photo-edit="'+x.id+'">Edit</button><button data-photo-toggle="'+x.id+'" data-published="'+x.is_published+'">'+(x.is_published?"Hide":"Publish")+'</button><button class="danger" data-photo-delete="'+x.id+'" data-path="'+esc(x.image_path)+'">Delete</button></div></article>').join(""):'<p class="empty">No uploaded photos yet.</p>';
  }
  const announcementForm=$("announcementForm");
  if(announcementForm)announcementForm.addEventListener("submit",async e=>{
@@ -650,7 +661,24 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
   }catch(err){feedback("photoFeedback",err.message||"Unable to upload photo.",false);}
   finally{btn.disabled=false;btn.textContent="Upload Photo";}
  });
+ const photoEditModal=$("photoEditModal");
+ const closePhotoEdit=()=>{photoEditModal?.classList.remove("open");photoEditModal?.setAttribute("aria-hidden","true");};
+ $("closePhotoEdit")?.addEventListener("click",closePhotoEdit);
+ $("cancelPhotoEdit")?.addEventListener("click",closePhotoEdit);
+ photoEditModal?.addEventListener("click",e=>{if(e.target===photoEditModal)closePhotoEdit();});
+ $("photoEditForm")?.addEventListener("submit",async e=>{
+  e.preventDefault();const id=$("photoEditForm").dataset.photoId,btn=$("savePhotoEdit");btn.disabled=true;btn.textContent="Saving…";
+  try{
+   const {error}=await db.from("student_life_photos").update({title:$("editPhotoTitle").value.trim(),caption:$("editPhotoCaption").value.trim()||null,category:$("editPhotoCategory").value,is_published:$("editPhotoPublish").checked,show_on_main_banner:$("editPhotoBanner").checked}).eq("id",id);
+   if(error)throw error;closePhotoEdit();await loadStaffContent();await loadPublicContent();
+  }catch(err){feedback("photoEditFeedback",err.message||"Unable to save photo changes.",false);}
+  finally{btn.disabled=false;btn.textContent="Save Changes";}
+ });
  document.addEventListener("click",async e=>{
+  const editPhoto=e.target.closest("[data-photo-edit]");
+  if(editPhoto){const photo=cachedCampusPhotos.find(x=>String(x.id)===editPhoto.dataset.photoEdit);if(!photo){alert("This photo could not be found. Refresh the list and try again.");return;}
+   $("photoEditForm").dataset.photoId=photo.id;$("editPhotoTitle").value=photo.title||"";$("editPhotoCaption").value=photo.caption||"";$("editPhotoCategory").value=photo.category||"Student Activities";$("editPhotoPublish").checked=!!photo.is_published;$("editPhotoBanner").checked=!!photo.show_on_main_banner;$("photoEditFeedback").classList.remove("show");photoEditModal.classList.add("open");photoEditModal.setAttribute("aria-hidden","false");return;
+  }
   const toggleAnn=e.target.closest("[data-ann-toggle]");
   const delAnn=e.target.closest("[data-ann-delete]");
   const togglePhoto=e.target.closest("[data-photo-toggle]");
