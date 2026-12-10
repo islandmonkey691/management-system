@@ -11,6 +11,36 @@
 </style>
 </head>
 <body>
+<style>
+.public-page{min-height:100vh;background:linear-gradient(135deg,#f4f8fc 0%,#eaf2f9 55%,#f8fafc 100%);color:#182433}
+.public-header{background:#102b46;color:#fff;padding:20px 6%;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 4px 18px #102b461c}
+.public-brand{display:flex;align-items:center;gap:13px}.public-logo{width:48px;height:48px;border-radius:13px;background:#fff;color:#102b46;display:grid;place-items:center;font-weight:900;font-size:17px}.public-brand strong{display:block;line-height:1.25;font-size:15px}.public-brand small{color:#c4d4e2}
+.public-main{width:min(1060px,92%);margin:0 auto;padding:54px 0 36px}.public-intro{text-align:center;margin-bottom:32px}.public-kicker{color:#1769aa;text-transform:uppercase;letter-spacing:1.7px;font-size:11px;font-weight:800}.public-intro h1{font-size:clamp(28px,5vw,42px);line-height:1.15;color:#102b46;margin:10px 0}.public-intro p{color:#637386;font-size:15px;max-width:650px;margin:0 auto}
+.request-panel{background:#fff;border:1px solid #e1e8ef;border-radius:18px;padding:26px;box-shadow:0 12px 35px #102b460c}.request-panel h2{font-size:19px;color:#102b46;margin:0 0 6px}.request-panel .lead{color:#6b7785;margin:0 0 20px;font-size:13px}
+.request-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.request-option{display:flex;align-items:center;gap:14px;text-align:left;padding:17px;border:1px solid #e1e8ef;border-radius:12px;background:#fff;color:#182433;cursor:pointer;transition:.15s;font:inherit}.request-option:hover,.request-option:focus-visible{border-color:#1769aa;background:#f7fbff;outline:3px solid #1769aa20}.request-option.selected{border-color:#1769aa;background:#edf6ff;box-shadow:inset 0 0 0 1px #1769aa}.request-icon{flex:0 0 42px;width:42px;height:42px;border-radius:11px;background:#eaf3fb;color:#1769aa;display:grid;place-items:center;font-size:20px}.request-option strong{display:block;color:#102b46;font-size:14px}.request-option small{display:block;color:#6b7785;margin-top:3px;font-size:12px}
+.selection-message{display:none;margin-top:20px;padding:16px;border-radius:12px;background:#f3f8fc;border:1px solid #d8e7f4}.selection-message.show{display:block}.selection-message strong{color:#102b46}.selection-message p{margin:5px 0 0;color:#637386;font-size:13px}.public-note{text-align:center;color:#7a8795;font-size:12px;margin:20px auto 0;max-width:720px}.public-footer{text-align:center;color:#7d8996;font-size:11px;padding:24px}
+@media(max-width:620px){.public-header{padding:15px 5%}.public-main{padding:36px 0 24px}.request-panel{padding:18px}.request-options{grid-template-columns:1fr}.public-brand strong{font-size:13px}}
+</style>
+<section class="public-page" aria-label="Public Student Life request portal">
+<header class="public-header"><div class="public-brand"><div class="public-logo">SL</div><div><strong>COM-FSM<br>STUDENT LIFE</strong><small>National Campus · Public Request Portal</small></div></div><div style="font-size:12px;color:#d8e5ef">Student Life Office</div></header>
+<main class="public-main">
+<div class="public-intro"><div class="public-kicker">COM-FSM · National Campus</div><h1>How can Student Life help you?</h1><p>Welcome to the Student Life public request portal. Choose the type of request you would like to submit.</p></div>
+<section class="request-panel">
+<h2>Select a Type of Request</h2><p class="lead">Press one of the options below to continue.</p>
+<div class="request-options">
+<button type="button" class="request-option" data-request="Register a Student Club or Organization"><span class="request-icon">♧</span><span><strong>Register a Student Club or Organization</strong><small>Start a new student club or organization registration.</small></span></button>
+<button type="button" class="request-option" data-request="Student Activity Request"><span class="request-icon">▦</span><span><strong>Student Activity Request</strong><small>Submit a request for a student activity or event.</small></span></button>
+<button type="button" class="request-option" data-request="Funding Request"><span class="request-icon">$</span><span><strong>Funding Request</strong><small>Request funding support for an approved purpose.</small></span></button>
+<button type="button" class="request-option" data-request="Complaint"><span class="request-icon">⚑</span><span><strong>Complaint</strong><small>Share a concern with the Student Life Office.</small></span></button>
+<button type="button" class="request-option" data-request="Other"><span class="request-icon">＋</span><span><strong>Other</strong><small>For requests that do not fit the categories above.</small></span></button>
+</div>
+<div class="selection-message" id="requestSelection" role="status" aria-live="polite"><strong id="selectedRequest"></strong><p id="requestNextStep">The form for this request type will be added here once the official form is provided. No information has been submitted.</p></div>
+</section>
+<p class="public-note">Please select the request type that best matches your needs. Official request forms and submission instructions will appear here as they are finalized.</p>
+</main>
+<footer class="public-footer">COM-FSM Student Life · Management System</footer>
+</section>
+
 <div class="shell">
 <aside class="side">
  <div class="brand"><div class="logo">SL</div><div><strong>COM-FSM<br>STUDENT LIFE</strong><small>Management System</small></div></div>
@@ -91,5 +121,10 @@ const targets={"Activity":"activityList","Outgoing":"outList","Incoming":"inList
 Object.entries(targets).forEach(([k,id])=>{const list=records.filter(r=>r.kind===k);$(id).innerHTML=list.length?'<div class="tablewrap"><table><thead><tr><th>Reference</th><th>Date</th><th>Subject</th><th>Person / Organization</th><th>Status</th></tr></thead><tbody>'+list.map(r=>'<tr><td>'+r.ref+'</td><td>'+r.date+'</td><td>'+escapeHtml(r.subject)+'</td><td>'+escapeHtml(r.person||"—")+'</td><td><span class="pill">'+r.status+'</span></td></tr>').join("")+'</tbody></table></div>':'<div class="empty">No records yet.</div>'})}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-view]");if(!b)return;document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===b.dataset.view));$("crumb").textContent=b.textContent.trim()});
+document.querySelectorAll("[data-request]").forEach(button=>button.addEventListener("click",()=>{
+ document.querySelectorAll("[data-request]").forEach(item=>item.classList.toggle("selected",item===button));
+ $("selectedRequest").textContent=button.dataset.request+" selected";
+ $("requestSelection").classList.add("show");
+}));
 </script>
 </body></html>
