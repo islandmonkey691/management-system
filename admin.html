@@ -22,9 +22,13 @@ main{width:min(100% - 32px,470px);margin:auto;padding:35px 0 55px}
 h1{font:700 31px 'Playfair Display',serif;color:#123f61;margin:9px 0}
 p{color:var(--muted);font-size:13px;line-height:1.7}
 .field-label{display:block;font-size:12px;font-weight:800;color:#365b75;margin:19px 0 7px}
-input{width:100%;padding:13px 14px;border:1px solid #cbdfea;border-radius:11px;font:14px 'DM Sans',sans-serif;background:#f3f7fa;color:#8aa0af}
-button{width:100%;margin-top:19px;border:0;border-radius:11px;padding:14px;background:#9bb8ca;color:white;font-weight:900;letter-spacing:.6px;cursor:not-allowed}
-.notice{border:1px solid #f0dfb4;background:#fff9e9;color:#735b27;border-radius:13px;padding:14px 15px;font-size:12px;line-height:1.65;margin-top:20px}
+input{width:100%;padding:13px 14px;border:1px solid #cbdfea;border-radius:11px;font:14px 'DM Sans',sans-serif;background:#f7fafc;color:#183b56}
+input:focus{outline:3px solid #d8efff;border-color:#278bda}
+button{width:100%;margin-top:19px;border:0;border-radius:11px;padding:14px;background:#126da7;color:white;font-weight:900;letter-spacing:.6px;cursor:pointer}
+button:disabled{opacity:.65;cursor:wait}
+.notice{border-radius:13px;padding:13px 14px;font-size:12px;line-height:1.65;margin-top:18px;display:none}
+.notice.error{display:block;border:1px solid #f0c7c7;background:#fff1f1;color:#8c3030}
+.notice.info{display:block;border:1px solid #d3e8f6;background:#f1f8fd;color:#365b75}
 footer{text-align:center;padding:22px 15px;color:#d9eff8;font-size:11px;letter-spacing:.5px}
 @media(max-width:520px){header{padding:0 14px}.brand{font-size:13px}.navlink{font-size:11px;padding:9px 11px}.panel{padding:25px 21px}}
 </style>
@@ -39,15 +43,73 @@ footer{text-align:center;padding:22px 15px;color:#d9eff8;font-size:11px;letter-s
 <div class="login-mark" aria-hidden="true">🔐</div>
 <div class="eyebrow">Student Engagement & Campus Life</div>
 <h1>Administrator Login</h1>
-<p>Sign-in for authorized Student Life administrators. The dashboard workspace is kept on a separate page and is not displayed on this login screen.</p>
+<p>Sign in with your authorized Student Life administrator account. Access is checked against your approved staff profile.</p>
+<form id="login-form">
 <label class="field-label" for="admin-email">Administrator email</label>
-<input id="admin-email" type="email" placeholder="Secure sign-in setup required" disabled>
+<input id="admin-email" type="email" autocomplete="username" placeholder="name@comfsm.edu.fm" required>
 <label class="field-label" for="admin-password">Password</label>
-<input id="admin-password" type="password" placeholder="Secure sign-in setup required" disabled>
-<button type="button" disabled>SECURE SIGN-IN NOT CONNECTED</button>
-<div class="notice"><strong>Security notice:</strong> Secure authentication and database access have not been connected yet. No password is being collected. Administrator access will be enabled only after secure sign-in and permissions are configured.</div>
+<input id="admin-password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+<button id="submit-button" type="submit">SIGN IN SECURELY</button>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+</form>
 </section>
 </main>
 <footer>COM-FSM | Student Life · Administrator Access</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
+<script src="assets/supabase-client.js"></script>
+<script>
+const supabase = window.studentLifeSupabase;
+const form = document.getElementById('login-form');
+const button = document.getElementById('submit-button');
+const notice = document.getElementById('notice');
+function showNotice(message, type='error') {
+  notice.textContent = message;
+  notice.className = 'notice ' + type;
+}
+async function routeIfAdmin() {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return;
+  if (user.app_metadata?.role !== 'admin') return;
+  const { data: profile } = await supabase.from('staff_profiles')
+    .select('role,is_active,approval_status')
+    .eq('id', user.id).maybeSingle();
+  if (profile?.role === 'admin' && profile.is_active && profile.approval_status === 'approved') {
+    location.replace('dashboard.html');
+  }
+}
+routeIfAdmin().catch(() => {});
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  button.disabled = true;
+  button.textContent = 'CHECKING ACCESS…';
+  notice.className = 'notice';
+  try {
+    const email = document.getElementById('admin-email').value.trim();
+    const password = document.getElementById('admin-password').value;
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    const user = data.user;
+    if (user?.app_metadata?.role !== 'admin') {
+      await supabase.auth.signOut({ scope: 'local' });
+      throw new Error('This account does not have administrator permissions.');
+    }
+    const { data: profile, error: profileError } = await supabase
+      .from('staff_profiles')
+      .select('role,is_active,approval_status')
+      .eq('id', user.id)
+      .maybeSingle();
+    if (profileError) throw profileError;
+    if (!profile || profile.role !== 'admin' || !profile.is_active || profile.approval_status !== 'approved') {
+      await supabase.auth.signOut({ scope: 'local' });
+      throw new Error('Your administrator profile is not active and approved. Please contact Student Life.');
+    }
+    location.replace('dashboard.html');
+  } catch (error) {
+    showNotice(error.message || 'Sign-in failed. Please check your details and try again.');
+    button.disabled = false;
+    button.textContent = 'SIGN IN SECURELY';
+  }
+});
+</script>
 </body>
 </html>
