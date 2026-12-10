@@ -421,7 +421,15 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
   cachedServiceRequests=data||[];
   renderServiceRequests();
  }
- async function refreshAllRequests(){await loadRequests();await loadServiceRequests();}
+ async function refreshAllRequests(){
+  await loadRequests();await loadServiceRequests();
+  const all=[...(cachedRequests||[]),...(cachedServiceRequests||[])];
+  const setCount=(id,value)=>{const node=$(id);if(node)node.textContent=String(value)};
+  setCount("requestPendingCount",all.filter(r=>["Submitted","Under Review","Need Information"].includes(r.status)).length);
+  setCount("requestApprovedCount",all.filter(r=>r.status==="Approved").length);
+  setCount("requestRejectedCount",all.filter(r=>["Rejected","Declined"].includes(r.status)).length);
+  setCount("requestTotalCount",all.length);
+ }
  list.addEventListener("click",async e=>{
   const file=e.target.closest("button[data-service-file]");
   if(file){const {data,error}=await db.storage.from("student-life-documents").createSignedUrl(file.dataset.serviceFile,300);if(error){alert("Unable to open attachment: "+error.message);return;}window.open(data.signedUrl,"_blank","noopener");return;}
