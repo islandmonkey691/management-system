@@ -66,40 +66,57 @@ function showNotice(message, type='error') {
   notice.textContent = message;
   notice.className = 'notice ' + type;
 }
+if (!supabase || !supabase.auth) {
+  showNotice('The secure sign-in service did not load. Please refresh this page. If this message remains, contact Student Life support.', 'error');
+  button.disabled = true;
+}
 async function routeIfAdmin() {
+  if (!supabase) return;
   const { data: { session }, error } = await supabase.auth.getSession();
   if (error || !session?.user) return;
   const { data: profile, error: profileError } = await supabase.from('staff_profiles')
     .select('role,is_active,approval_status')
     .eq('id', session.user.id).maybeSingle();
-  if (!profileError && profile?.role === 'admin' && profile.is_active === true && profile.approval_status === 'approved') {
+  if (profileError) {
+    showNotice('Your saved session was found, but administrator access could not be verified. Please tap Sign In to continue.', 'info');
+    return;
+  }
+  if (profile?.role === 'admin' && profile.is_active === true && profile.approval_status === 'approved') {
     showNotice('Access verified. Opening your dashboard…', 'info');
-    location.replace('dashboard.html');
+    location.href = 'dashboard.html';
   }
 }
-routeIfAdmin().catch(() => {});
+routeIfAdmin().catch(error => showNotice('Unable to check your saved session: ' + (error.message || 'Please sign in again.')));
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  const email = document.getElementById('admin-email').value.trim();
+  const password = document.getElementById('admin-password').value;
+  if (!email || !password) {
+    showNotice('Please enter both your administrator email and password.');
+    return;
+  }
+  if (!supabase || !supabase.auth) {
+    showNotice('The secure sign-in service is unavailable. Refresh this page and try again.');
+    return;
+  }
   button.disabled = true;
   button.textContent = 'CHECKING ACCESS…';
-  notice.className = 'notice';
+  showNotice('Connecting securely and checking your administrator access…', 'info');
   try {
-    const email = document.getElementById('admin-email').value.trim();
-    const password = document.getElementById('admin-password').value;
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) throw error;
-    const user = data.user;
-    const { data: profile, error: profileError } = await supabase
-      .from('staff_profiles')
+    const user = data.user || data.session?.user;
+    if (!user) throw new Error('Sign-in completed, but no user session was returned. Please try again.');
+    const { data: profile, error: profileError } = await supabase.from('staff_profiles')
       .select('role,is_active,approval_status')
-      .eq('id', user.id)
-      .maybeSingle();
-    if (profileError) throw profileError;
-    if (!profile || profile.role !== 'admin' || !profile.is_active || profile.approval_status !== 'approved') {
+      .eq('id', user.id).maybeSingle();
+    if (profileError) throw new Error('Your sign-in worked, but your administrator profile could not be checked: ' + profileError.message);
+    if (!profile || profile.role !== 'admin' || profile.is_active !== true || profile.approval_status !== 'approved') {
       await supabase.auth.signOut({ scope: 'local' });
       throw new Error('Your administrator profile is not active and approved. Please contact Student Life.');
     }
-    location.replace('dashboard.html');
+    showNotice('Access verified. Opening your dashboard…', 'info');
+    location.href = 'dashboard.html';
   } catch (error) {
     showNotice(error.message || 'Sign-in failed. Please check your details and try again.');
     button.disabled = false;
