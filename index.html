@@ -219,6 +219,7 @@
     <label>Caption<input id="photoCaption" maxlength="240" placeholder="Short description (optional)"></label>
     <label>Select photo<input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" required></label>
     <label class="content-check"><input id="photoPublish" type="checkbox" checked> Show on public homepage</label>
+     <label class="content-check"><input id="showOnMainBanner" type="checkbox"> Also show this photo on the Main Banner slideshow</label>
     <button class="btn" id="uploadPhoto" type="submit">Upload Photo</button>
     <div id="photoFeedback" class="content-feedback" role="status"></div>
    </form>
@@ -589,7 +590,7 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
   const [photos,announcements,banners]=await Promise.all([
    db.from("student_life_photos").select("id,title,caption,category,image_url").eq("is_published",true).neq("category","Homepage Banner").order("display_order").order("created_at",{ascending:false}).limit(6),
    db.from("student_life_announcements").select("id,title,body,category,image_url,publish_at").eq("is_published",true).lte("publish_at",new Date().toISOString()).or("expires_at.is.null,expires_at.gt."+new Date().toISOString()).order("publish_at",{ascending:false}).limit(6),
-   db.from("student_life_photos").select("id,title,image_url").eq("category","Homepage Banner").eq("is_published",true).order("created_at",{ascending:false}).limit(8)
+   db.from("student_life_photos").select("id,title,image_url").eq("is_published",true).or("category.eq.Homepage Banner,show_on_main_banner.eq.true").order("created_at",{ascending:false}).limit(8)
   ]);
   const hero=document.querySelector(".public-hero"),heroSlides=(banners.data||[]).filter(x=>x.image_url);
   const heroFallback="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=88";
@@ -627,7 +628,7 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
   ]);
   const ann=$("staffAnnouncementList"),photos=$("staffPhotoList");
   if(ann)ann.innerHTML=a.error?'<p class="empty">Unable to load announcements: '+esc(a.error.message)+'</p>':a.data?.length?a.data.map(x=>'<article class="content-list-item"><div class="content-item-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(x.category)+' · '+(x.is_published?"Published":"Draft / hidden")+'</small></div><div class="content-item-actions"><button data-ann-toggle="'+x.id+'" data-published="'+x.is_published+'">'+(x.is_published?"Unpublish":"Publish")+'</button><button class="danger" data-ann-delete="'+x.id+'">Delete</button></div></article>').join(""):'<p class="empty">No announcements yet.</p>';
-  if(photos)photos.innerHTML=p.error?'<p class="empty">Unable to load photos: '+esc(p.error.message)+'</p>':p.data?.length?p.data.map(x=>'<article class="content-list-item"><img src="'+esc(x.image_url)+'" alt=""><div class="content-item-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(x.category)+' · '+(x.is_published?"Visible publicly":"Hidden")+'</small></div><div class="content-item-actions"><button data-photo-toggle="'+x.id+'" data-published="'+x.is_published+'">'+(x.is_published?"Hide":"Publish")+'</button><button class="danger" data-photo-delete="'+x.id+'" data-path="'+esc(x.image_path)+'">Delete</button></div></article>').join(""):'<p class="empty">No uploaded photos yet.</p>';
+  if(photos)photos.innerHTML=p.error?'<p class="empty">Unable to load photos: '+esc(p.error.message)+'</p>':p.data?.length?p.data.map(x=>'<article class="content-list-item"><img src="'+esc(x.image_url)+'" alt=""><div class="content-item-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(x.category)+(x.show_on_main_banner?" · Main Banner":"")+(x.is_published?" · Visible publicly":" · Hidden")+'</small></div><div class="content-item-actions"><button data-photo-toggle="'+x.id+'" data-published="'+x.is_published+'">'+(x.is_published?"Hide":"Publish")+'</button><button class="danger" data-photo-delete="'+x.id+'" data-path="'+esc(x.image_path)+'">Delete</button></div></article>').join(""):'<p class="empty">No uploaded photos yet.</p>';
  }
  const announcementForm=$("announcementForm");
  if(announcementForm)announcementForm.addEventListener("submit",async e=>{
@@ -644,7 +645,7 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
   e.preventDefault();const btn=$("uploadPhoto"),file=$("photoFile").files[0];btn.disabled=true;btn.textContent="Uploading…";
   try{
    const image=await uploadImage(file,"campus-photos");
-   const {error}=await db.from("student_life_photos").insert({title:$("photoTitle").value.trim(),caption:$("photoCaption").value.trim()||null,category:$("photoCategory").value,image_url:image.url,image_path:image.path,is_published:$("photoPublish").checked});
+   const {error}=await db.from("student_life_photos").insert({title:$("photoTitle").value.trim(),caption:$("photoCaption").value.trim()||null,category:$("photoCategory").value,image_url:image.url,image_path:image.path,is_published:$("photoPublish").checked,show_on_main_banner:$("showOnMainBanner").checked});
    if(error){await bucket.remove([image.path]);throw error;}photoForm.reset();$("photoPublish").checked=true;feedback("photoFeedback","Photo uploaded successfully.");await loadStaffContent();await loadPublicContent();
   }catch(err){feedback("photoFeedback",err.message||"Unable to upload photo.",false);}
   finally{btn.disabled=false;btn.textContent="Upload Photo";}
