@@ -13,7 +13,7 @@
 :root{--blue:#126da7;--ink:#183b56;--muted:#637f94;--line:#d8eaf7}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#061f36,#0b4665 58%,#082d49);color:var(--ink);font-family:'DM Sans',sans-serif;display:flex;flex-direction:column}
 header{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1080px)/2))}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#eaf7ff;font-weight:900}.mark{width:38px;height:38px;border-radius:12px;background:#ffffff18;border:1px solid #ffffff55;color:white;display:grid;place-items:center}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#eaf7ff;font-weight:900}.mark{width:42px;height:42px;flex:0 0 42px;object-fit:contain;filter:drop-shadow(0 2px 5px #00172755)}
 .navlink{font-size:12px;font-weight:800;text-decoration:none;color:#eaf7ff;border:1px solid #ffffff55;padding:10px 14px;border-radius:999px}
 main{width:min(100% - 32px,470px);margin:auto;padding:35px 0 55px}
 .panel{background:white;border:1px solid #ffffffa8;border-radius:22px;padding:30px;box-shadow:0 22px 70px #00182770}
@@ -35,12 +35,12 @@ footer{text-align:center;padding:22px 15px;color:#d9eff8;font-size:11px;letter-s
 </head>
 <body>
 <header>
-<a class="brand" href="index.html"><span class="mark">SL</span><span>COM-FSM | Student Life</span></a>
+<a class="brand" href="index.html"><img class="mark" src="assets/comfsm-seal.svg" alt="COM-FSM official seal"><span>COM-FSM | Student Life</span></a>
 <a class="navlink" href="index.html">← Public website</a>
 </header>
 <main>
 <section class="panel">
-<div class="login-mark" aria-hidden="true">🔐</div>
+<div class="login-mark" style="width:76px;height:76px;padding:8px;border-radius:18px;background:#eaf5ff"><img src="assets/comfsm-seal.svg" alt="COM-FSM official seal" style="width:100%;height:100%;object-fit:contain"></div>
 <div class="eyebrow">Student Engagement & Campus Life</div>
 <h1>Administrator Login</h1>
 <p>Sign in with your authorized Student Life administrator account. Access is checked against your approved staff profile.</p>
