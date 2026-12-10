@@ -477,21 +477,7 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
     "<div class='section'>CONFIRMED &amp; VERIFIED BY</div><div class='twocol'><div><div class='sigline'></div><b>DIRECTOR OF STUDENT LIFE</b></div><div><div class='sigline'></div><div class='muted'>Date</div></div></div>"+
     "<div class='section'>ENDORSED BY (ONLY ONES THAT APPLY)</div><div class='endorse'>"+
     ["Lorenzo Rull, Dining Hall Manager","Marlou Gorospe, Residence Hall Coordinator","Juan Santos, MITC Director","Francisco Mendiola, Director of Maintenance","Loatis Seneres, Sports &amp; Recreation","Terry Marcus, Security in Charge"].map(n=>"<div><div class='sigline'></div>"+n+"<br/><span class='muted'>Signature / Date</span></div>").join("")+"</div>"+
-    "<div class='section'>APPROVED BY</div><div class='twocol'><div><div class='sigline'></div>Joey Oducado, VP for Enrollment Management and Student Services</div><div><div class='sigline'></div><span class='muted'>Date</span></div></div><div class='foot'>COM-FSM Student Life · National Campus · Office routing copy · "+esc(r.reference_no)+"</div><style id="kamorale-admin-dashboard">
-.shell{grid-template-columns:1fr!important;min-height:100vh;background:#f3faff}
-.shell>.side{display:block!important;background:#083b63;padding:12px max(3%,calc((100% - 1280px)/2));border-bottom:1px solid #ffffff22}
-.shell .brand{padding:4px 0 12px;border:0;gap:12px}.shell .brand .logo{border-radius:50%;width:44px;height:44px}
-.shell .nav{display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;padding:8px 0 2px;scrollbar-width:thin}
-.shell .navlabel{display:none!important}.shell .nav button{width:auto;flex:0 0 auto;white-space:nowrap;margin:0;padding:9px 12px;border:1px solid transparent;border-radius:8px;color:#e5f3fb;font-size:12px}
-.shell .nav button.active,.shell .nav button:hover{background:#ffffff20;border-color:#ffffff35;color:#fff}.shell .nav button:disabled{opacity:.45}
-.shell .sidefoot{display:none}.shell .main{min-width:0}
-.shell .top{position:sticky;top:0;z-index:5;height:62px;padding:0 max(3%,calc((100% - 1280px)/2));box-shadow:0 3px 12px #12324a0b}
-.shell .content{width:min(1280px,94%);padding:28px 0 42px}
-.shell .panel,.shell .card,.shell .content-tools-card{border-radius:12px;box-shadow:0 5px 20px #12324a0b}
-.shell .content-tools-grid{gap:16px}.shell .content-tools-card{border:1px solid #cfe2ee;background:#fff;padding:22px}
-.shell .content-list-item{border-radius:9px}.shell .btn{border-radius:7px}
-@media(max-width:700px){.shell>.side{padding:10px 12px}.shell .brand{padding-bottom:8px}.shell .nav{margin:0 -2px}.shell .nav button{padding:9px 10px}.shell .top{padding:0 14px}.shell .content{width:94%;padding:18px 0 30px}}
-</style>
+    "<div class='section'>APPROVED BY</div><div class='twocol'><div><div class='sigline'></div>Joey Oducado, VP for Enrollment Management and Student Services</div><div><div class='sigline'></div><span class='muted'>Date</span></div></div><div class='foot'>COM-FSM Student Life · National Campus · Office routing copy · "+esc(r.reference_no)+"</div>
 </body></html>");
     w.document.close();w.focus();w.print();return;
     }
@@ -795,4 +781,19 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
 @media(prefers-reduced-motion:reduce){.public-photo-card img{transition:none}}
 </style>
 
+<style id="kamorale-admin-dashboard">
+.shell{grid-template-columns:1fr!important;min-height:100vh;background:#f3faff}
+.shell>.side{display:block!important;background:#083b63;padding:12px max(3%,calc((100% - 1280px)/2));border-bottom:1px solid #ffffff22}
+.shell .brand{padding:4px 0 12px;border:0;gap:12px}.shell .brand .logo{border-radius:50%;width:44px;height:44px}
+.shell .nav{display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;padding:8px 0 2px;scrollbar-width:thin}
+.shell .navlabel{display:none!important}.shell .nav button{width:auto;flex:0 0 auto;white-space:nowrap;margin:0;padding:9px 12px;border:1px solid transparent;border-radius:8px;color:#e5f3fb;font-size:12px}
+.shell .nav button.active,.shell .nav button:hover{background:#ffffff20;border-color:#ffffff35;color:#fff}.shell .nav button:disabled{opacity:.45}
+.shell .sidefoot{display:none}.shell .main{min-width:0}
+.shell .top{position:sticky;top:0;z-index:5;height:62px;padding:0 max(3%,calc((100% - 1280px)/2));box-shadow:0 3px 12px #12324a0b}
+.shell .content{width:min(1280px,94%);padding:28px 0 42px}
+.shell .panel,.shell .card,.shell .content-tools-card{border-radius:12px;box-shadow:0 5px 20px #12324a0b}
+.shell .content-tools-grid{gap:16px}.shell .content-tools-card{border:1px solid #cfe2ee;background:#fff;padding:22px}
+.shell .content-list-item{border-radius:9px}.shell .btn{border-radius:7px}
+@media(max-width:700px){.shell>.side{padding:10px 12px}.shell .brand{padding-bottom:8px}.shell .nav{margin:0 -2px}.shell .nav button{padding:9px 10px}.shell .top{padding:0 14px}.shell .content{width:94%;padding:18px 0 30px}}
+</style>
 </body></html>
