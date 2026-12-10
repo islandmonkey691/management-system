@@ -275,6 +275,7 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
   const safeStatus=status.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   trackerResult.innerHTML="<strong>"+ref+"</strong><br><span class='track-status'>"+safeStatus+"</span><br>"+(date?"Submitted: "+date+"<br>":"")+"For questions about this request, contact the Student Life Office.";
  });
+ if(form){
  const safeName=f=>(f.name.split(/[\\/]/).pop()||"attachment").replace(/[^a-zA-Z0-9._-]/g,"_").slice(-100);
  const show=(t,ok=false)=>{message.hidden=false;message.textContent=t;message.style.background=ok?"#edf8f2":"#fff8e9";message.style.color=ok?"#17613f":"#79500e";};
  $("participantRosterFile").addEventListener("change",e=>{const f=e.target.files[0];$("rosterFileName").textContent=f?f.name+" ("+(f.size/1048576).toFixed(2)+" MB)":"No file selected.";});
@@ -298,6 +299,7 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
   }catch(err){console.error(err);show("We could not submit your request. Please try again or contact the Student Life Office. "+(err.message||""));}
   finally{submit.disabled=false;submit.textContent="Submit Request for Review";}
  });
+ }
  const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  let cachedRequests=[];
  async function loadRequests(){
