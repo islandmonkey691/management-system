@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b46">
+<title>Campus Highlights | COM-FSM Student Life</title>
+<style>
+:root{--navy:#102b46;--blue:#1769aa;--ink:#182433;--muted:#6b7785;--line:#e1e8ef;--bg:#f3f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--navy);color:#fff;padding:15px max(4%,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900}.brand strong{display:block;line-height:1.2}.brand small{color:#c4d4e2;font-size:11px}
+.back{color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(115deg,#102b46,#174f79);color:#fff;padding:34px max(4%,calc((100% - 1180px)/2))}.hero small{color:#f0c66e;font-weight:800;letter-spacing:1.5px;font-size:10px}.hero h1{font-size:clamp(27px,4vw,40px);margin:7px 0}.hero p{margin:0;color:#dbe7f1;max-width:650px}
+main{width:min(1180px,92%);margin:25px auto 45px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.toolbar p{color:var(--muted);margin:0;font-size:12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button{border:1px solid var(--line);border-radius:30px;background:#fff;color:#36536c;padding:8px 13px;font:inherit;font-size:12px;cursor:pointer}.filters button.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.photo{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:inherit;box-shadow:0 7px 22px #102b4609;transition:transform .15s,box-shadow .15s}.photo:hover{transform:translateY(-2px);box-shadow:0 12px 26px #102b4615}.photo img{width:100%;height:220px;object-fit:cover;display:block;background:#dce8f1}.photo-copy{padding:13px 14px}.photo-copy strong{display:block;color:var(--navy);font-size:14px}.photo-copy span{display:block;color:var(--muted);font-size:12px;margin-top:4px}.photo-copy small{display:block;color:#8a96a3;font-size:10px;margin-top:8px}
+.empty{padding:55px 20px;text-align:center;background:#fff;border:1px dashed #cbd8e3;border-radius:14px;color:var(--muted);grid-column:1/-1}.empty b{display:block;color:var(--navy);font-size:17px;margin-bottom:5px}
+.viewer{position:fixed;inset:0;background:#071827ed;z-index:5;display:none;align-items:center;justify-content:center;padding:20px}.viewer.open{display:flex}.viewer-inner{width:min(1000px,100%);max-height:95vh;position:relative}.viewer img{width:100%;max-height:75vh;object-fit:contain;display:block;border-radius:10px;background:#061421}.viewer-copy{color:#fff;padding:12px 2px}.viewer-copy strong{font-size:18px}.viewer-copy p{margin:4px 0 0;color:#d2e0ec}.viewer-close{position:absolute;right:10px;top:10px;border:0;border-radius:50%;width:38px;height:38px;background:#fff;color:var(--navy);font-size:24px;cursor:pointer}
+footer{text-align:center;color:#7d8996;font-size:11px;padding:22px}
+@media(max-width:850px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.photo img{height:200px}}
+@media(max-width:560px){header{padding:12px 4%}.brand strong{font-size:13px}.hero{padding:27px 5%}main{margin-top:18px}.gallery{grid-template-columns:1fr}.photo img{height:235px}.toolbar{align-items:flex-start}.viewer{padding:10px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">SL</div><div><strong>COM-FSM<br>STUDENT LIFE</strong><small>National Campus · Campus Highlights</small></div></div><a class="back" href="./">← Back to main page</a></header>
+<section class="hero"><small>COM-FSM · NATIONAL CAMPUS</small><h1>Campus Highlights</h1><p>Explore recent photos, activities, events, workshops, sports, and community moments shared by Student Life.</p></section>
+<main>
+ <div class="toolbar"><p id="photoCount">Loading published photos…</p><div class="filters" id="filters"><button class="active" data-filter="All">All photos</button><button data-filter="Student Activities">Student Activities</button><button data-filter="Sports & Recreation">Sports &amp; Recreation</button><button data-filter="Workshops & Leadership">Workshops &amp; Leadership</button><button data-filter="Culture & Community">Culture &amp; Community</button><button data-filter="Campus Life">Campus Life</button></div></div>
+ <section class="gallery" id="gallery" aria-live="polite"><div class="empty"><b>Loading Campus Highlights</b>Please wait while the latest photos are loaded.</div></section>
+</main>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer"><div class="viewer-inner"><button class="viewer-close" id="viewerClose" aria-label="Close photo">×</button><img id="viewerImage" alt=""><div class="viewer-copy"><strong id="viewerTitle"></strong><p id="viewerCaption"></p></div></div></div>
+<footer>COM-FSM Student Life · National Campus</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{
+ const URL="https://tahecyfdkpmiuzihcyrq.supabase.co",KEY="sb_publishable_pYxiLwSdA6MpsBTj0gWLjw_aqHxU-Fq";
+ const db=window.supabase.createClient(URL,KEY),$=id=>document.getElementById(id);
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ let photos=[],filter="All";
+ function render(){
+  const visible=photos.filter(p=>filter==="All"||p.category===filter);
+  $("photoCount").textContent=visible.length+" photo"+(visible.length===1?"":"s")+" · Recent Student Life moments";
+  $("gallery").innerHTML=visible.length?visible.map((p,i)=>'<button class="photo" type="button" data-photo-index="'+i+'"><img loading="lazy" src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'"><span class="photo-copy"><strong>'+esc(p.title)+'</strong><span>'+esc(p.caption||p.category||"Campus Highlights")+'</span><small>'+esc(p.category||"Campus Life")+'</small></span></button>').join(""):'<div class="empty"><b>No photos in this category yet</b>Check back as Student Life shares new campus moments.</div>';
+ }
+ async function load(){
+  const {data,error}=await db.from("student_life_photos").select("id,title,caption,category,image_url,created_at").eq("is_published",true).order("created_at",{ascending:false}).limit(100);
+  if(error){$("photoCount").textContent="Unable to load photos."; $("gallery").innerHTML='<div class="empty"><b>Photos are temporarily unavailable</b>Please refresh the page or try again later.</div>';return;}
+  photos=data||[];render();
+ }
+ $("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;filter=b.dataset.filter;$("filters").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));render();});
+ $("gallery").addEventListener("click",e=>{const b=e.target.closest("button[data-photo-index]");if(!b)return;const p=photos.filter(x=>filter==="All"||x.category===filter)[Number(b.dataset.photoIndex)];if(!p)return;$("viewerImage").src=p.image_url;$("viewerImage").alt=p.title;$("viewerTitle").textContent=p.title;$("viewerCaption").textContent=p.caption||p.category||"Campus Highlights";$("viewer").classList.add("open");});
+ const close=()=>{$("viewer").classList.remove("open");$("viewerImage").src="";};
+ $("viewerClose").addEventListener("click",close);$("viewer").addEventListener("click",e=>{if(e.target===$("viewer"))close();});document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+ load();
+})();
+</script>
+</body></html>
