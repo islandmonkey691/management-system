@@ -1,141 +1,140 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#082d49">
-<meta name="description" content="COM-FSM Student Life administrator dashboard.">
-<title>Dashboard | COM-FSM Student Life</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#082d49">
+<title>Admin Dashboard | COM-FSM Student Life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#082d49;--blue:#126da7;--ink:#183b56;--muted:#637f94;--pale:#f2f8fd;--line:#d8eaf7}
-*{box-sizing:border-box}body{margin:0;background:var(--pale);color:var(--ink);font-family:'DM Sans',sans-serif}
-header{min-height:70px;background:#e7f3ff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px max(18px,calc((100% - 1160px)/2));gap:14px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#155b91;font-weight:900}.mark{width:42px;height:42px;flex:0 0 42px;object-fit:contain;border-radius:50%;background:#fff;border:2px solid #e7c879;padding:2px}
-.header-actions{display:flex;align-items:center;gap:10px}.user-label{font-size:12px;color:#426985;font-weight:700}
-.navlink,button{font-size:12px;font-weight:800;text-decoration:none;color:#155b91;background:#dff0ff;padding:10px 14px;border-radius:999px;border:0;cursor:pointer}
-main{max-width:1160px;margin:0 auto;padding:38px 22px 70px}
-.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:900;color:#278bda}
-h1{font:700 clamp(32px,5vw,45px) 'Playfair Display',serif;color:#123f61;margin:9px 0}
-.intro{color:var(--muted);font-size:14px;line-height:1.7;margin:0;max-width:720px}
-.status{margin-top:22px;border:1px solid #cfe6f5;background:#edf8ff;color:#28658c;border-radius:13px;padding:13px 15px;font-size:12px;line-height:1.65}
-.section-title{font:700 23px 'Playfair Display',serif;color:#123f61;margin:30px 0 15px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{background:white;border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 12px 32px #17332f08}
-.card-head{display:flex;gap:13px;align-items:center}.ico{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#eaf5ff;display:grid;place-items:center;font-size:20px}
-h2{font:700 18px 'Playfair Display',serif;color:#123f61;margin:0}
-.card p{color:var(--muted);font-size:12px;line-height:1.65;margin:11px 0 0}
-.metric{font-size:30px;font-weight:800;color:#126da7;margin-top:12px;letter-spacing:-1px}
-.metric-label{font-size:11px;color:#71899a;font-weight:700}
-.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.module{background:white;border:1px solid var(--line);border-radius:17px;padding:20px}
-.module p{color:var(--muted);font-size:12px;line-height:1.65;margin:9px 0 0}
-.pill{display:inline-block;margin-top:12px;padding:6px 9px;border-radius:999px;background:#f3f6f8;color:#667e8e;font-size:10px;font-weight:900;letter-spacing:.5px}
-.campus-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.campus{background:#edf6fc;color:#28658c;border:1px solid #d9eaf5;padding:8px 11px;border-radius:999px;font-size:11px;font-weight:800}
-footer{text-align:center;padding:23px 15px;color:#648198;font-size:12px;background:#e7f3ff}
-.hidden{display:none!important}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){main{padding:29px 16px 55px}.grid,.module-grid{grid-template-columns:1fr}header{padding:12px 14px;flex-wrap:wrap}.brand{font-size:13px}.user-label{display:none}}
-</style>
-</head>
+:root{--navy:#082d49;--blue:#126da7;--ink:#183b56;--muted:#637f94;--pale:#f2f8fd;--line:#d8eaf7;--gold:#e7c879}
+*{box-sizing:border-box}body{margin:0;background:var(--pale);color:var(--ink);font-family:'DM Sans',sans-serif}header{height:68px;background:#e7f3ff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,calc((100% - 1240px)/2));gap:12px}.brand{display:flex;align-items:center;gap:10px;color:#155b91;text-decoration:none;font-weight:900}.mark{width:40px;height:40px;object-fit:contain;border-radius:50%;border:2px solid var(--gold);background:white;padding:2px}.headright{display:flex;align-items:center;gap:12px}.user{font-size:12px;font-weight:800;color:#426985}button,a.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:white;font:800 12px 'DM Sans';cursor:pointer;text-decoration:none}button.secondary,a.secondary{background:#e5f2fb;color:#155b91}button.danger{background:#a63d3d}button:disabled{opacity:.55;cursor:wait}
+.layout{max-width:1240px;margin:auto;padding:24px 18px 60px;display:grid;grid-template-columns:225px minmax(0,1fr);gap:22px}.side{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;height:max-content;position:sticky;top:16px}.side h3{font:700 17px 'Playfair Display';margin:7px 8px 14px;color:#123f61}.nav{display:grid;gap:6px}.nav button{text-align:left;background:transparent;color:#46677e;padding:12px;border-radius:9px}.nav button.active,.nav button:hover{background:#eaf5fc;color:#126da7}.main{min-width:0}.eyebrow{font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#278bda}h1{font:700 clamp(29px,4vw,39px) 'Playfair Display';color:#123f61;margin:7px 0}.intro{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 18px}.notice{padding:12px 14px;border-radius:11px;background:#edf8ff;border:1px solid #cfe6f5;color:#28658c;font-size:12px;margin:14px 0}.notice.error{background:#fff1f1;border-color:#f0c7c7;color:#8c3030}.notice.success{background:#effaf3;border-color:#cce9d4;color:#28633c}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 8px 25px #17332f06}.metric span{display:block;color:var(--muted);font-size:11px;font-weight:700}.metric strong{display:block;font-size:28px;color:#126da7;margin-top:7px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:23px 0 12px}.sectionhead h2{font:700 22px 'Playfair Display';color:#123f61;margin:0}.panel{margin:12px 0}.panel h3{font:700 18px 'Playfair Display';color:#123f61;margin:0 0 7px}.muted{font-size:12px;color:var(--muted);line-height:1.6}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #e8f0f5;vertical-align:top}th{color:#58758c;font-size:10px;text-transform:uppercase;letter-spacing:.7px}td{color:#31536b}.tag{display:inline-block;border-radius:30px;padding:5px 8px;background:#edf5fa;color:#426985;font-size:10px;font-weight:900}.tag.pending{background:#fff4df;color:#876018}.tag.approved,.tag.completed,.tag.published{background:#eaf7ee;color:#2b7042}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:7px 9px;font-size:10px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}label{font-size:11px;font-weight:800;color:#365b75}input,select,textarea{width:100%;padding:11px;border:1px solid #cbdfea;border-radius:9px;background:#fbfdff;color:#183b56;font:13px 'DM Sans'}textarea{min-height:100px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid #c7e8fa;border-color:#278bda}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.toolbar input,.toolbar select{max-width:230px}.hidden{display:none!important}.empty{padding:28px;text-align:center;color:#71899a;font-size:13px}.modalback{position:fixed;inset:0;background:#061f36a8;display:grid;place-items:center;padding:16px;z-index:10}.modal{width:min(100%,650px);max-height:90vh;overflow:auto;background:white;border-radius:17px;padding:22px}.modalhead{display:flex;justify-content:space-between;align-items:center;gap:12px}.modalhead h2{font:700 22px 'Playfair Display';margin:0;color:#123f61}.hidden{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static}.nav{grid-template-columns:repeat(3,minmax(0,1fr))}.nav button{text-align:center;padding:9px 5px;font-size:10px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){header{padding:0 12px}.brand{font-size:12px}.user{display:none}.layout{padding:16px 12px 45px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.sectionhead{align-items:flex-start;flex-direction:column}}
+</style></head>
 <body>
-<header>
-<a class="brand" href="index.html"><img class="mark" src="assets/comfsm-seal.png" alt="COM-FSM official seal"><span>COM-FSM | Student Life</span></a>
-<div class="header-actions"><span class="user-label" id="admin-label">Checking administrator…</span><button id="signout-button" type="button">SIGN OUT</button></div>
-</header>
-<main id="workspace" class="hidden">
-<div class="eyebrow">Student Engagement & Campus Life</div>
-<h1>Dashboard Workspace</h1>
-<p class="intro">Welcome to the Student Life administration workspace. Review live records from the dedicated Student Life database and manage campus engagement operations.</p>
-<div class="status" id="connection-status">Connected to the Student Life database.</div>
-<h2 class="section-title">Database overview</h2>
-<div class="grid">
-<section class="card"><div class="card-head"><div class="ico">📋</div><h2>Activity Reports</h2></div><div class="metric" id="activities-count">—</div><div class="metric-label">Recorded activities</div><p>Activity dates, locations, participants, outcomes, and reporting details.</p></section>
-<section class="card"><div class="card-head"><div class="ico">📨</div><h2>Incoming Correspondence</h2></div><div class="metric" id="incoming-count">—</div><div class="metric-label">Incoming records</div><p>Received correspondence, assignments, due dates, and action status.</p></section>
-<section class="card"><div class="card-head"><div class="ico">📤</div><h2>Outgoing Correspondence</h2></div><div class="metric" id="outgoing-count">—</div><div class="metric-label">Outgoing records</div><p>Letters and communications prepared or sent by Student Life.</p></section>
-<section class="card"><div class="card-head"><div class="ico">🗓️</div><h2>Follow-ups</h2></div><div class="metric" id="followups-count">—</div><div class="metric-label">Follow-up records</div><p>Pending actions, assigned staff, and next follow-up dates.</p></section>
-<section class="card"><div class="card-head"><div class="ico">📝</div><h2>Public Service Requests</h2></div><div class="metric" id="requests-count">—</div><div class="metric-label">Submitted requests</div><p>Requests submitted for Student Life review and processing.</p></section>
-<section class="card"><div class="card-head"><div class="ico">📣</div><h2>Announcements</h2></div><div class="metric" id="announcements-count">—</div><div class="metric-label">Announcement records</div><p>Campus notices and public Student Life updates.</p></section>
+<header><a class="brand" href="index.html"><img class="mark" src="assets/comfsm-seal.png" alt="COM-FSM seal"><span>COM-FSM | Student Life Admin</span></a><div class="headright"><span class="user" id="admin-label">Verifying account…</span><button class="secondary" id="signout-button">Sign out</button></div></header>
+<div class="layout hidden" id="workspace">
+<aside class="side"><h3>Management</h3><nav class="nav" id="navigation">
+<button class="active" data-view="overview">Overview</button><button data-view="requests">Incoming Requests</button><button data-view="content">Publish & Update</button><button data-view="activities">Activities & Events</button><button data-view="photos">Photo Gallery</button><button data-view="records">Office Records</button>
+</nav></aside>
+<main class="main">
+<section id="view-overview" class="view">
+<div class="eyebrow">Student Engagement & Campus Life</div><h1>Admin Dashboard</h1><p class="intro">Manage the public Student Life website, review submissions, publish updates, and keep office records in one workspace.</p>
+<div class="notice" id="connection-status">Connecting to the Student Life database…</div>
+<div class="metrics">
+<div class="metric"><span>Incoming requests</span><strong id="m-requests">—</strong></div><div class="metric"><span>Activity proposals</span><strong id="m-activity-requests">—</strong></div><div class="metric"><span>Published notices</span><strong id="m-notices">—</strong></div><div class="metric"><span>Published photos</span><strong id="m-photos">—</strong></div>
 </div>
-<h2 class="section-title">Workspace modules</h2>
-<div class="module-grid">
-<section class="module"><h2>Campus Records</h2><p>Organize Student Life records by campus, reporting period, and activity area.</p><span class="pill">MODULE SETUP IN PROGRESS</span></section>
-<section class="module"><h2>Student Organizations</h2><p>Club registrations, advisor details, officer rosters, membership lists, and renewals.</p><span class="pill">MODULE SETUP IN PROGRESS</span></section>
-<section class="module"><h2>Reports & Summaries</h2><p>Prepare semester summaries, participation overviews, and printable reporting outputs.</p><span class="pill">MODULE SETUP IN PROGRESS</span></section>
-<section class="module"><h2>Campus Coverage</h2><p>Support consistent Student Life records across all COM-FSM campuses.</p><div class="campus-list"><span class="campus">National</span><span class="campus">Chuuk</span><span class="campus">Kosrae</span><span class="campus">Pohnpei</span><span class="campus">Yap</span><span class="campus">CTEC</span><span class="campus">FMI</span></div></section>
-</div>
-</main>
-<div id="loading" style="max-width:700px;margin:90px auto;padding:24px;text-align:center;color:#58758c">Verifying administrator access…</div>
-<footer>COM-FSM | Student Life · Administrator Dashboard</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
-<script src="assets/supabase-client.js"></script>
+<div class="sectionhead"><h2>Needs attention</h2><button data-goto="requests">Open request inbox</button></div><div class="panel" id="attention-list"><div class="empty">Loading pending items…</div></div>
+<div class="sectionhead"><h2>Quick actions</h2></div><div class="metrics">
+<div class="panel"><h3>Publish a notice</h3><p class="muted">Create a campus announcement and choose when it appears.</p><button data-goto="content">Create notice</button></div>
+<div class="panel"><h3>Manage photos</h3><p class="muted">Add gallery photos and select homepage banner images.</p><button data-goto="photos">Open gallery</button></div>
+<div class="panel"><h3>Record an activity</h3><p class="muted">Create and update the Student Life activity record.</p><button data-goto="activities">Manage activities</button></div>
+<div class="panel"><h3>Review submissions</h3><p class="muted">Read, assign a status, and record review notes for requests.</p><button data-goto="requests">Review requests</button></div>
+</div></section>
+<section id="view-requests" class="view hidden"><div class="eyebrow">Submission management</div><h1>Incoming Requests</h1><p class="intro">Review requests submitted through the public Student Life forms. Update the status and add internal review notes.</p>
+<div class="toolbar"><select id="request-filter"><option value="all">All statuses</option><option>Submitted</option><option>Under Review</option><option>Need Information</option><option>Approved</option><option>Declined</option><option>Completed</option></select><button id="refresh-requests" class="secondary">Refresh inbox</button></div>
+<div class="panel"><h3>General Student Life Requests</h3><div class="tablewrap" id="general-requests"><div class="empty">Loading requests…</div></div></div>
+<div class="panel"><h3>Activity & Fund Requests</h3><div class="tablewrap" id="activity-requests"><div class="empty">Loading activity proposals…</div></div></div></section>
+<section id="view-content" class="view hidden"><div class="eyebrow">Public website management</div><h1>Publish & Update</h1><p class="intro">Create announcements, save drafts, publish immediately or schedule them, and update existing notices.</p>
+<div class="panel"><div class="sectionhead"><h2 id="notice-form-title">Create an announcement</h2></div><form id="notice-form"><input type="hidden" id="notice-id"><div class="formgrid">
+<div class="field full"><label for="notice-title">Title *</label><input id="notice-title" required maxlength="180"></div>
+<div class="field"><label for="notice-category">Category</label><select id="notice-category"><option>General Update</option><option>Urgent Notice</option><option>Upcoming Event</option><option>Office Reminder</option></select></div>
+<div class="field"><label for="notice-publish">Publish date and time</label><input id="notice-publish" type="datetime-local"></div>
+<div class="field full"><label for="notice-body">Announcement details *</label><textarea id="notice-body" required></textarea></div>
+<div class="field"><label for="notice-expires">Expiration date (optional)</label><input id="notice-expires" type="datetime-local"></div>
+<div class="field"><label for="notice-live">Publication status</label><select id="notice-live"><option value="false">Save as draft</option><option value="true">Publish</option></select></div>
+</div><div class="toolbar"><button type="submit" id="notice-save">Save announcement</button><button type="button" class="secondary" id="notice-reset">Clear form</button></div></form></div>
+<div class="panel"><h3>Existing announcements</h3><div class="tablewrap" id="notice-list"><div class="empty">Loading announcements…</div></div></div></section>
+<section id="view-activities" class="view hidden"><div class="eyebrow">Activity management</div><h1>Activities & Events</h1><p class="intro">Create activity records, update event details, and track progress from planned to completed.</p>
+<div class="panel"><h3 id="activity-form-title">Add an activity</h3><form id="activity-form"><input type="hidden" id="activity-id"><div class="formgrid">
+<div class="field full"><label for="activity-title">Activity title *</label><input id="activity-title" required></div>
+<div class="field"><label for="activity-org">Club / organization</label><input id="activity-org"></div><div class="field"><label for="activity-date">Date</label><input id="activity-date" type="date"></div>
+<div class="field"><label for="activity-start">Start time</label><input id="activity-start" type="time"></div><div class="field"><label for="activity-end">End time</label><input id="activity-end" type="time"></div>
+<div class="field"><label for="activity-location">Location</label><input id="activity-location"></div><div class="field"><label for="activity-coordinator">Coordinator</label><input id="activity-coordinator"></div>
+<div class="field"><label for="activity-participants">Participants</label><input id="activity-participants" type="number" min="0"></div><div class="field"><label for="activity-budget">Budget (USD)</label><input id="activity-budget" type="number" min="0" step="0.01"></div>
+<div class="field"><label for="activity-status">Status</label><select id="activity-status"><option>Planned</option><option>Pending Approval</option><option>Approved</option><option>Ongoing</option><option>Completed</option><option>Cancelled</option></select></div>
+<div class="field full"><label for="activity-outcomes">Outcomes / results</label><textarea id="activity-outcomes"></textarea></div>
+</div><div class="toolbar"><button type="submit">Save activity</button><button type="button" class="secondary" id="activity-reset">Clear form</button></div></form></div>
+<div class="panel"><h3>Activity records</h3><div class="tablewrap" id="activity-list"><div class="empty">Loading activities…</div></div></div></section>
+<section id="view-photos" class="view hidden"><div class="eyebrow">Media management</div><h1>Photo Gallery</h1><p class="intro">Add photos to the Student Life gallery, choose their category, and select images for the homepage slideshow. Use a publicly accessible image URL.</p>
+<div class="panel"><h3 id="photo-form-title">Add a gallery photo</h3><form id="photo-form"><input type="hidden" id="photo-id"><div class="formgrid">
+<div class="field"><label for="photo-title">Photo title *</label><input id="photo-title" required></div><div class="field"><label for="photo-category">Category</label><select id="photo-category"><option>Student Activities</option><option>Sports & Recreation</option><option>Workshops & Leadership</option><option>Culture & Community</option><option>Campus Life</option><option>Homepage Banner</option></select></div>
+<div class="field full"><label for="photo-url">Public image URL *</label><input id="photo-url" type="url" placeholder="https://…" required></div>
+<div class="field full"><label for="photo-caption">Caption</label><textarea id="photo-caption"></textarea></div>
+<div class="field"><label for="photo-order">Display order</label><input id="photo-order" type="number" value="0"></div><div class="field"><label for="photo-published">Visibility</label><select id="photo-published"><option value="true">Published</option><option value="false">Hidden / draft</option></select></div>
+<div class="field"><label for="photo-banner">Show on homepage slideshow</label><select id="photo-banner"><option value="false">No</option><option value="true">Yes</option></select></div>
+</div><div class="toolbar"><button type="submit">Save photo</button><button type="button" class="secondary" id="photo-reset">Clear form</button></div></form></div>
+<div class="panel"><h3>Gallery library</h3><div class="tablewrap" id="photo-list"><div class="empty">Loading photos…</div></div></div></section>
+<section id="view-records" class="view hidden"><div class="eyebrow">Office operations</div><h1>Office Records</h1><p class="intro">Core office record modules are being connected to this dashboard. Existing database modules include incoming and outgoing correspondence, follow-ups, office daily logs, document archive, and audit history.</p>
+<div class="metrics"><div class="metric"><span>Incoming correspondence</span><strong id="m-incoming">—</strong></div><div class="metric"><span>Outgoing correspondence</span><strong id="m-outgoing">—</strong></div><div class="metric"><span>Follow-ups</span><strong id="m-followups">—</strong></div><div class="metric"><span>Daily office logs</span><strong id="m-logs">—</strong></div></div><div class="notice">These office record tables are present in the database. Dedicated create/edit screens and printable reports are the next module to connect.</div></section>
+</main></div>
+<div id="loading" class="empty" style="margin:90px auto">Verifying administrator access…</div><div id="toast" class="notice hidden" style="position:fixed;bottom:18px;right:18px;z-index:20;max-width:360px"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script><script src="assets/supabase-client.js"></script>
 <script>
-const supabase = window.studentLifeSupabase;
-const workspace = document.getElementById('workspace');
-const loading = document.getElementById('loading');
-const statusBox = document.getElementById('connection-status');
-async function countRows(table) {
-  const { count, error } = await supabase.from(table).select('id', { count: 'exact', head: true });
-  if (error) throw error;
-  return count ?? 0;
+const db=window.studentLifeSupabase, $=id=>document.getElementById(id);
+let cache={requests:[],activityRequests:[],notices:[],activities:[],photos:[]},currentUser=null;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=v=>v?new Date(v).toLocaleString():'—';
+function toast(message,error=false){$('toast').textContent=message;$('toast').className='notice '+(error?'error':'success');$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),4200)}
+function tag(s){let cls=['Approved','Completed','Published'].includes(s)?'approved':['Submitted','Under Review','Need Information','Pending Approval'].includes(s)?'pending':'';return '<span class="tag '+cls+'">'+esc(s)+'</span>'}
+function showView(name){document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));$('view-'+name).classList.remove('hidden');document.querySelectorAll('#navigation button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='requests')loadRequests();if(name==='content')loadNotices();if(name==='activities')loadActivities();if(name==='photos')loadPhotos()}
+document.querySelectorAll('#navigation button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.goto)));
+async function rows(table,select='*',order='created_at'){const q=db.from(table).select(select);if(order)q.order(order,{ascending:false});const {data,error}=await q.limit(150);if(error)throw error;return data||[]}
+async function count(table){const {count,error}=await db.from(table).select('id',{count:'exact',head:true});if(error)throw error;return count||0}
+async function refreshOverview(){
+ const defs=[['m-requests','public_service_requests'],['m-activity-requests','student_activity_requests'],['m-notices','student_life_announcements'],['m-photos','student_life_photos'],['m-incoming','incoming_correspondence'],['m-outgoing','outgoing_correspondence'],['m-followups','follow_ups'],['m-logs','office_daily_logs']];
+ const vals=await Promise.all(defs.map(x=>count(x[1])));defs.forEach((x,i)=>$(x[0]).textContent=vals[i]);
+ const [req,ar]=await Promise.all([rows('public_service_requests','id,reference_no,request_type,submitter_name,status,submitted_at','submitted_at'),rows('student_activity_requests','id,reference_no,status,submitted_at','submitted_at')]);
+ const pending=[...req.filter(x=>!['Completed','Declined'].includes(x.status)).map(x=>({ref:x.reference_no,type:x.request_type,status:x.status,date:x.submitted_at})),...ar.filter(x=>['Submitted','Under Review'].includes(x.status)).map(x=>({ref:x.reference_no,type:'Activity & fund request',status:x.status,date:x.submitted_at}))].slice(0,8);
+ $('attention-list').innerHTML=pending.length?'<div class="tablewrap"><table><thead><tr><th>Reference</th><th>Type</th><th>Status</th><th>Received</th></tr></thead><tbody>'+pending.map(x=>'<tr><td>'+esc(x.ref)+'</td><td>'+esc(x.type)+'</td><td>'+tag(x.status)+'</td><td>'+fmt(x.date)+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">No pending requests.</div>';
 }
-async function init() {
-  // Read the persisted browser session first. A transient /auth/v1/user
-  // failure must not sign the administrator out and create a login loop.
-  const { data: { session }, error: sessionError } = await supabase.auth.getSession();
-  if (sessionError) throw sessionError;
-  if (!session?.user) {
-    loading.textContent = 'Your sign-in session is missing. Please sign in again.';
-    location.replace('admin.html');
-    return;
-  }
-  const user = session.user;
-  const { data: profile, error: profileError } = await supabase.from('staff_profiles')
-    .select('full_name,role,is_active,approval_status')
-    .eq('id', user.id).maybeSingle();
-  if (profileError) {
-    loading.textContent = 'Your session is active, but your administrator profile could not be checked. Refresh this page or try again shortly.';
-    console.error('Student Life profile check:', profileError);
-    return;
-  }
-  if (!profile || profile.role !== 'admin' || profile.is_active !== true || profile.approval_status !== 'approved') {
-    await supabase.auth.signOut({ scope: 'local' });
-    loading.textContent = 'This account is not currently approved for administrator access.';
-    location.replace('admin.html');
-    return;
-  }
-  document.getElementById('admin-label').textContent = profile.full_name || user.email || 'Administrator';
-  loading.classList.add('hidden');
-  workspace.classList.remove('hidden');
-  const metrics = [
-    ['activities-count','student_activities'],
-    ['incoming-count','incoming_correspondence'],
-    ['outgoing-count','outgoing_correspondence'],
-    ['followups-count','follow_ups'],
-    ['requests-count','public_service_requests'],
-    ['announcements-count','student_life_announcements']
-  ];
-  try {
-    const values = await Promise.all(metrics.map(([,table]) => countRows(table)));
-    metrics.forEach(([id], index) => document.getElementById(id).textContent = values[index]);
-    statusBox.textContent = 'Live database connection confirmed. Dashboard counts are current.';
-  } catch (error) {
-    statusBox.textContent = 'You are signed in, but one or more dashboard counts could not load: ' + (error.message || 'database request failed');
-    statusBox.style.background = '#fff8e8';
-    statusBox.style.borderColor = '#f0dfb4';
-    statusBox.style.color = '#735b27';
-  }
+async function loadRequests(){
+ const filter=$('request-filter').value;
+ const [general,activity]=await Promise.all([rows('public_service_requests','*','submitted_at'),rows('student_activity_requests','*','submitted_at')]);cache.requests=general;cache.activityRequests=activity;
+ const g=general.filter(x=>filter==='all'||x.status===filter),a=activity.filter(x=>filter==='all'||x.status===filter);
+ $('general-requests').innerHTML=g.length?'<table><thead><tr><th>Reference</th><th>Request type</th><th>Submitted by</th><th>Received</th><th>Status</th><th>Action</th></tr></thead><tbody>'+g.map(x=>'<tr><td><b>'+esc(x.reference_no)+'</b></td><td>'+esc(x.request_type)+'</td><td>'+esc(x.submitter_name||x.submitter_email||'—')+'</td><td>'+fmt(x.submitted_at)+'</td><td>'+tag(x.status)+'</td><td><button class="secondary" data-review="general" data-id="'+x.id+'">Review</button></td></tr>').join('')+'</tbody></table>':'<div class="empty">No general requests in this view.</div>';
+ $('activity-requests').innerHTML=a.length?'<table><thead><tr><th>Reference</th><th>Submitted</th><th>Status</th><th>Request details</th><th>Action</th></tr></thead><tbody>'+a.map(x=>'<tr><td><b>'+esc(x.reference_no)+'</b></td><td>'+fmt(x.submitted_at)+'</td><td>'+tag(x.status)+'</td><td>'+esc(JSON.stringify(x.request_data||{}).slice(0,180))+'</td><td><button class="secondary" data-review="activity" data-id="'+x.id+'">Review</button></td></tr>').join('')+'</tbody></table>':'<div class="empty">No activity proposals in this view.</div>';
+ document.querySelectorAll('[data-review]').forEach(b=>b.addEventListener('click',()=>reviewRequest(b.dataset.review,b.dataset.id)));
 }
-document.getElementById('signout-button').addEventListener('click', async () => {
-  await supabase.auth.signOut({ scope: 'local' });
-  location.replace('admin.html');
-});
-init().catch(error => {
-  loading.textContent = 'Unable to verify administrator access. Please return to the login page and try again.';
-  console.error(error);
-});
-</script>
-</body>
-</html>
+function reviewRequest(type,id){
+ const item=(type==='general'?cache.requests:cache.activityRequests).find(x=>x.id===id);if(!item)return;
+ const statuses=type==='general'?['Submitted','Under Review','Need Information','Approved','Declined','Completed']:['Submitted','Under Review','Approved','Rejected'];
+ const status=prompt('Set request status:\n'+statuses.join(' / '),item.status);if(status===null)return;if(!statuses.includes(status)){toast('Choose a valid status.',true);return}
+ const notes=prompt('Internal review notes (optional):',item.review_notes||'');if(notes===null)return;
+ const patch={status,review_notes:notes,reviewed_at:new Date().toISOString(),reviewed_by:currentUser.id};
+ db.from(type==='general'?'public_service_requests':'student_activity_requests').update(patch).eq('id',id).then(async({error})=>{if(error)toast(error.message,true);else{toast('Request updated.');await loadRequests();await refreshOverview()}})
+}
+$('request-filter').addEventListener('change',loadRequests);$('refresh-requests').addEventListener('click',()=>loadRequests().catch(e=>toast(e.message,true)));
+function resetNotice(){$('notice-form').reset();$('notice-id').value='';$('notice-publish').value=new Date().toISOString().slice(0,16);$('notice-form-title').textContent='Create an announcement'}
+$('notice-reset').addEventListener('click',resetNotice);
+$('notice-form').addEventListener('submit',async e=>{e.preventDefault();const id=$('notice-id').value;const payload={title:$('notice-title').value.trim(),category:$('notice-category').value,body:$('notice-body').value.trim(),publish_at:$('notice-publish').value?new Date($('notice-publish').value).toISOString():new Date().toISOString(),expires_at:$('notice-expires').value?new Date($('notice-expires').value).toISOString():null,is_published:$('notice-live').value==='true'};try{const q=id?db.from('student_life_announcements').update(payload).eq('id',id):db.from('student_life_announcements').insert({...payload,created_by:currentUser.id});const {error}=await q;if(error)throw error;toast(id?'Announcement updated.':'Announcement saved.');resetNotice();await loadNotices();await refreshOverview()}catch(err){toast(err.message,true)}});
+async function loadNotices(){cache.notices=await rows('student_life_announcements','*','created_at');$('notice-list').innerHTML=cache.notices.length?'<table><thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Publish date</th><th>Actions</th></tr></thead><tbody>'+cache.notices.map(x=>'<tr><td><b>'+esc(x.title)+'</b></td><td>'+esc(x.category)+'</td><td>'+tag(x.is_published?'Published':'Draft')+'</td><td>'+fmt(x.publish_at)+'</td><td><div class="actions"><button class="secondary" data-edit-notice="'+x.id+'">Edit</button><button data-toggle-notice="'+x.id+'">'+(x.is_published?'Unpublish':'Publish')+'</button></div></td></tr>').join('')+'</tbody></table>':'<div class="empty">No announcements yet.</div>';
+ document.querySelectorAll('[data-edit-notice]').forEach(b=>b.addEventListener('click',()=>{const x=cache.notices.find(n=>n.id===b.dataset.editNotice);$('notice-id').value=x.id;$('notice-title').value=x.title;$('notice-category').value=x.category;$('notice-body').value=x.body;$('notice-publish').value=x.publish_at?new Date(x.publish_at).toISOString().slice(0,16):'';$('notice-expires').value=x.expires_at?new Date(x.expires_at).toISOString().slice(0,16):'';$('notice-live').value=String(x.is_published);$('notice-form-title').textContent='Edit announcement';$('notice-form').scrollIntoView({behavior:'smooth'})}));
+ document.querySelectorAll('[data-toggle-notice]').forEach(b=>b.addEventListener('click',async()=>{const x=cache.notices.find(n=>n.id===b.dataset.toggleNotice);const {error}=await db.from('student_life_announcements').update({is_published:!x.is_published}).eq('id',x.id);if(error)toast(error.message,true);else{toast(x.is_published?'Announcement unpublished.':'Announcement published.');await loadNotices();await refreshOverview()}}))
+}
+function resetActivity(){$('activity-form').reset();$('activity-id').value='';$('activity-form-title').textContent='Add an activity'}
+$('activity-reset').addEventListener('click',resetActivity);
+$('activity-form').addEventListener('submit',async e=>{e.preventDefault();const id=$('activity-id').value;const val=id=>$(id).value;const payload={title:val('activity-title').trim(),organization:val('activity-org')||null,activity_date:val('activity-date')||null,start_time:val('activity-start')||null,end_time:val('activity-end')||null,location:val('activity-location')||null,coordinator:val('activity-coordinator')||null,participants:val('activity-participants')?Number(val('activity-participants')):null,budget:val('activity-budget')?Number(val('activity-budget')):null,status:val('activity-status'),outcomes:val('activity-outcomes')||null};try{const q=id?db.from('student_activities').update(payload).eq('id',id):db.from('student_activities').insert({...payload,created_by:currentUser.id});const {error}=await q;if(error)throw error;toast('Activity record saved.');resetActivity();await loadActivities()}catch(err){toast(err.message,true)}});
+async function loadActivities(){cache.activities=await rows('student_activities','*','created_at');$('activity-list').innerHTML=cache.activities.length?'<table><thead><tr><th>Reference</th><th>Activity</th><th>Date</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead><tbody>'+cache.activities.map(x=>'<tr><td>'+esc(x.reference_no)+'</td><td><b>'+esc(x.title)+'</b><br>'+esc(x.organization||'')+'</td><td>'+esc(x.activity_date||'—')+'</td><td>'+esc(x.location||'—')+'</td><td>'+tag(x.status)+'</td><td><button class="secondary" data-edit-activity="'+x.id+'">Edit</button></td></tr>').join('')+'</tbody></table>':'<div class="empty">No activity records yet.</div>';
+ document.querySelectorAll('[data-edit-activity]').forEach(b=>b.addEventListener('click',()=>{const x=cache.activities.find(n=>n.id===b.dataset.editActivity);const set=(id,v)=>$(id).value=v??'';$('activity-id').value=x.id;set('activity-title',x.title);set('activity-org',x.organization);set('activity-date',x.activity_date);set('activity-start',x.start_time);set('activity-end',x.end_time);set('activity-location',x.location);set('activity-coordinator',x.coordinator);set('activity-participants',x.participants);set('activity-budget',x.budget);set('activity-status',x.status);set('activity-outcomes',x.outcomes);$('activity-form-title').textContent='Update activity';$('activity-form').scrollIntoView({behavior:'smooth'})}))
+}
+function resetPhoto(){$('photo-form').reset();$('photo-id').value='';$('photo-order').value='0';$('photo-form-title').textContent='Add a gallery photo'}
+$('photo-reset').addEventListener('click',resetPhoto);
+$('photo-form').addEventListener('submit',async e=>{e.preventDefault();const id=$('photo-id').value;const payload={title:$('photo-title').value.trim(),category:$('photo-category').value,image_url:$('photo-url').value.trim(),caption:$('photo-caption').value.trim()||null,display_order:Number($('photo-order').value)||0,is_published:$('photo-published').value==='true',show_on_main_banner:$('photo-banner').value==='true'};try{const q=id?db.from('student_life_photos').update(payload).eq('id',id):db.from('student_life_photos').insert({...payload,uploaded_by:currentUser.id});const {error}=await q;if(error)throw error;toast('Photo record saved.');resetPhoto();await loadPhotos();await refreshOverview()}catch(err){toast(err.message,true)}});
+async function loadPhotos(){cache.photos=await rows('student_life_photos','*','display_order');$('photo-list').innerHTML=cache.photos.length?'<table><thead><tr><th>Preview</th><th>Title / Category</th><th>Visibility</th><th>Homepage</th><th>Actions</th></tr></thead><tbody>'+cache.photos.map(x=>'<tr><td><img src="'+esc(x.image_url)+'" alt="" style="width:76px;height:48px;object-fit:cover;border-radius:7px"></td><td><b>'+esc(x.title)+'</b><br>'+esc(x.category)+'</td><td>'+tag(x.is_published?'Published':'Hidden')+'</td><td>'+tag(x.show_on_main_banner?'Banner':'Gallery only')+'</td><td><div class="actions"><button class="secondary" data-edit-photo="'+x.id+'">Edit</button><button data-toggle-photo="'+x.id+'">'+(x.is_published?'Hide':'Publish')+'</button></div></td></tr>').join('')+'</tbody></table>':'<div class="empty">No photos in the library.</div>';
+ document.querySelectorAll('[data-edit-photo]').forEach(b=>b.addEventListener('click',()=>{const x=cache.photos.find(n=>n.id===b.dataset.editPhoto);$('photo-id').value=x.id;$('photo-title').value=x.title;$('photo-category').value=x.category;$('photo-url').value=x.image_url;$('photo-caption').value=x.caption||'';$('photo-order').value=x.display_order;$('photo-published').value=String(x.is_published);$('photo-banner').value=String(x.show_on_main_banner);$('photo-form-title').textContent='Edit gallery photo';$('photo-form').scrollIntoView({behavior:'smooth'})}));
+ document.querySelectorAll('[data-toggle-photo]').forEach(b=>b.addEventListener('click',async()=>{const x=cache.photos.find(n=>n.id===b.dataset.togglePhoto);const {error}=await db.from('student_life_photos').update({is_published:!x.is_published}).eq('id',x.id);if(error)toast(error.message,true);else{toast('Photo visibility updated.');await loadPhotos();await refreshOverview()}}))
+}
+async function init(){
+ if(!db?.auth)throw new Error('Supabase client failed to load.');
+ const {data:{session},error}=await db.auth.getSession();if(error)throw error;if(!session?.user){location.replace('admin.html');return}
+ currentUser=session.user;const {data:profile,error:pe}=await db.from('staff_profiles').select('full_name,role,is_active,approval_status').eq('id',currentUser.id).maybeSingle();if(pe)throw pe;
+ if(!profile||profile.role!=='admin'||profile.is_active!==true||profile.approval_status!=='approved'){await db.auth.signOut({scope:'local'});location.replace('admin.html');return}
+ $('admin-label').textContent=profile.full_name||currentUser.email||'Administrator';$('loading').classList.add('hidden');$('workspace').classList.remove('hidden');
+ try{await refreshOverview();$('connection-status').textContent='Connected. Dashboard data is live.'}catch(e){$('connection-status').textContent='Connected, but some overview data could not load: '+e.message;$('connection-status').classList.add('error')}
+}
+$('signout-button').addEventListener('click',async()=>{await db.auth.signOut({scope:'local'});location.replace('admin.html')});
+init().catch(e=>{$('loading').textContent='Dashboard could not load: '+e.message;console.error(e)});
+</script></body></html>
