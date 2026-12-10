@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#082d49">
+<meta name="description" content="COM-FSM Student Life — student engagement, leadership, activities, and campus community.">
+<title>COM-FSM | Student Life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#082d49;--blue:#1676ad;--sky:#78c7e8;--gold:#e7c879;--white:#fff;--muted:#d8eaf3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'DM Sans',sans-serif;background:#082d49;color:var(--white)}
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:54px 20px 76px;background:radial-gradient(ellipse at 18% 18%,#1c7193 0,transparent 34%),radial-gradient(ellipse at 85% 82%,#0c5b79 0,transparent 38%),linear-gradient(145deg,#061f36,#0b4665 58%,#082d49)}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;pointer-events:none}
+.hero:before{width:650px;height:650px;right:-210px;top:-300px;box-shadow:0 0 0 45px #ffffff08,0 0 0 95px #ffffff05}
+.hero:after{width:480px;height:480px;left:-230px;bottom:-280px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05}
+.hero-content{position:relative;z-index:1;width:min(100%,680px);text-align:center}
+.brand-mark{width:58px;height:58px;margin:0 auto 20px;border:1px solid #ffffff75;border-radius:18px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:21px;letter-spacing:-1px;background:#ffffff10;box-shadow:0 12px 35px #00172755}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#ccefff}
+h1{font:800 clamp(43px,8vw,78px)/1.02 'Playfair Display',serif;letter-spacing:-2px;margin:13px 0 10px;text-shadow:0 4px 25px #001b32}
+h1 span{color:var(--gold)}
+.campuses{font-size:clamp(10px,1.8vw,13px);font-weight:800;letter-spacing:2px;color:#d9f1fb;margin:17px 0 12px}
+.campuses span{color:var(--gold);padding:0 5px}
+.tagline{font-size:clamp(15px,2.4vw,19px);font-weight:600;color:#fff;margin:0 0 26px}
+.welcome-card{width:min(100%,470px);margin:0 auto;padding:28px 30px 25px;text-align:center;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffffbd;border-radius:23px;box-shadow:0 22px 70px #00182770;color:#183b56}
+.welcome-card h2{font:700 27px 'Playfair Display',serif;color:#123f61;margin:0 0 11px}
+.welcome-card p{font-size:14px;line-height:1.75;color:#547087;margin:0 0 20px}
+.primary-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:14px 18px;border:0;border-radius:12px;background:#126da7;color:white;text-decoration:none;font-size:12px;font-weight:900;letter-spacing:1px;transition:background .2s,transform .2s}
+.primary-link:hover{background:#0c5889;transform:translateY(-1px)}
+.card-note{font-size:12px;color:#6a8497;margin-top:15px}
+.hero-credit{position:absolute;z-index:1;bottom:22px;left:15px;right:15px;text-align:center;color:#d9eff8;font-size:10px;letter-spacing:1.8px;font-weight:800}
+@media(max-width:600px){.hero{padding:35px 16px 70px}.brand-mark{width:52px;height:52px;margin-bottom:16px}h1{letter-spacing:-1.3px}.campuses{letter-spacing:.7px}.campuses span{padding:0 2px}.welcome-card{padding:24px 20px 21px}.welcome-card h2{font-size:24px}.hero-credit{font-size:8px;letter-spacing:1px;line-height:1.6}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" aria-label="COM-FSM Student Life welcome">
+  <div class="hero-content">
+    <div class="brand-mark" aria-hidden="true">SL</div>
+    <div class="eyebrow">College of Micronesia–FSM</div>
+    <h1>COM-FSM <span>Student Life</span></h1>
+    <div class="campuses">STUDENT ENGAGEMENT <span>|</span> LEADERSHIP <span>|</span> CAMPUS LIFE</div>
+    <p class="tagline">One college. One community. A place to belong.</p>
+    <div class="welcome-card">
+      <h2>Welcome to Student Life</h2>
+      <p>Discover the people, programs, and experiences that make campus life meaningful. Get involved, build connections, develop leadership, and make a difference in your college community.</p>
+      <a class="primary-link" href="#about">EXPLORE STUDENT LIFE <span aria-hidden="true">→</span></a>
+      <div class="card-note">Your campus. Your community. Your experience.</div>
+    </div>
+  </div>
+  <div class="hero-credit">COLLEGE OF MICRONESIA–FEDERATED STATES OF MICRONESIA</div>
+</section>
+<section id="about" style="background:#f2f8fd;color:#183b56;padding:64px 22px 72px">
+  <div style="max-width:900px;margin:auto;text-align:center">
+    <div style="font-size:11px;font-weight:800;letter-spacing:2.5px;color:#278bda;text-transform:uppercase">Student Engagement & Campus Life</div>
+    <h2 style="font:700 clamp(29px,5vw,42px) 'Playfair Display',serif;margin:12px 0">Get involved. Lead. Make a difference.</h2>
+    <p style="max-width:700px;margin:0 auto;color:#58758c;line-height:1.8;font-size:15px">Student Life supports opportunities for students to connect, serve, learn, and grow through campus activities, student organizations, residence life, peer leadership, and community engagement.</p>
+  </div>
+</section>
+<footer style="background:#e7f3ff;color:#426985;text-align:center;padding:24px 16px;font-size:12px">COM-FSM | Student Life<br><span style="opacity:.75">Student Engagement & Campus Life</span></footer>
+</main>
+</body>
+</html>
