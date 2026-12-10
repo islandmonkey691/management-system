@@ -479,20 +479,6 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
     ["Lorenzo Rull, Dining Hall Manager","Marlou Gorospe, Residence Hall Coordinator","Juan Santos, MITC Director","Francisco Mendiola, Director of Maintenance","Loatis Seneres, Sports &amp; Recreation","Terry Marcus, Security in Charge"].map(n=>"<div><div class='sigline'></div>"+n+"<br/><span class='muted'>Signature / Date</span></div>").join("")+"</div>"+
     "<div class='section'>APPROVED BY</div><div class='twocol'><div><div class='sigline'></div>Joey Oducado, VP for Enrollment Management and Student Services</div><div><div class='sigline'></div><span class='muted'>Date</span></div></div><div class='foot'>COM-FSM Student Life · National Campus · Office routing copy · "+esc(r.reference_no)+"</div>
 
-<script>
-(()=>{const nav=document.getElementById("nav");if(!nav)return;const left=document.getElementById("navSlideLeft"),right=document.getElementById("navSlideRight");const step=()=>Math.max(240,Math.round(nav.clientWidth*.65));left?.addEventListener("click",()=>nav.scrollBy({left:-step(),behavior:"smooth"}));right?.addEventListener("click",()=>nav.scrollBy({left:step(),behavior:"smooth"}));nav.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&nav.scrollWidth>nav.clientWidth){e.preventDefault();nav.scrollBy({left:e.deltaY,behavior:"auto"});}},{passive:false});})();
-</script>
-
-<style id="homepage-banner-fade">
-.public-hero{isolation:isolate;background-image:none!important;background-color:#0b6586}
-.public-hero .hero-slide-background{position:absolute;inset:0;z-index:0;background-position:center 50%;background-size:cover;background-repeat:no-repeat;opacity:1;transition:opacity .9s ease;will-change:opacity;pointer-events:none}
-.public-hero:before{z-index:1}
-.public-hero .public-hero-content{z-index:2}
-.public-hero .hero-slide-arrow{z-index:3}
-.public-hero .hero-dots{z-index:3}
-@media(prefers-reduced-motion:reduce){.public-hero .hero-slide-background{transition:none}}
-</style>
-
 </body></html>");
     w.document.close();w.focus();w.print();return;
     }
