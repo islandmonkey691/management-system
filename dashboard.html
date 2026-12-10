@@ -82,17 +82,27 @@ async function countRows(table) {
   return count ?? 0;
 }
 async function init() {
-  const { data: { user }, error: userError } = await supabase.auth.getUser();
-  if (userError || !user || user.app_metadata?.role !== 'admin') {
-    await supabase.auth.signOut({ scope: 'local' });
+  // Read the persisted browser session first. A transient /auth/v1/user
+  // failure must not sign the administrator out and create a login loop.
+  const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+  if (sessionError) throw sessionError;
+  if (!session?.user) {
+    loading.textContent = 'Your sign-in session is missing. Please sign in again.';
     location.replace('admin.html');
     return;
   }
+  const user = session.user;
   const { data: profile, error: profileError } = await supabase.from('staff_profiles')
     .select('full_name,role,is_active,approval_status')
     .eq('id', user.id).maybeSingle();
-  if (profileError || !profile || profile.role !== 'admin' || !profile.is_active || profile.approval_status !== 'approved') {
+  if (profileError) {
+    loading.textContent = 'Your session is active, but your administrator profile could not be checked. Refresh this page or try again shortly.';
+    console.error('Student Life profile check:', profileError);
+    return;
+  }
+  if (!profile || profile.role !== 'admin' || profile.is_active !== true || profile.approval_status !== 'approved') {
     await supabase.auth.signOut({ scope: 'local' });
+    loading.textContent = 'This account is not currently approved for administrator access.';
     location.replace('admin.html');
     return;
   }
