@@ -28,8 +28,16 @@ h1{font:800 clamp(38px,6vw,62px)/1.08 'Playfair Display',serif;letter-spacing:-1
 .section-head h2{font:700 clamp(28px,4vw,38px) 'Playfair Display',serif;margin:9px 0;color:#123f61}
 .section-head p{color:var(--muted);font-size:14px;line-height:1.7;margin:0 auto;max-width:650px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-.activity-banner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:230px;margin:0 0 22px;padding:34px 38px;border-radius:22px;color:#fff;text-decoration:none;background:linear-gradient(110deg,rgba(5,31,53,.96),rgba(8,67,99,.76)),url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=85') center/cover;box-shadow:0 16px 38px #082d4926;transition:transform .2s,box-shadow .2s}
-.activity-banner:hover{transform:translateY(-3px);box-shadow:0 20px 42px #082d4933}.activity-banner .banner-copy{max-width:650px}.activity-banner .banner-label{font-size:11px;font-weight:800;letter-spacing:2px;color:#f3d995;text-transform:uppercase}.activity-banner h3{font:700 clamp(28px,4vw,40px) 'Playfair Display',serif;margin:10px 0}.activity-banner p{max-width:590px;color:#e3f2fa;font-size:14px;line-height:1.7;margin:0}.activity-banner .banner-cta{flex:0 0 auto;border:1px solid #ffffff88;border-radius:999px;padding:13px 18px;font-size:11px;font-weight:900;letter-spacing:.6px}
+.campus-branch{background:#fff;border:1px solid #c9dfed;border-radius:24px;padding:27px;box-shadow:0 14px 36px #17332f0b}
+.branch-heading{display:flex;align-items:center;gap:13px;margin:0 0 7px}.branch-heading .branch-icon{width:48px;height:48px;border-radius:15px;background:#e5f3ff;display:grid;place-items:center;font-size:24px}.branch-heading h3{font:700 clamp(24px,3vw,31px) 'Playfair Display',serif;color:#123f61;margin:0}
+.branch-intro{color:#365d78;font-size:14px;line-height:1.7;margin:0 0 23px}
+.activity-banner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:275px;margin:0 0 25px;padding:34px 38px;border-radius:20px;color:#fff;text-decoration:none;overflow:hidden;background:#092d49;box-shadow:0 16px 38px #082d4926;isolation:isolate}
+.activity-banner:before{content:"";position:absolute;inset:0;background-image:var(--slide-image);background-position:center;background-size:cover;z-index:-2;transition:opacity .45s ease,transform 6s ease;transform:scale(1.02)}
+.activity-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,23,40,.92),rgba(4,36,58,.66) 58%,rgba(4,36,58,.18));z-index:-1}
+.activity-banner .banner-copy{max-width:650px}.activity-banner .banner-label{font-size:11px;font-weight:900;letter-spacing:2px;color:#ffe09a;text-transform:uppercase}.activity-banner h3{font:700 clamp(30px,4vw,43px) 'Playfair Display',serif;margin:10px 0;color:#fff}.activity-banner p{max-width:590px;color:#fff;font-size:15px;line-height:1.75;margin:0;text-shadow:0 1px 3px #0008}.activity-banner .banner-cta{flex:0 0 auto;border:1px solid #ffffffc9;border-radius:999px;padding:13px 18px;font-size:11px;font-weight:900;letter-spacing:.6px;color:#fff;background:#082d4966}
+.slider-controls{position:absolute;right:18px;bottom:16px;display:flex;align-items:center;gap:7px}.slider-controls button{width:32px;height:32px;border:1px solid #ffffffa8;background:#062b48a6;color:white;border-radius:50%;font-size:18px;cursor:pointer}.slider-dots{display:flex;gap:6px;margin:0 5px}.slider-dots button{width:8px;height:8px;padding:0;border:0;background:#ffffff88;border-radius:50%}.slider-dots button[aria-current=true]{background:#ffe09a;width:22px;border-radius:9px}
+.engagement-heading{font:700 22px 'Playfair Display',serif;color:#123f61;margin:5px 0 13px}
+.engagement-grid{display:grid;grid-template-columns:1fr;gap:13px}.engagement-card{display:flex;align-items:flex-start;gap:16px;padding:19px;border:1px solid #cfe2ef;border-radius:16px;background:#f5faff}.engagement-card .icon{flex:0 0 45px}.engagement-card h4{font:700 19px 'Playfair Display',serif;color:#123f61;margin:2px 0 6px}.engagement-card p{color:#365d78;font-size:13px;line-height:1.65;margin:0 0 8px}.engagement-card a{color:#075f98;font-size:12px;font-weight:900;text-decoration:none}
 .card{background:white;border:1px solid var(--line);border-radius:19px;padding:24px;box-shadow:0 12px 32px #17332f08;min-height:220px;display:flex;flex-direction:column}
 .icon{width:47px;height:47px;border-radius:15px;background:#eaf5ff;display:grid;place-items:center;font-size:23px}
 .card h3{font:700 21px 'Playfair Display',serif;color:#123f61;margin:18px 0 8px}
@@ -65,11 +73,19 @@ footer{background:#e7f3ff;color:#426985;text-align:center;padding:24px 16px;font
 <h2>Make the most of campus life</h2>
 <p>Explore the programs and opportunities supported by Student Life. Choose an area to learn more or connect with the Student Life team.</p>
 </div>
-<a class="activity-banner" href="activities.html" aria-label="Explore Activities and Events">
-<div class="banner-copy"><div class="banner-label">Student Life Feature</div><h3>Activities & Events</h3><p>Discover what's happening across campus. Explore workshops, celebrations, cultural programs, wellness activities, and events that bring the COM-FSM community together.</p></div>
-<span class="banner-cta">EXPLORE ACTIVITIES & EVENTS →</span>
+<div class="campus-branch">
+<div class="branch-heading"><span class="branch-icon" aria-hidden="true">🌴</span><h3>Make the Most of Campus</h3></div>
+<p class="branch-intro">Explore the ways to connect, participate, and make your college experience memorable.</p>
+<a class="activity-banner" id="activities-banner" href="activities.html" aria-label="Explore Activities and Events" style="--slide-image:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=85')">
+<div class="banner-copy"><div class="banner-label">Discover what's happening</div><h3>Activities & Events</h3><p>Explore workshops, celebrations, cultural programs, wellness activities, and campus events that bring the COM-FSM community together.</p><span class="banner-cta" style="display:inline-block;margin-top:19px">EXPLORE ACTIVITIES & EVENTS →</span></div>
+<div class="slider-controls" aria-label="Banner photo controls"><button type="button" id="banner-prev" aria-label="Previous photo">‹</button><div class="slider-dots" id="banner-dots"><button type="button" aria-label="Show photo 1" aria-current="true"></button><button type="button" aria-label="Show photo 2" aria-current="false"></button><button type="button" aria-label="Show photo 3" aria-current="false"></button></div><button type="button" id="banner-next" aria-label="Next photo">›</button></div>
 </a>
-<div class="grid">
+<h4 class="engagement-heading">Campus Engagement</h4>
+<div class="engagement-grid">
+<article class="engagement-card"><div class="icon" aria-hidden="true">🤝</div><div><h4>Clubs & Organizations</h4><p>Meet students who share your interests, join an existing organization, or learn how to start a new club on campus.</p><a href="mailto:stepmara@comfsm.edu.fm?subject=Clubs%20and%20Organizations">EXPLORE CLUBS & ORGANIZATIONS →</a></div></article>
+</div>
+</div>
+<div class="grid" style="margin-top:22px">
 <article class="card"><div class="icon" aria-hidden="true">🏡</div><h3>Residence Life</h3><p>Build friendships, take part in residence hall activities, and help create a respectful, supportive living community.</p><a href="mailto:stepmara@comfsm.edu.fm?subject=Residence%20Life">RESIDENCE LIFE →</a></article>
 <article class="card"><div class="icon" aria-hidden="true">🌱</div><h3>Peer Coaches</h3><p>Grow as a student leader while supporting fellow students through encouragement, connection, and peer engagement.</p><a href="mailto:stepmara@comfsm.edu.fm?subject=Peer%20Coaches%20Program">BECOME A PEER COACH →</a></article>
 <article class="card"><div class="icon" aria-hidden="true">🎓</div><h3>Student Leadership</h3><p>Develop confidence, teamwork, and responsibility through student leadership opportunities and campus representation.</p><a href="mailto:stepmara@comfsm.edu.fm?subject=Student%20Leadership">EXPLORE LEADERSHIP →</a></article>
@@ -91,5 +107,22 @@ footer{background:#e7f3ff;color:#426985;text-align:center;padding:24px 16px;font
 </section>
 </main>
 <footer>COM-FSM | Student Life<br><span style="opacity:.75">Student Engagement & Campus Life</span></footer>
+<script>
+(()=>{const banner=document.getElementById('activities-banner');if(!banner)return;
+const images=[
+'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=85',
+'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1600&q=85',
+'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1600&q=85'
+];let current=0,timer;
+const dots=[...document.querySelectorAll('#banner-dots button')];
+function show(i){current=(i+images.length)%images.length;banner.style.setProperty('--slide-image',"url('"+images[current]+"')");dots.forEach((d,n)=>d.setAttribute('aria-current',String(n===current)));}
+function restart(){clearInterval(timer);timer=setInterval(()=>show(current+1),5000);}
+document.getElementById('banner-prev').addEventListener('click',e=>{e.preventDefault();show(current-1);restart();});
+document.getElementById('banner-next').addEventListener('click',e=>{e.preventDefault();show(current+1);restart();});
+dots.forEach((d,i)=>d.addEventListener('click',e=>{e.preventDefault();show(i);restart();}));
+banner.addEventListener('mouseenter',()=>clearInterval(timer));banner.addEventListener('mouseleave',restart);
+show(0);restart();
+})();
+</script>
 </body>
 </html>
