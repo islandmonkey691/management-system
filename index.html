@@ -18,21 +18,37 @@
 </head>
 <body>
 <style>
-.shell,.modal{display:none!important}.public-page{min-height:100vh;background:linear-gradient(135deg,#f4f8fc 0%,#eaf2f9 55%,#f8fafc 100%);color:#182433}
-.public-header{background:#102b46;color:#fff;padding:20px 6%;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 4px 18px #102b461c}
+.shell,.modal{display:none!important}
+.public-page{min-height:100vh;background:#f4f7fb;color:#182433}
+.public-header{background:#102b46;color:#fff;padding:16px max(5%,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 4px 18px #102b461c}
 .public-brand{display:flex;align-items:center;gap:13px}.public-logo{width:48px;height:48px;border-radius:13px;background:#fff;color:#102b46;display:grid;place-items:center;font-weight:900;font-size:17px}.public-brand strong{display:block;line-height:1.25;font-size:15px}.public-brand small{color:#c4d4e2}
-.public-main{width:min(1060px,92%);margin:0 auto;padding:54px 0 36px}.public-intro{text-align:center;margin-bottom:32px}.public-kicker{color:#1769aa;text-transform:uppercase;letter-spacing:1.7px;font-size:11px;font-weight:800}.public-intro h1{font-size:clamp(28px,5vw,42px);line-height:1.15;color:#102b46;margin:10px 0}.public-intro p{color:#637386;font-size:15px;max-width:650px;margin:0 auto}
-.request-panel{background:#fff;border:1px solid #e1e8ef;border-radius:18px;padding:26px;box-shadow:0 12px 35px #102b460c}.request-panel h2{font-size:19px;color:#102b46;margin:0 0 6px}.request-panel .lead{color:#6b7785;margin:0 0 20px;font-size:13px}
-.request-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.request-option{display:flex;align-items:center;gap:14px;text-align:left;padding:17px;border:1px solid #e1e8ef;border-radius:12px;background:#fff;color:#182433;cursor:pointer;transition:.15s;font:inherit}.request-option:hover,.request-option:focus-visible{border-color:#1769aa;background:#f7fbff;outline:3px solid #1769aa20}.request-option.selected{border-color:#1769aa;background:#edf6ff;box-shadow:inset 0 0 0 1px #1769aa}.request-icon{flex:0 0 42px;width:42px;height:42px;border-radius:11px;background:#eaf3fb;color:#1769aa;display:grid;place-items:center;font-size:20px}.request-option strong{display:block;color:#102b46;font-size:14px}.request-option small{display:block;color:#6b7785;margin-top:3px;font-size:12px}
-.selection-message{display:none;margin-top:20px;padding:16px;border-radius:12px;background:#f3f8fc;border:1px solid #d8e7f4}.selection-message.show{display:block}.selection-message strong{color:#102b46}.selection-message p{margin:5px 0 0;color:#637386;font-size:13px}.public-note{text-align:center;color:#7a8795;font-size:12px;margin:20px auto 0;max-width:720px}.public-footer{text-align:center;color:#7d8996;font-size:11px;padding:24px}
-@media(max-width:620px){.public-header{padding:15px 5%}.public-main{padding:36px 0 24px}.request-panel{padding:18px}.request-options{grid-template-columns:1fr}.public-brand strong{font-size:13px}}
+.public-header-actions{display:flex;align-items:center;gap:14px}.public-header-actions button{border:1px solid #ffffff55;background:#ffffff12;color:#fff;border-radius:9px;padding:9px 13px;font-weight:650;cursor:pointer}
+.public-main{width:min(1180px,92%);margin:0 auto;padding:30px 0 36px}
+.public-hero{position:relative;min-height:310px;border-radius:20px;overflow:hidden;background:#102b46 url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85') center 48%/cover no-repeat;display:flex;align-items:center;padding:clamp(25px,5vw,58px);margin-bottom:28px;box-shadow:0 14px 34px #102b4620}
+.public-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b2238ed 0%,#102b46c9 48%,#102b4640 100%)}
+.public-hero-content{position:relative;z-index:1;max-width:650px;color:white}.public-kicker{color:#f0c66e;text-transform:uppercase;letter-spacing:1.7px;font-size:11px;font-weight:800}.public-hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:12px 0}.public-hero p{color:#e0eaf3;font-size:15px;max-width:580px;margin:0}.hero-cta{display:inline-flex;margin-top:20px;padding:11px 16px;border-radius:9px;background:#d6a64b;color:#102b46;text-decoration:none;font-weight:800}
+.public-section-heading{margin:0 0 14px}.public-section-heading h2{font-size:21px;color:#102b46;margin:0 0 4px}.public-section-heading p{font-size:13px;color:#6b7785;margin:0}
+.public-content-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:20px;align-items:start}
+.request-panel,.public-info-panel{background:#fff;border:1px solid #e1e8ef;border-radius:16px;padding:23px;box-shadow:0 8px 25px #102b4609}.request-panel h2,.public-info-panel h2{font-size:18px;color:#102b46;margin:0 0 5px}.request-panel .lead{color:#6b7785;margin:0 0 18px;font-size:13px}
+.request-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.request-option{display:flex;align-items:center;gap:13px;text-align:left;padding:16px;border:1px solid #e1e8ef;border-radius:12px;background:#fff;color:#182433;cursor:pointer;transition:.15s;font:inherit;min-width:0}.request-option:hover,.request-option:focus-visible{border-color:#1769aa;background:#f7fbff;outline:3px solid #1769aa20}.request-option.selected{border-color:#1769aa;background:#edf6ff;box-shadow:inset 0 0 0 1px #1769aa}.request-icon{flex:0 0 42px;width:42px;height:42px;border-radius:11px;background:#eaf3fb;color:#1769aa;display:grid;place-items:center;font-size:20px}.request-option strong{display:block;color:#102b46;font-size:14px}.request-option small{display:block;color:#6b7785;margin-top:3px;font-size:12px}
+.selection-message{display:none;margin-top:20px;padding:16px;border-radius:12px;background:#f3f8fc;border:1px solid #d8e7f4}.selection-message.show{display:block}.selection-message strong{color:#102b46}.selection-message p{margin:5px 0 0;color:#637386;font-size:13px}
+.public-side-stack{display:grid;gap:16px}.public-info-panel p{color:#6b7785;font-size:12px;margin:0 0 12px}.track-row{display:flex;gap:8px}.track-row input{min-width:0;flex:1;border:1px solid #dbe3eb;border-radius:8px;padding:11px;font:inherit;text-transform:uppercase}.track-row button{border:0;border-radius:8px;background:#1769aa;color:#fff;padding:0 14px;font-weight:700;cursor:pointer}.track-result{display:none;margin-top:12px;padding:12px;border-radius:9px;background:#f3f8fc;border:1px solid #d8e7f4;font-size:12px;color:#28445d;overflow-wrap:anywhere}.track-result.show{display:block}.track-status{display:inline-block;border-radius:20px;padding:3px 9px;background:#e5eff8;color:#24557d;font-weight:750;margin:5px 0}
+.announcement-item{padding:12px 0;border-top:1px solid #edf0f4}.announcement-item:first-of-type{border-top:0;padding-top:5px}.announcement-item strong{display:block;color:#102b46;font-size:13px}.announcement-item span{display:block;color:#6b7785;font-size:11px;margin-top:3px}
+.public-help{display:flex;gap:11px;align-items:flex-start;padding:14px;background:#f5f8fc;border-radius:11px}.public-help-icon{width:35px;height:35px;flex:0 0 35px;border-radius:10px;background:#e5eff8;color:#1769aa;display:grid;place-items:center}.public-help strong{display:block;color:#102b46;font-size:13px}.public-help small{display:block;color:#6b7785;font-size:11px;margin-top:3px}
+.public-note{text-align:center;color:#7a8795;font-size:12px;margin:22px auto 0;max-width:720px}.public-footer{text-align:center;color:#7d8996;font-size:11px;padding:24px}
+@media(max-width:850px){.public-content-grid{grid-template-columns:1fr}.public-side-stack{grid-template-columns:1fr 1fr}.public-hero{min-height:280px}}
+@media(max-width:620px){.public-header{padding:13px 4%}.public-brand strong{font-size:13px}.public-logo{width:42px;height:42px}.public-header-actions>span{display:none}.public-header-actions button{padding:8px 10px;font-size:12px}.public-main{width:92%;padding:18px 0 24px}.public-hero{min-height:300px;border-radius:15px;padding:24px;background-position:58% center;margin-bottom:22px}.public-hero:before{background:linear-gradient(90deg,#0b2238ed 0%,#102b46c9 72%,#102b4666 100%)}.public-hero h1{font-size:32px}.public-content-grid{gap:14px}.request-panel,.public-info-panel{padding:17px}.request-options{grid-template-columns:1fr}.request-option{padding:14px}.public-side-stack{grid-template-columns:1fr}.track-row button{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){.request-option{transition:none;scroll-behavior:auto}}
 </style>
 <section class="public-page" aria-label="Public Student Life request portal">
-<header class="public-header"><div class="public-brand"><div class="public-logo">SL</div><div><strong>COM-FSM<br>STUDENT LIFE</strong><small>National Campus · Public Request Portal</small></div></div><div style="font-size:12px;color:#d8e5ef">Student Life Office</div></header>
+<header class="public-header"><div class="public-brand"><div class="public-logo">SL</div><div><strong>COM-FSM<br>STUDENT LIFE</strong><small>National Campus · Public Service Portal</small></div></div><div class="public-header-actions"><span style="font-size:12px;color:#d8e5ef">Student Life Office</span><button type="button" id="openStaffAuth">Staff Login</button></div></header>
 <main class="public-main">
-<div class="public-intro"><div class="public-kicker">COM-FSM · National Campus</div><h1>How can Student Life help you?</h1><p>Welcome to the Student Life public request portal. Choose the type of request you would like to submit.</p></div>
+<section class="public-hero" aria-label="Student Life welcome banner"><div class="public-hero-content"><div class="public-kicker">COM-FSM · NATIONAL CAMPUS</div><h1>Your Campus.<br>Your Community.</h1><p>Find Student Life services, submit requests, and stay connected with opportunities and support across campus.</p><a class="hero-cta" href="#studentServices">Explore Student Life Services&nbsp; ↓</a></div></section>
+<div class="public-content-grid">
+<div>
+<div class="public-section-heading" id="studentServices"><h2>How can we help you?</h2><p>Select a service to begin your submission.</p></div>
 <section class="request-panel">
-<h2>Select a Type of Request</h2><p class="lead">Press one of the options below to continue.</p>
+<h2>Student Life Services</h2><p class="lead">Choose the request category that best matches what you need.</p>
 <div class="request-options">
 <button type="button" class="request-option" data-request="Register a Student Club or Organization"><span class="request-icon">♧</span><span><strong>Register a Student Club or Organization</strong><small>Start a new student club or organization registration.</small></span></button>
 <button type="button" class="request-option" data-request="Student Activity & Funding Request"><span class="request-icon">▦</span><span><strong>Student Activity &amp; Funding Request</strong><small>Request approval and funding support for a student activity or event.</small></span></button>
@@ -73,9 +89,16 @@
 
 </div>
 </section>
-<p class="public-note">Please select the request type that best matches your needs. Official request forms and submission instructions will appear here as they are finalized.</p>
+<p class="public-note">Only recognized student club and organization officers may submit Student Activity &amp; Funding Requests. Other students may contact the Student Life Office for assistance.</p>
+</div>
+<aside class="public-side-stack">
+<section class="public-info-panel" aria-labelledby="trackHeading"><h2 id="trackHeading">Track Your Request</h2><p>Enter the reference number you received after submitting your request.</p><form id="trackRequestForm" class="track-row"><input id="trackReference" aria-label="Request reference number" placeholder="SL-REQ-2026-XXXXXXXX" autocomplete="off" required><button type="submit">Check</button></form><div id="trackResult" class="track-result" role="status" aria-live="polite"></div></section>
+<section class="public-info-panel" aria-labelledby="announcementsHeading"><h2 id="announcementsHeading">Student Life Announcements</h2><p>Updates and reminders from the Student Life Office.</p><div class="announcement-item"><strong>Welcome to the Student Life Service Portal</strong><span>Use this portal to submit and follow up on Student Life requests.</span></div><div class="announcement-item"><strong>Activity &amp; Funding Requests</strong><span>Submit complete proposals at least two weeks before your scheduled activity.</span></div><div class="announcement-item"><strong>Supporting documents</strong><span>Attach the required participant roster and any available pro forma.</span></div></section>
+<section class="public-info-panel"><div class="public-help"><div class="public-help-icon">?</div><div><strong>Need assistance?</strong><small>Contact the COM-FSM Student Life Office for help with forms, submissions, or request follow-up.</small></div></div></section>
+</aside>
+</div>
 </main>
-<footer class="public-footer">COM-FSM Student Life · Management System</footer>
+<footer class="public-footer">COM-FSM Student Life · National Campus · English</footer>
 </section>
 
 <div class="shell">
@@ -279,6 +302,17 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
  const URL="https://tahecyfdkpmiuzihcyrq.supabase.co",KEY="sb_publishable_pYxiLwSdA6MpsBTj0gWLjw_aqHxU-Fq";
  const db=window.studentLifeSupabase||window.supabase.createClient(URL,KEY),$=id=>document.getElementById(id);
  const form=$("activityRequestForm"),message=$("submissionMessage"),submit=$("submitActivityRequest"),list=$("onlineRequestList");
+ const trackerForm=$("trackRequestForm"),trackerInput=$("trackReference"),trackerResult=$("trackResult");
+ if(trackerForm)trackerForm.addEventListener("submit",async e=>{
+  e.preventDefault();const ref=trackerInput.value.trim().toUpperCase();if(!ref)return;
+  trackerResult.classList.add("show");trackerResult.textContent="Checking your request…";
+  const {data,error}=await db.from("student_activity_requests").select("reference_no,status,submitted_at").eq("reference_no",ref).maybeSingle();
+  if(error){trackerResult.textContent="We could not check the request right now. Please try again later or contact the Student Life Office.";return;}
+  if(!data){trackerResult.textContent="No request was found with that reference number. Please check the number and try again.";return;}
+  const status=String(data.status||"Submitted"),date=data.submitted_at?new Date(data.submitted_at).toLocaleDateString():"";
+  const safeStatus=status.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  trackerResult.innerHTML="<strong>"+ref+"</strong><br><span class='track-status'>"+safeStatus+"</span><br>"+(date?"Submitted: "+date+"<br>":"")+"For questions about this request, contact the Student Life Office.";
+ });
  const safeName=f=>(f.name.split(/[\\/]/).pop()||"attachment").replace(/[^a-zA-Z0-9._-]/g,"_").slice(-100);
  const show=(t,ok=false)=>{message.hidden=false;message.textContent=t;message.style.background=ok?"#edf8f2":"#fff8e9";message.style.color=ok?"#17613f":"#79500e";};
  $("participantRosterFile").addEventListener("change",e=>{const f=e.target.files[0];$("rosterFileName").textContent=f?f.name+" ("+(f.size/1048576).toFixed(2)+" MB)":"No file selected.";});
