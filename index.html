@@ -874,5 +874,84 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
 .public-hero:before{z-index:1}
 .public-hero .public-hero-content{position:relative;z-index:3}
 .public-hero .hero-slide-arrow,.public-hero .hero-dots{z-index:4}
+
+
+/* Responsive staff workspace: desktop, tablet and phone */
+.shell{width:100%;max-width:100%;overflow-x:clip}
+.shell .main,.shell .content,.shell .view{min-width:0;max-width:100%}
+.shell .content{margin-inline:auto}
+.shell .nav-slider{width:100%}
+.shell .nav{min-width:0;max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.shell .nav button{min-height:42px}
+.shell button,.shell input,.shell select,.shell textarea{max-width:100%}
+.shell .panel,.shell .card,.shell .module-card,.shell .workspace-welcome{min-width:0}
+.shell .module-card{overflow-wrap:anywhere}
+.shell .panel{overflow-x:auto}
+.shell table{max-width:100%}
+.shell td,.shell th{overflow-wrap:anywhere}
+.shell img{max-width:100%;height:auto}
+@media(min-width:1200px){
+ .shell{grid-template-columns:1fr!important}
+ .shell .content{width:min(1360px,92%);padding:34px 0 54px}
+ .shell .request-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .shell .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1024px){
+ .shell .content{width:94%;padding:24px 0 38px}
+ .shell .workspace-welcome{gap:16px;padding:22px}
+ .shell .request-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shell .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shell .content-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shell .nav-slide-btn{display:none}
+ .shell .nav{scrollbar-width:thin}
+}
+@media(max-width:760px){
+ .shell>.side{padding:10px 12px}
+ .shell .brand{gap:10px;padding:2px 0 8px!important}
+ .shell .brand strong{font-size:14px}
+ .shell .nav-slider{display:block}
+ .shell .nav{display:flex;gap:6px;margin:0;padding:7px 0 9px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scroll-snap-type:x proximity}
+ .shell .nav button{flex:0 0 auto;white-space:nowrap;padding:10px 12px;font-size:12px}
+ .shell .top{position:sticky;top:0;min-height:58px;height:auto;padding:10px 3%;gap:8px}
+ .shell .crumb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+ .shell .user{flex:0 0 auto;gap:6px}
+ .shell .user>span{display:none}
+ .shell .content{width:94%;padding:20px 0 30px}
+ .shell .workspace-welcome{display:flex;flex-direction:column;align-items:stretch;padding:20px}
+ .shell .workspace-welcome h1{font-size:clamp(21px,5vw,26px)}
+ .shell .workspace-welcome .btn{width:100%;min-height:44px}
+ .shell .dashboard-section-title{align-items:flex-start;gap:10px;flex-wrap:wrap}
+ .shell .dashboard-section-title .btn{min-height:42px}
+ .shell .module-grid{grid-template-columns:1fr}
+ .shell .content-tools-grid{grid-template-columns:1fr}
+ .shell .formgrid,.shell .form-fields{grid-template-columns:1fr}
+ .shell .formgrid .wide,.shell .form-fields .full{grid-column:1}
+ .shell .panel{padding:14px}
+ .shell .table-wrap,.shell .table-scroll,.shell .data-table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .shell table{min-width:620px}
+ .shell input,.shell select,.shell textarea{font-size:16px}
+}
+@media(max-width:480px){
+ .shell>.side{padding:9px 10px}
+ .shell .brand .comfsm-seal{width:42px;height:42px;min-width:42px}
+ .shell .brand strong{font-size:13px}
+ .shell .brand small{font-size:10px}
+ .shell .nav button{padding:9px 10px;font-size:11px}
+ .shell .top{padding:9px 12px}
+ .shell .content{width:calc(100% - 24px);padding:16px 0 26px}
+ .shell .request-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .shell .card{padding:12px}
+ .shell .cardtop{gap:6px;font-size:11px}
+ .shell .num{font-size:24px}
+ .shell .hint{font-size:10px}
+ .shell .workspace-welcome{padding:17px}
+ .shell .dashboard-section-title h2{font-size:15px}
+ .shell .dashboard-section-title p{font-size:11px}
+ .shell .panel{padding:11px}
+ .shell .btn{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+ .shell *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
 </style>
 </body></html>
