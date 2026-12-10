@@ -27,7 +27,7 @@ h1{font:800 clamp(38px,6vw,62px)/1.08 'Playfair Display',serif;letter-spacing:-1
 .section-head{text-align:center;margin-bottom:30px}
 .section-head h2{font:700 clamp(28px,4vw,38px) 'Playfair Display',serif;margin:9px 0;color:#123f61}
 .section-head p{color:var(--muted);font-size:14px;line-height:1.7;margin:0 auto;max-width:650px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}\n.activity-banner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:230px;margin:0 0 22px;padding:34px 38px;border-radius:22px;color:#fff;text-decoration:none;background:linear-gradient(110deg,rgba(5,31,53,.96),rgba(8,67,99,.76)),url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=85') center/cover;box-shadow:0 16px 38px #082d4926;transition:transform .2s,box-shadow .2s}\n.activity-banner:hover{transform:translateY(-3px);box-shadow:0 20px 42px #082d4933}.activity-banner .banner-copy{max-width:650px}.activity-banner .banner-label{font-size:11px;font-weight:800;letter-spacing:2px;color:#f3d995;text-transform:uppercase}.activity-banner h3{font:700 clamp(28px,4vw,40px) 'Playfair Display',serif;margin:10px 0}.activity-banner p{max-width:590px;color:#e3f2fa;font-size:14px;line-height:1.7;margin:0}.activity-banner .banner-cta{flex:0 0 auto;border:1px solid #ffffff88;border-radius:999px;padding:13px 18px;font-size:11px;font-weight:900;letter-spacing:.6px}
 .card{background:white;border:1px solid var(--line);border-radius:19px;padding:24px;box-shadow:0 12px 32px #17332f08;min-height:220px;display:flex;flex-direction:column}
 .icon{width:47px;height:47px;border-radius:15px;background:#eaf5ff;display:grid;place-items:center;font-size:23px}
 .card h3{font:700 21px 'Playfair Display',serif;color:#123f61;margin:18px 0 8px}
@@ -40,7 +40,7 @@ h1{font:800 clamp(38px,6vw,62px)/1.08 'Playfair Display',serif;letter-spacing:-1
 .contact-link{display:inline-block;background:#126da7;color:white;text-decoration:none;padding:12px 20px;border-radius:11px;font-size:12px;font-weight:900;letter-spacing:.6px}
 footer{background:#e7f3ff;color:#426985;text-align:center;padding:24px 16px;font-size:12px}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:64px 20px 70px}}
-@media(max-width:560px){.topbar{height:62px;padding:0 15px}.brand{font-size:13px}.mark{width:34px;height:34px}.back{font-size:12px;padding:9px 12px}.hero{padding:54px 18px 60px}.hero p{font-size:14px}.content{padding:48px 16px 58px}.grid{grid-template-columns:1fr;gap:12px}.card{min-height:0;padding:21px}.callout{padding:24px 18px}}
+@media(max-width:560px){.activity-banner{display:block;padding:25px 22px;min-height:0}.activity-banner .banner-cta{display:inline-block;margin-top:20px}.topbar{height:62px;padding:0 15px}.brand{font-size:13px}.mark{width:34px;height:34px}.back{font-size:12px;padding:9px 12px}.hero{padding:54px 18px 60px}.hero p{font-size:14px}.content{padding:48px 16px 58px}.grid{grid-template-columns:1fr;gap:12px}.card{min-height:0;padding:21px}.callout{padding:24px 18px}}
 </style>
 </head>
 <body>
@@ -63,8 +63,15 @@ footer{background:#e7f3ff;color:#426985;text-align:center;padding:24px 16px;font
 <h2>Make the most of campus life</h2>
 <p>Explore the programs and opportunities supported by Student Life. Choose an area to learn more or connect with the Student Life team.</p>
 </div>
+<a class="activity-banner" href="activities.html" aria-label="Explore Activities and Events">
+<div class="banner-copy"><div class="banner-label">Student Life Feature</div><h3>Activities & Events</h3><p>Discover what's happening across campus. Explore workshops, celebrations, cultural programs, wellness activities, and events that bring the COM-FSM community together.</p></div>
+<span class="banner-cta">EXPLORE ACTIVITIES & EVENTS →</span>
+</a>
 <div class="grid">
-<article class="card"><div class="icon" aria-hidden="true">🎉</div><h3>Activities & Events</h3><p>Take part in campus celebrations, workshops, cultural activities, wellness programs, and events that bring students together.</p><a href="mailto:stepmara@comfsm.edu.fm?subject=Student%20Life%20Activities%20and%20Events">LEARN ABOUT EVENTS →</a></article>
+<article class="card"><div class="icon" aria-hidden="true">🏡</div><h3>Residence Life</h3><p>Build friendships, take part in residence hall activities, and help create a respectful, supportive living community.</p><a href="mailto:stepmara@comfsm.edu.fm?subject=Residence%20Life">RESIDENCE LIFE →</a></article>
+<article class="card"><div class="icon" aria-hidden="true">🌱</div><h3>Peer Coaches</h3><p>Grow as a student leader while supporting fellow students through encouragement, connection, and peer engagement.</p><a href="mailto:stepmara@comfsm.edu.fm?subject=Peer%20Coaches%20Program">BECOME A PEER COACH →</a></article>
+<article class="card"><div class="icon" aria-hidden="true">🎓</div><h3>Student Leadership</h3><p>Develop confidence, teamwork, and responsibility through student leadership opportunities and campus representation.</p><a href="mailto:stepmara@comfsm.edu.fm?subject=Student%20Leadership">EXPLORE LEADERSHIP →</a></article>
+</div><h3>Activities & Events</h3><p>Take part in campus celebrations, workshops, cultural activities, wellness programs, and events that bring students together.</p><a href="mailto:stepmara@comfsm.edu.fm?subject=Student%20Life%20Activities%20and%20Events">LEARN ABOUT EVENTS →</a></article>
 <article class="card"><div class="icon" aria-hidden="true">🤝</div><h3>Clubs & Organizations</h3><p>Meet people with shared interests, join a student organization, or start a club and turn your ideas into action.</p><a href="mailto:stepmara@comfsm.edu.fm?subject=Student%20Clubs%20and%20Organizations">GET INVOLVED →</a></article>
 <article class="card"><div class="icon" aria-hidden="true">🏡</div><h3>Residence Life</h3><p>Build friendships, take part in residence hall activities, and help create a respectful, supportive living community.</p><a href="mailto:stepmara@comfsm.edu.fm?subject=Residence%20Life">RESIDENCE LIFE →</a></article>
 <article class="card"><div class="icon" aria-hidden="true">🌱</div><h3>Peer Coaches</h3><p>Grow as a student leader while supporting fellow students through encouragement, connection, and peer engagement.</p><a href="mailto:stepmara@comfsm.edu.fm?subject=Peer%20Coaches%20Program">BECOME A PEER COACH →</a></article>
