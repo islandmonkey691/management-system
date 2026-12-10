@@ -107,7 +107,7 @@
    </div>
    <div hidden aria-hidden="true"><span id="activityCount">0</span><span id="outCount">0</span><span id="inCount">0</span><span id="pendingCount">0</span><table><tbody id="recent"></tbody></table></div><div class="notice" id="dashboardNotice">Your workspace is ready. Use the modules above to manage Student Life office work.</div>
   </section>
-  <section class="view" id="requests"><div class="heading"><div><h1>Online Student Activity Requests</h1><p>Review submissions and open uploaded supporting documents.</p></div><button class="btn secondary" id="refreshRequests">Refresh</button></div><div class="panel"><div id="onlineRequestList" class="empty">Sign in with an authorized staff account to load submissions.</div></div></section>
+  <section class="view" id="requests"><div class="heading"><div><h1>Incoming Public Requests</h1><p>Central inbox for Student Activity &amp; Funding, Club Registration, Complaints, and Other Requests. Review the complete submission, attachments, and status history.</p></div><button class="btn secondary" id="refreshRequests">Refresh</button></div><div class="panel"><div id="onlineRequestList" class="empty">Sign in with an authorized staff account to load submissions.</div></div></section>
   <section class="view" id="activities"><div class="heading"><div><h1>Activity Management</h1><p>Track Student Life programs, events, organizations, and outcomes.</p></div><button class="btn" data-kind="Activity">＋ New Activity</button></div><div class="panel"><h2>Activity Records</h2><div class="sub">Preview records created during this session.</div><div id="activityList" class="empty">No activity records yet.</div></div></section>
   <section class="view" id="outgoing"><div class="heading"><div><h1>Outgoing Correspondence</h1><p>Track letters, requests, recipients, and responses.</p></div><button class="btn" data-kind="Outgoing">＋ New Outgoing</button></div><div class="panel" id="outList" class="empty">No outgoing records yet.</div></section>
   <section class="view" id="incoming"><div class="heading"><div><h1>Incoming Correspondence</h1><p>Register received documents and assign action.</p></div><button class="btn" data-kind="Incoming">＋ Record Received</button></div><div class="panel" id="inList">No incoming records yet.</div></section>
@@ -372,19 +372,52 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
  });
 
  let cachedServiceRequests=[];
+ const serviceTypeLabels={club_registration:"Club Registration",complaint:"Complaint",other_request:"Other Request"};
+ const serviceStatusOptions=["Submitted","Under Review","Need Information","Approved","Declined","Completed"];
+ const prettyKey=k=>String(k).replace(/_/g," ").replace(/\\b\\w/g,c=>c.toUpperCase());
+ const displayValue=v=>Array.isArray(v)?v.join(", "):(v&&typeof v==="object"?JSON.stringify(v,null,2):(v===true?"Yes":v===false?"No":String(v??"—")));
+ function renderServiceRequests(){
+  const old=document.getElementById("serviceRequestInbox");if(old)old.remove();
+  const host=document.createElement("section");host.id="serviceRequestInbox";host.style.cssText="margin-top:24px;padding-top:18px;border-top:2px solid #dbe5ee";
+  const total=cachedServiceRequests.length;
+  const countType=t=>cachedServiceRequests.filter(r=>r.request_type===t).length;
+  const countStatus=t=>cachedServiceRequests.filter(r=>r.status===t).length;
+  host.innerHTML="<div style='display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap'><div><h2 style='margin:0;color:#102b46'>Other Public Service Requests</h2><p style='margin:4px 0 14px;color:#64748b;font-size:12px'>Club registrations, complaints, and other requests are stored separately from activity and funding requests but reviewed here in the same staff inbox.</p></div><strong style='font-size:13px;color:#102b46'>"+total+" total</strong></div>"+
+  "<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin:0 0 14px'>"+
+  [["Club Registration",countType("club_registration")],["Complaints",countType("complaint")],["Other Requests",countType("other_request")],["Awaiting Review",countStatus("Submitted")+countStatus("Under Review")+countStatus("Need Information")]].map(x=>"<div style='background:#f4f7fb;border:1px solid #e2e8f0;border-radius:9px;padding:10px 12px'><div style='font-size:11px;color:#64748b'>"+x[0]+"</div><strong style='font-size:21px;color:#102b46'>"+x[1]+"</strong></div>").join("")+
+  "</div><div style='display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px'><label style='font-size:12px;color:#475569'>Request type <select id='serviceTypeFilter' style='margin-left:5px;padding:8px;border:1px solid #dbe3eb;border-radius:7px'><option value='all'>All types</option><option value='club_registration'>Club Registration</option><option value='complaint'>Complaints</option><option value='other_request'>Other Requests</option></select></label><label style='font-size:12px;color:#475569'>Status <select id='serviceStatusFilter' style='margin-left:5px;padding:8px;border:1px solid #dbe3eb;border-radius:7px'><option value='all'>All statuses</option>"+serviceStatusOptions.map(x=>"<option>"+x+"</option>").join("")+"</select></label></div><div id='serviceRequestCards'></div>";
+  list.appendChild(host);
+  const cards=host.querySelector("#serviceRequestCards");
+  const draw=()=>{
+   const type=host.querySelector("#serviceTypeFilter").value,status=host.querySelector("#serviceStatusFilter").value;
+   const rows=cachedServiceRequests.filter(r=>(type==="all"||r.request_type===type)&&(status==="all"||r.status===status));
+   if(!rows.length){cards.innerHTML="<p class='empty'>No public service requests match this filter.</p>";return;}
+   cards.innerHTML=rows.map(r=>{
+    const fields=Object.entries(r.request_data||{}).map(([k,v])=>"<div style='padding:9px 10px;background:#f7f9fc;border:1px solid #e8edf3;border-radius:7px;min-width:0'><b style='display:block;color:#526173;font-size:10px;text-transform:uppercase;letter-spacing:.35px;margin-bottom:4px'>"+esc(prettyKey(k))+"</b><div style='font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere'>"+esc(displayValue(v))+"</div></div>").join("");
+    const files=(r.attachment_paths||[]).map((p,i)=>"<button type='button' class='btn secondary' data-service-file='"+esc(p)+"'>Open Attachment "+(i+1)+"</button>").join("");
+    let actions="";
+    if(r.status==="Submitted")actions="<button class='btn secondary' data-service-review='"+r.id+"' data-status='Under Review'>Mark Under Review</button>";
+    if(r.status==="Submitted"||r.status==="Under Review"||r.status==="Need Information"){
+     actions+="<button class='btn secondary' data-service-review='"+r.id+"' data-status='Need Information'>Request Information</button><button class='btn' data-service-review='"+r.id+"' data-status='Approved'>Approve</button><button class='btn secondary' data-service-review='"+r.id+"' data-status='Declined'>Decline</button>";
+    }
+    if(r.status==="Approved")actions="<button class='btn' data-service-review='"+r.id+"' data-status='Completed'>Mark Completed</button>";
+    const reviewed=r.reviewed_at?"<p style='font-size:11px;color:#64748b;margin:8px 0 0'>Last reviewed: "+esc(new Date(r.reviewed_at).toLocaleString())+"</p>":"";
+    const notes=r.review_notes?"<p style='font-size:12px;background:#fff8e9;padding:9px;border-radius:7px;margin:9px 0'><b>Staff review note:</b> "+esc(r.review_notes)+"</p>":"";
+    return "<article style='border:1px solid #dfe7ef;border-radius:11px;padding:15px;margin:10px 0;background:#fff'><div style='display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap'><div><strong style='color:#102b46'>"+esc(r.reference_no)+"</strong><div style='font-size:12px;color:#64748b;margin-top:3px'>"+esc(serviceTypeLabels[r.request_type]||r.request_type)+"</div></div><span class='pill'>"+esc(r.status)+"</span></div><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:12px 0'><div><small style='color:#64748b'>Submitted by</small><div><b>"+esc(r.submitter_name||"Not provided")+"</b></div></div><div><small style='color:#64748b'>Email</small><div>"+esc(r.submitter_email||"Not provided")+"</div></div><div><small style='color:#64748b'>Student ID</small><div>"+esc(r.student_id||"Not provided")+"</div></div><div><small style='color:#64748b'>Received</small><div>"+esc(new Date(r.submitted_at).toLocaleString())+"</div></div></div><details><summary style='cursor:pointer;color:#1769aa;font-weight:650;font-size:12px'>View complete submitted form ("+Object.keys(r.request_data||{}).length+" fields)</summary><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:10px'>"+fields+"</div></details>"+notes+reviewed+"<div style='display:flex;gap:8px;flex-wrap:wrap;margin-top:12px'>"+files+actions+"</div></article>";
+   }).join("");
+  };
+  host.querySelector("#serviceTypeFilter").addEventListener("change",draw);
+  host.querySelector("#serviceStatusFilter").addEventListener("change",draw);
+  draw();
+ }
  async function loadServiceRequests(){
-  const {data:{session}}=await db.auth.getSession();if(!session)return;
+  const {data:{session},error:sessionError}=await db.auth.getSession();
+  if(sessionError){list.insertAdjacentHTML("beforeend","<p class='empty'>Unable to verify staff access for public service requests.</p>");return;}
+  if(!session)return;
   const {data,error}=await db.from("public_service_requests").select("*").order("submitted_at",{ascending:false});
-  if(error){list.insertAdjacentHTML("beforeend","<p class='empty'>Unable to load additional public requests: "+esc(error.message)+"</p>");return;}
-  cachedServiceRequests=data||[];if(!cachedServiceRequests.length)return;
-  const label=t=>({club_registration:"Club Registration",complaint:"Complaint",other_request:"Other Request"}[t]||t);
-  list.insertAdjacentHTML("beforeend",cachedServiceRequests.map(r=>{
-   const summary=esc(JSON.stringify(r.request_data||{},null,2));
-   const files=(r.attachment_paths||[]).map((p,i)=>'<button class="btn secondary" data-service-file="'+esc(p)+'">Attachment '+(i+1)+'</button>').join("");
-   const reviewButtons=r.status==="Completed"||r.status==="Declined"?"":'<button class="btn secondary" data-service-review="'+r.id+'" data-status="Under Review">Mark Under Review</button><button class="btn secondary" data-service-review="'+r.id+'" data-status="Need Information">Need Information</button><button class="btn" data-service-review="'+r.id+'" data-status="Approved">Approve</button><button class="btn secondary" data-service-review="'+r.id+'" data-status="Declined">Decline</button>';
-   const complete=r.status==="Approved"?'<button class="btn secondary" data-service-review="'+r.id+'" data-status="Completed">Mark Completed</button>':"";
-   return '<article style="border-top:2px solid #dbe5ee;padding:17px 0"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><strong>'+esc(r.reference_no)+' · '+esc(label(r.request_type))+'</strong><span class="pill">'+esc(r.status)+'</span></div><p style="margin:7px 0"><b>'+esc(r.submitter_name||"Name not provided")+'</b> · '+esc(r.submitter_email||"")+' · '+esc(r.student_id||"")+'</p><p style="margin:5px 0;color:#6b7785;font-size:12px">Submitted: '+esc(new Date(r.submitted_at).toLocaleString())+'</p><details style="margin:8px 0"><summary>View submitted details</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 system-ui;background:#f6f8fa;padding:12px;border-radius:8px">'+summary+'</pre></details><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+files+reviewButtons+complete+'</div></article>';
-  }).join(""));
+  if(error){list.insertAdjacentHTML("beforeend","<p class='empty'>Unable to load club registration, complaint, and other requests: "+esc(error.message)+"</p>");return;}
+  cachedServiceRequests=data||[];
+  renderServiceRequests();
  }
  async function refreshAllRequests(){await loadRequests();await loadServiceRequests();}
  list.addEventListener("click",async e=>{
