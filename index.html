@@ -10,7 +10,7 @@
 @media(max-width:520px){.heading{display:block}.heading .btn{margin-top:14px}.cards{gap:9px}.card{padding:13px}.num{font-size:24px}.content{padding:15px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.top{padding:0 14px}}
 </style>
 <style>
-.activity-form{margin-top:18px}.form-section{border-top:1px solid #d8e2ec;padding-top:16px}.form-section h3{color:#102b46;margin:0 0 6px}.form-section>p{color:#8a3d24;margin:0 0 16px}.form-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.form-fields label{display:block;font-size:12px;font-weight:650;color:#425466}.form-fields input,.form-fields textarea{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #dbe3eb;border-radius:8px;font:inherit;background:#fff;color:#182433}.form-fields textarea{min-height:95px;resize:vertical}.form-fields .full{grid-column:1/-1}.office-sign-note{margin-top:16px;padding:12px;background:#fff8e9;border:1px solid #f1dfb7;border-radius:9px;color:#79500e;font-size:12px}.form-actions{display:flex;justify-content:flex-end;margin-top:16px}.print-copy{background:white;color:#111;padding:20px;margin-top:18px}.print-copy h2,.print-copy h3{text-align:center}.print-copy .print-field{border-bottom:1px solid #bbb;padding:8px 0;white-space:pre-wrap}.print-copy .signature-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:25px}.print-copy .signature{border-top:1px solid #333;padding-top:5px;min-height:50px;font-size:11px}.print-copy button{margin:12px 8px 0 0}@media(max-width:620px){.form-fields{grid-template-columns:1fr}.form-fields .full{grid-column:auto}}
+.activity-form{margin-top:18px}.form-section{border-top:1px solid #d8e2ec;padding-top:16px}.form-section h3{color:#102b46;margin:0 0 6px}.form-section>p{color:#8a3d24;margin:0 0 16px}.form-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.form-fields label{display:block;font-size:12px;font-weight:650;color:#425466}.form-fields input,.form-fields textarea{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #dbe3eb;border-radius:8px;font:inherit;background:#fff;color:#182433}.form-fields textarea{min-height:95px;resize:vertical}.form-fields .full{grid-column:1/-1}.officer-acknowledgement{display:flex;align-items:flex-start;gap:9px;margin-top:15px;padding:12px;border:1px solid #d8e7f4;border-radius:9px;background:#f3f8fc;color:#28445d;font-size:12px}.officer-acknowledgement input{flex:0 0 auto;margin-top:2px}.office-sign-note{margin-top:16px;padding:12px;background:#fff8e9;border:1px solid #f1dfb7;border-radius:9px;color:#79500e;font-size:12px}.form-actions{display:flex;justify-content:flex-end;margin-top:16px}.print-copy{background:white;color:#111;padding:20px;margin-top:18px}.print-copy h2,.print-copy h3{text-align:center}.print-copy .print-field{border-bottom:1px solid #bbb;padding:8px 0;white-space:pre-wrap}.print-copy .signature-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:25px}.print-copy .signature{border-top:1px solid #333;padding-top:5px;min-height:50px;font-size:11px}.print-copy button{margin:12px 8px 0 0}@media(max-width:620px){.form-fields{grid-template-columns:1fr}.form-fields .full{grid-column:auto}}
 @media print{body *{visibility:hidden!important}.print-copy,.print-copy *{visibility:visible!important}.print-copy{display:block!important;position:absolute;inset:0;width:100%;margin:0;padding:12mm;font:11pt Arial,sans-serif}.print-copy button{display:none!important}.print-copy .print-field{break-inside:avoid}.print-copy .signature-grid{break-inside:avoid}}
 </style></head>
 <body>
@@ -42,6 +42,11 @@
 <form id="activityRequestForm" class="activity-form">
 <div class="form-section"><h3>College of Micronesia-FSM · Department of Student Services</h3><p><b>Student Activity &amp; Funding Request</b><br><b>DUE TWO WEEKS BEFORE YOUR EVENT IS SCHEDULED TO TAKE PLACE!</b></p>
 <div class="form-fields">
+<label>Requester Full Name<input name="requester_name" autocomplete="name" required></label>
+<label>Requester Email Address<input name="requester_email" type="email" autocomplete="email" required></label>
+<label>Student ID Number<input name="student_id" required></label>
+<label>Student Email Address<input name="student_email" type="email" required></label>
+<label>Officer Position / Title<input name="officer_position" required placeholder="e.g., President, Vice President, Secretary, Treasurer"></label>
 <label>Name of Recognized Student Organization<input name="organization" required></label>
 <label>Type of Student Organization<input name="organization_type" required></label>
 <label>Date of request<input name="request_date" type="date" required></label>
@@ -54,8 +59,11 @@
 <label class="full">Type of Assessment (including instrumentation)<textarea name="assessment" required></textarea></label>
 <label class="full">Total Fund Assistance Requested — list in detail all items you are requesting assistance with. Students are encouraged to submit a pro forma along with this form.<textarea name="funding_details" required></textarea></label>
 <label class="full">Other types of assistance requested — transportation, sound/music requests, COM-FSM room requests, sport equipment, etc. Be specific; include times, destinations, etc.<textarea name="other_assistance"></textarea></label>
-</div></div>
-<p class="office-sign-note"><b>Office use only:</b> The signature, endorsement, noted-by, confirmed-and-verified, and approval sections are not completed by the student. They will be completed by the Student Life Office and relevant college officials.</p>
+</div>
+<label class="officer-acknowledgement"><input type="checkbox" name="officer_confirmation" value="Confirmed" required> I confirm that I am an officially recognized officer of the student club or organization named above and am authorized to submit this request on its behalf.</label>
+</div>
+<p class="office-sign-note"><b>Eligibility:</b> Only recognized student club and organization officers may submit Student Activity &amp; Funding Requests. General members and other students should contact their club or organization officers.
+<br><br><b>Office use only:</b> The signature, endorsement, noted-by, confirmed-and-verified, and approval sections are not completed by the student. They will be completed by the Student Life Office and relevant college officials.</p>
 <div class="form-actions"><button class="btn" type="submit">Prepare Request &amp; Print Copy</button></div>
 </form>
 <div id="requestPrint" class="print-copy" hidden></div>
@@ -157,7 +165,7 @@ $("activityRequestForm").addEventListener("submit",e=>{
  const form=e.currentTarget;
  const data=new FormData(form);
  const labels={
- organization:"Name of Recognized Student Organization",organization_type:"Type of Student Organization",request_date:"Date of request",
+ requester_name:"Requester Full Name",requester_email:"Requester Email Address",student_id:"Student ID Number",student_email:"Student Email Address",officer_position:"Officer Position / Title",organization:"Name of Recognized Student Organization",organization_type:"Type of Student Organization",request_date:"Date of request",
  activity_description:"Description of the Activity",activity_datetime:"Date/Time of the Activity",participants:"Anticipated number of participants",
  participant_roster:"Complete roster of participants",outcomes:"Intended Outcome(s) of the Activity",benchmarks:"Benchmark(s) for Success",
  assessment:"Type of Assessment (including instrumentation)",funding_details:"Total Fund Assistance Requested",other_assistance:"Other types of assistance requested"
@@ -165,6 +173,7 @@ $("activityRequestForm").addEventListener("submit",e=>{
  const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  let html='<h2>COLLEGE OF MICRONESIA-FSM</h2><h3>DEPARTMENT OF STUDENT SERVICES</h3><h3>STUDENT ACTIVITY &amp; FUNDING REQUEST</h3><p style="text-align:center"><b>DUE TWO WEEKS BEFORE YOUR EVENT IS SCHEDULED TO TAKE PLACE!</b></p>';
  for(const [key,label] of Object.entries(labels)) html+='<div class="print-field"><b>'+esc(label)+':</b><br>'+esc(data.get(key)||"—")+'</div>';
+ html+='<div class="print-field"><b>Officer eligibility confirmation:</b><br>'+esc(data.get("officer_confirmation") ? "Confirmed — requester states they are an officially recognized club/organization officer." : "Not confirmed")+'</div>';
  html+='<h3>OFFICE USE ONLY — SIGNATURES &amp; APPROVALS</h3><p>To be completed by the Student Life Office and relevant college officials.</p><div class="signature-grid">';
  const signers=["Requested by — Student Officer Signature over Printed Name / Position Title","Noted by — Advisor Signature over Printed Name / Date","Confirmed &amp; Verified by — Director of Student Life / Date","Endorsed by — Lorenzo Rull, Dining Hall Manager / Date","Endorsed by — Marlou Gorospe, Residence Hall Coordinator / Date","Endorsed by — Juan Santos, MITC Director / Date","Endorsed by — Francisco Mendiola, Director of Maintenance / Date","Endorsed by — Loatis Seneres, Sports &amp; Recreation / Date","Endorsed by — Terry Marcus, Security in Charge / Date","Approved by — Joey Oducado, VP for Enrollment Management and Student Services / Date"];
  signers.forEach(s=>html+='<div class="signature">'+s+'<br><br>________________________________________</div>');
