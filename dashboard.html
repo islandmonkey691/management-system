@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#082d49">
-<meta name="description" content="COM-FSM Student Life administrator dashboard preview.">
+<meta name="description" content="COM-FSM Student Life administrator dashboard.">
 <title>Dashboard | COM-FSM Student Life</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,45 +12,120 @@
 <style>
 :root{--navy:#082d49;--blue:#126da7;--ink:#183b56;--muted:#637f94;--pale:#f2f8fd;--line:#d8eaf7}
 *{box-sizing:border-box}body{margin:0;background:var(--pale);color:var(--ink);font-family:'DM Sans',sans-serif}
-header{min-height:70px;background:#e7f3ff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px max(18px,calc((100% - 1160px)/2))}
+header{min-height:70px;background:#e7f3ff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px max(18px,calc((100% - 1160px)/2));gap:14px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#155b91;font-weight:900}.mark{width:38px;height:38px;border-radius:12px;background:#126da7;color:white;display:grid;place-items:center}
-.navlink{font-size:12px;font-weight:800;text-decoration:none;color:#155b91;background:#dff0ff;padding:10px 14px;border-radius:999px}
+.header-actions{display:flex;align-items:center;gap:10px}.user-label{font-size:12px;color:#426985;font-weight:700}
+.navlink,button{font-size:12px;font-weight:800;text-decoration:none;color:#155b91;background:#dff0ff;padding:10px 14px;border-radius:999px;border:0;cursor:pointer}
 main{max-width:1160px;margin:0 auto;padding:38px 22px 70px}
 .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:900;color:#278bda}
 h1{font:700 clamp(32px,5vw,45px) 'Playfair Display',serif;color:#123f61;margin:9px 0}
 .intro{color:var(--muted);font-size:14px;line-height:1.7;margin:0;max-width:720px}
-.preview{margin-top:22px;border:1px solid #f0dfb4;background:#fff9e9;color:#735b27;border-radius:13px;padding:13px 15px;font-size:12px;line-height:1.65}
+.status{margin-top:22px;border:1px solid #cfe6f5;background:#edf8ff;color:#28658c;border-radius:13px;padding:13px 15px;font-size:12px;line-height:1.65}
 .section-title{font:700 23px 'Playfair Display',serif;color:#123f61;margin:30px 0 15px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 32px #17332f08}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 12px 32px #17332f08}
 .card-head{display:flex;gap:13px;align-items:center}.ico{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#eaf5ff;display:grid;place-items:center;font-size:20px}
-h2{font:700 20px 'Playfair Display',serif;color:#123f61;margin:0}
-.card p{color:var(--muted);font-size:13px;line-height:1.65;margin:12px 0 0}
+h2{font:700 18px 'Playfair Display',serif;color:#123f61;margin:0}
+.card p{color:var(--muted);font-size:12px;line-height:1.65;margin:11px 0 0}
+.metric{font-size:30px;font-weight:800;color:#126da7;margin-top:12px;letter-spacing:-1px}
+.metric-label{font-size:11px;color:#71899a;font-weight:700}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.module{background:white;border:1px solid var(--line);border-radius:17px;padding:20px}
+.module p{color:var(--muted);font-size:12px;line-height:1.65;margin:9px 0 0}
+.pill{display:inline-block;margin-top:12px;padding:6px 9px;border-radius:999px;background:#f3f6f8;color:#667e8e;font-size:10px;font-weight:900;letter-spacing:.5px}
 .campus-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.campus{background:#edf6fc;color:#28658c;border:1px solid #d9eaf5;padding:8px 11px;border-radius:999px;font-size:11px;font-weight:800}
 footer{text-align:center;padding:23px 15px;color:#648198;font-size:12px;background:#e7f3ff}
-@media(max-width:700px){main{padding:29px 16px 55px}.grid{grid-template-columns:1fr}header{padding:12px 14px}.brand{font-size:13px}.navlink{font-size:11px;padding:9px 11px}}
+.hidden{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){main{padding:29px 16px 55px}.grid,.module-grid{grid-template-columns:1fr}header{padding:12px 14px;flex-wrap:wrap}.brand{font-size:13px}.user-label{display:none}}
 </style>
 </head>
 <body>
 <header>
 <a class="brand" href="index.html"><span class="mark">SL</span><span>COM-FSM | Student Life</span></a>
-<a class="navlink" href="admin.html">← Administrator login</a>
+<div class="header-actions"><span class="user-label" id="admin-label">Checking administrator…</span><button id="signout-button" type="button">SIGN OUT</button></div>
 </header>
-<main>
+<main id="workspace" class="hidden">
 <div class="eyebrow">Student Engagement & Campus Life</div>
 <h1>Dashboard Workspace</h1>
-<p class="intro">The central workspace for Student Life administrators to organize campus activities, student organizations, records, and reporting.</p>
-<div class="preview"><strong>Preview only:</strong> This dashboard is a layout preview. Secure administrator sign-in and database access are not connected yet. Do not enter or store private student information here until authentication and access controls are enabled.</div>
-<h2 class="section-title">Workspace</h2>
+<p class="intro">Welcome to the Student Life administration workspace. Review live records from the dedicated Student Life database and manage campus engagement operations.</p>
+<div class="status" id="connection-status">Connected to the Student Life database.</div>
+<h2 class="section-title">Database overview</h2>
 <div class="grid">
-<section class="card"><div class="card-head"><div class="ico">📋</div><h2>Activity Reports</h2></div><p>Review activity submissions, dates, venues, participants, purpose, outcomes, and supporting photos. Organize reports by semester and campus.</p></section>
-<section class="card"><div class="card-head"><div class="ico">🏫</div><h2>Campus Records</h2></div><p>Keep Student Life records organized by campus, reporting period, and activity area. Support consistent records across COM-FSM.</p></section>
-<section class="card"><div class="card-head"><div class="ico">👥</div><h2>Student Organizations</h2></div><p>Maintain club registrations, advisor details, officer rosters, membership lists, and renewal information.</p></section>
-<section class="card"><div class="card-head"><div class="ico">📊</div><h2>Reports & Summaries</h2></div><p>Prepare semester activity summaries, participation overviews, and printable reports for Student Life and college reporting.</p></section>
+<section class="card"><div class="card-head"><div class="ico">📋</div><h2>Activity Reports</h2></div><div class="metric" id="activities-count">—</div><div class="metric-label">Recorded activities</div><p>Activity dates, locations, participants, outcomes, and reporting details.</p></section>
+<section class="card"><div class="card-head"><div class="ico">📨</div><h2>Incoming Correspondence</h2></div><div class="metric" id="incoming-count">—</div><div class="metric-label">Incoming records</div><p>Received correspondence, assignments, due dates, and action status.</p></section>
+<section class="card"><div class="card-head"><div class="ico">📤</div><h2>Outgoing Correspondence</h2></div><div class="metric" id="outgoing-count">—</div><div class="metric-label">Outgoing records</div><p>Letters and communications prepared or sent by Student Life.</p></section>
+<section class="card"><div class="card-head"><div class="ico">🗓️</div><h2>Follow-ups</h2></div><div class="metric" id="followups-count">—</div><div class="metric-label">Follow-up records</div><p>Pending actions, assigned staff, and next follow-up dates.</p></section>
+<section class="card"><div class="card-head"><div class="ico">📝</div><h2>Public Service Requests</h2></div><div class="metric" id="requests-count">—</div><div class="metric-label">Submitted requests</div><p>Requests submitted for Student Life review and processing.</p></section>
+<section class="card"><div class="card-head"><div class="ico">📣</div><h2>Announcements</h2></div><div class="metric" id="announcements-count">—</div><div class="metric-label">Announcement records</div><p>Campus notices and public Student Life updates.</p></section>
 </div>
-<h2 class="section-title">Campus coverage</h2>
-<div class="campus-list"><span class="campus">National</span><span class="campus">Chuuk</span><span class="campus">Kosrae</span><span class="campus">Pohnpei</span><span class="campus">Yap</span><span class="campus">CTEC</span><span class="campus">FMI</span></div>
+<h2 class="section-title">Workspace modules</h2>
+<div class="module-grid">
+<section class="module"><h2>Campus Records</h2><p>Organize Student Life records by campus, reporting period, and activity area.</p><span class="pill">MODULE SETUP IN PROGRESS</span></section>
+<section class="module"><h2>Student Organizations</h2><p>Club registrations, advisor details, officer rosters, membership lists, and renewals.</p><span class="pill">MODULE SETUP IN PROGRESS</span></section>
+<section class="module"><h2>Reports & Summaries</h2><p>Prepare semester summaries, participation overviews, and printable reporting outputs.</p><span class="pill">MODULE SETUP IN PROGRESS</span></section>
+<section class="module"><h2>Campus Coverage</h2><p>Support consistent Student Life records across all COM-FSM campuses.</p><div class="campus-list"><span class="campus">National</span><span class="campus">Chuuk</span><span class="campus">Kosrae</span><span class="campus">Pohnpei</span><span class="campus">Yap</span><span class="campus">CTEC</span><span class="campus">FMI</span></div></section>
+</div>
 </main>
+<div id="loading" style="max-width:700px;margin:90px auto;padding:24px;text-align:center;color:#58758c">Verifying administrator access…</div>
 <footer>COM-FSM | Student Life · Administrator Dashboard</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
+<script src="assets/supabase-client.js"></script>
+<script>
+const supabase = window.studentLifeSupabase;
+const workspace = document.getElementById('workspace');
+const loading = document.getElementById('loading');
+const statusBox = document.getElementById('connection-status');
+async function countRows(table) {
+  const { count, error } = await supabase.from(table).select('id', { count: 'exact', head: true });
+  if (error) throw error;
+  return count ?? 0;
+}
+async function init() {
+  const { data: { user }, error: userError } = await supabase.auth.getUser();
+  if (userError || !user || user.app_metadata?.role !== 'admin') {
+    await supabase.auth.signOut({ scope: 'local' });
+    location.replace('admin.html');
+    return;
+  }
+  const { data: profile, error: profileError } = await supabase.from('staff_profiles')
+    .select('full_name,role,is_active,approval_status')
+    .eq('id', user.id).maybeSingle();
+  if (profileError || !profile || profile.role !== 'admin' || !profile.is_active || profile.approval_status !== 'approved') {
+    await supabase.auth.signOut({ scope: 'local' });
+    location.replace('admin.html');
+    return;
+  }
+  document.getElementById('admin-label').textContent = profile.full_name || user.email || 'Administrator';
+  loading.classList.add('hidden');
+  workspace.classList.remove('hidden');
+  const metrics = [
+    ['activities-count','student_activities'],
+    ['incoming-count','incoming_correspondence'],
+    ['outgoing-count','outgoing_correspondence'],
+    ['followups-count','follow_ups'],
+    ['requests-count','public_service_requests'],
+    ['announcements-count','student_life_announcements']
+  ];
+  try {
+    const values = await Promise.all(metrics.map(([,table]) => countRows(table)));
+    metrics.forEach(([id], index) => document.getElementById(id).textContent = values[index]);
+    statusBox.textContent = 'Live database connection confirmed. Dashboard counts are current.';
+  } catch (error) {
+    statusBox.textContent = 'You are signed in, but one or more dashboard counts could not load: ' + (error.message || 'database request failed');
+    statusBox.style.background = '#fff8e8';
+    statusBox.style.borderColor = '#f0dfb4';
+    statusBox.style.color = '#735b27';
+  }
+}
+document.getElementById('signout-button').addEventListener('click', async () => {
+  await supabase.auth.signOut({ scope: 'local' });
+  location.replace('admin.html');
+});
+init().catch(error => {
+  loading.textContent = 'Unable to verify administrator access. Please return to the login page and try again.';
+  console.error(error);
+});
+</script>
 </body>
 </html>
