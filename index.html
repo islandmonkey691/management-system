@@ -464,38 +464,53 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
    preview.querySelector("[data-preview-print]").addEventListener("click",()=>{const printButton=document.querySelector('button[data-print="'+r.id+'"]');if(printButton)printButton.click();});
    return;
   }
-     const sigPrint=e.target.closest("button[data-print-signature]");
-   if(sigPrint){
-    const r=cachedRequests.find(x=>x.id===sigPrint.dataset.printSignature);if(!r)return;
-    const d=r.request_data||{},w=window.open("","_blank");if(!w){alert("Please allow pop-ups to print the signature form.");return;}
+  const sigPrint=e.target.closest("button[data-print-signature]");
+  if(sigPrint){
+    const r=cachedRequests.find(x=>x.id===sigPrint.dataset.printSignature);
+    if(!r)return;
+    const d=r.request_data||{};
+    const w=window.open("","_blank");
+    if(!w){alert("Please allow pop-ups to print the signature form.");return;}
     const escv=x=>esc(x||"—");
-    w.document.write("<!doctype html><html><head><title>"+esc(r.reference_no)+" - Signature Routing Form</title><style>@page{size:Letter;margin:12mm}*{box-sizing:border-box}body{font:11px Times New Roman,serif;color:#111;margin:0}.head{text-align:center;margin-bottom:14px}.head h1{font-size:17px;margin:2px}.head h2{font-size:13px;margin:3px}.sub{text-align:center;font-weight:bold;margin:8px 0 18px}table{width:100%;border-collapse:collapse}td{border:1px solid #333;padding:9px;vertical-align:top;height:42px}.section{font-weight:bold;font-size:12px;margin:18px 0 8px}.sigline{border-bottom:1px solid #111;height:30px}.printname{font-weight:bold;margin-top:5px}.muted{font-size:10px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:28px}.endorse{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;row-gap:12px}.endorse div{min-height:48px}.foot{margin-top:18px;font-size:9px}</style></head><body>"+
-    "<div class='head'><h1>COLLEGE OF MICRONESIA-FSM</h1><h2>DEPARTMENT OF STUDENT SERVICES</h2></div><div class='sub'>STUDENT ACTIVITY REQUEST — SIGNATURE &amp; OFFICE ROUTING FORM</div>"+
-    "<table><tr><td><b>Request Reference:</b><br>"+escv(r.reference_no)+"</td><td><b>Organization:</b><br>"+escv(d.organization)+"</td><td><b>Activity Date:</b><br>"+escv(d.activity_date)+"</td></tr><tr><td><b>Requester:</b><br>"+escv(d.requester_name)+"</td><td><b>Student ID:</b><br>"+escv(d.student_id)+"</td><td><b>Email:</b><br>"+escv(d.email_address)+"</td></tr></table>"+
-    "<div class='section'>REQUESTED BY</div><div class='twocol'><div><div class='sigline'></div><div class='printname'>"+escv(d.requester_name)+"</div><div class='muted'>Student Officer Signature / Printed Name</div></div><div><div class='sigline'></div><div class='printname'>"+escv(d.officer_position)+"</div><div class='muted'>Position Title / Date</div></div></div>"+
-    "<div class='section'>NOTED BY</div><div class='twocol'><div><div class='sigline'></div><div class='muted'>Advisor Signature over Printed Name</div></div><div><div class='sigline'></div><div class='muted'>Date</div></div></div>"+
-    "<div class='section'>CONFIRMED &amp; VERIFIED BY</div><div class='twocol'><div><div class='sigline'></div><b>DIRECTOR OF STUDENT LIFE</b></div><div><div class='sigline'></div><div class='muted'>Date</div></div></div>"+
-    "<div class='section'>ENDORSED BY (ONLY ONES THAT APPLY)</div><div class='endorse'>"+
-    ["Lorenzo Rull, Dining Hall Manager","Marlou Gorospe, Residence Hall Coordinator","Juan Santos, MITC Director","Francisco Mendiola, Director of Maintenance","Loatis Seneres, Sports &amp; Recreation","Terry Marcus, Security in Charge"].map(n=>"<div><div class='sigline'></div>"+n+"<br/><span class='muted'>Signature / Date</span></div>").join("")+"</div>"+
-    "<div class='section'>APPROVED BY</div><div class='twocol'><div><div class='sigline'></div>Joey Oducado, VP for Enrollment Management and Student Services</div><div><div class='sigline'></div><span class='muted'>Date</span></div></div><div class='foot'>COM-FSM Student Life · National Campus · Office routing copy · "+esc(r.reference_no)+"</div>
-
-<script>
-(()=>{const nav=document.getElementById("nav");if(!nav)return;const left=document.getElementById("navSlideLeft"),right=document.getElementById("navSlideRight");const step=()=>Math.max(240,Math.round(nav.clientWidth*.65));left?.addEventListener("click",()=>nav.scrollBy({left:-step(),behavior:"smooth"}));right?.addEventListener("click",()=>nav.scrollBy({left:step(),behavior:"smooth"}));nav.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&nav.scrollWidth>nav.clientWidth){e.preventDefault();nav.scrollBy({left:e.deltaY,behavior:"auto"});}},{passive:false});})();
-</script>
-
-<style id="homepage-banner-fade">
-.public-hero{isolation:isolate;background-image:none!important;background-color:#0b6586}
-.public-hero .hero-slide-background{position:absolute;inset:0;z-index:0;background-position:center 50%;background-size:cover;background-repeat:no-repeat;opacity:1;transition:opacity .9s ease;will-change:opacity;pointer-events:none}
-.public-hero:before{z-index:1}
-.public-hero .public-hero-content{z-index:2}
-.public-hero .hero-slide-arrow{z-index:3}
-.public-hero .hero-dots{z-index:3}
-@media(prefers-reduced-motion:reduce){.public-hero .hero-slide-background{transition:none}}
-</style>
-
-</body></html>");
-    w.document.close();w.focus();w.print();return;
-    }
+    const endorsements=[
+      "Lorenzo Rull, Dining Hall Manager",
+      "Marlou Gorospe, Residence Hall Coordinator",
+      "Juan Santos, MITC Director",
+      "Francisco Mendiola, Director of Maintenance",
+      "Loatis Seneres, Sports &amp; Recreation",
+      "Terry Marcus, Security in Charge"
+    ];
+    const endorsementHtml=endorsements.map(n=>"<div class='endorsement'><div class='sigline'></div>"+n+"<br><span class='muted'>Signature / Date</span></div>").join("");
+    const html=[
+      "<!doctype html><html><head><meta charset='utf-8'><title>",
+      esc(r.reference_no)," - Signature Routing Form</title>",
+      "<style>@page{size:Letter;margin:12mm}*{box-sizing:border-box}body{font:11px 'Times New Roman',serif;color:#111;margin:0}.head{text-align:center;margin-bottom:14px}.head h1{font-size:17px;margin:2px}.head h2{font-size:13px;margin:3px}.sub{text-align:center;font-weight:bold;margin:8px 0 18px}table{width:100%;border-collapse:collapse}td{border:1px solid #333;padding:9px;vertical-align:top;height:42px}.section{font-weight:bold;font-size:12px;margin:18px 0 8px}.sigline{border-bottom:1px solid #111;height:30px}.printname{font-weight:bold;margin-top:5px}.muted{font-size:10px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:28px}.endorse{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;row-gap:12px}.endorsement{min-height:48px}.foot{margin-top:18px;font-size:9px}</style>",
+      "</head><body>",
+      "<div class='head'><h1>COLLEGE OF MICRONESIA-FSM</h1><h2>DEPARTMENT OF STUDENT SERVICES</h2></div>",
+      "<div class='sub'>STUDENT ACTIVITY REQUEST — SIGNATURE &amp; OFFICE ROUTING FORM</div>",
+      "<table><tr><td><b>Request Reference:</b><br>",escv(r.reference_no),
+      "</td><td><b>Organization:</b><br>",escv(d.organization),
+      "</td><td><b>Activity Date:</b><br>",escv(d.activity_date),
+      "</td></tr><tr><td><b>Requester:</b><br>",escv(d.requester_name),
+      "</td><td><b>Student ID:</b><br>",escv(d.student_id),
+      "</td><td><b>Email:</b><br>",escv(d.email_address),"</td></tr></table>",
+      "<div class='section'>REQUESTED BY</div><div class='twocol'><div><div class='sigline'></div><div class='printname'>",
+      escv(d.requester_name),"</div><div class='muted'>Student Officer Signature / Printed Name</div></div><div><div class='sigline'></div><div class='printname'>",
+      escv(d.officer_position),"</div><div class='muted'>Position Title / Date</div></div></div>",
+      "<div class='section'>NOTED BY</div><div class='twocol'><div><div class='sigline'></div><div class='muted'>Advisor Signature over Printed Name</div></div><div><div class='sigline'></div><div class='muted'>Date</div></div></div>",
+      "<div class='section'>CONFIRMED &amp; VERIFIED BY</div><div class='twocol'><div><div class='sigline'></div><b>DIRECTOR OF STUDENT LIFE</b></div><div><div class='sigline'></div><div class='muted'>Date</div></div></div>",
+      "<div class='section'>ENDORSED BY (ONLY ONES THAT APPLY)</div><div class='endorse'>",endorsementHtml,"</div>",
+      "<div class='section'>APPROVED BY</div><div class='twocol'><div><div class='sigline'></div>Joey Oducado, VP for Enrollment Management and Student Services</div><div><div class='sigline'></div><span class='muted'>Date</span></div></div>",
+      "<div class='foot'>COM-FSM Student Life · National Campus · Office routing copy · ",esc(r.reference_no),"</div>",
+      "</body></html>"
+    ].join("");
+    w.document.open();
+    w.document.write(html);
+    w.document.close();
+    w.focus();
+    w.print();
+    return;
+  }
     const print=e.target.closest("button[data-print]");
    if(print){
     const r=cachedRequests.find(x=>x.id===print.dataset.print);if(!r)return;
