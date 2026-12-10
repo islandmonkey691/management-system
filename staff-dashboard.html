@@ -293,7 +293,16 @@
   <section class="view" id="followups"><div class="heading"><div><h1>Follow-ups</h1><p>Monitor pending responses, deadlines, and assigned actions.</p></div></div><div class="panel">Follow-up tracking will be connected to correspondence records in the database phase.</div></section>
   <section class="view" id="reports"><div class="heading"><div><h1>Reports</h1><p>Prepare summaries for office activities and correspondence.</p></div></div><div class="panel">PDF and Excel reporting will be added after database integration.</div></section>
   <section class="view" id="archive"><div class="heading"><div><h1>Document Archive</h1><p>Central location for supporting documents and attachments.</p></div></div><div class="panel">Secure document storage will be configured with the database and access policies.</div></section>
-  <section class="view" id="staff"><div class="heading"><div><h1>Staff Management</h1><p>Manage authorized Student Life staff accounts and roles.</p></div></div><div class="panel">Admin-managed staff accounts will be available after secure authentication is configured.</div></section>
+  <section class="view" id="staff">
+ <div class="heading"><div><h1>Staff &amp; Access Management</h1><p>Review staff registrations and control active workspace access.</p></div><button class="btn" id="refreshStaffAccess" type="button">Refresh list</button></div>
+ <div class="cards request-stats" style="margin-bottom:16px">
+  <div class="card"><div class="cardtop"><span>Pending approval</span><div class="ico">⌛</div></div><div class="num" id="staffPendingCount">—</div></div>
+  <div class="card"><div class="cardtop"><span>Active staff</span><div class="ico">✓</div></div><div class="num" id="staffActiveCount">—</div></div>
+  <div class="card"><div class="cardtop"><span>Administrators</span><div class="ico">♙</div></div><div class="num" id="staffAdminCount">—</div></div>
+ </div>
+ <div class="panel"><div id="staffAccessMessage" class="sub" role="status">Loading staff accounts…</div><div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Staff ID</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody id="staffAccessRows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody></table></div></div>
+ <div class="notice">Security note: this page can approve pending staff and activate or suspend existing staff profiles. Administrator role assignment is intentionally not exposed here because it must also update Supabase Auth app metadata, not just the profile table.</div>
+</section>
   <section class="view" id="settings"><div class="heading"><div><h1>Settings</h1><p>Application configuration and reference numbering.</p></div></div><div class="panel">Campus: National Campus<br>Application: COM-FSM Student Life Management System<br>Reference prefixes: SL-ACT, SL-OUT, SL-IN, SL-LOG, SL-FOL</div></section>
   <div class="footer">COM-FSM Student Life · Management System · Initial dashboard preview</div>
  </div>
@@ -418,8 +427,38 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
    document.querySelector(".user span").textContent=(profile.role==="admin"?"Administrator · ":"Staff · ")+(profile.full_name||user.email);
    const avatar=document.querySelector(".avatar");if(avatar)avatar.textContent=(profile.full_name||"SL").split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
    const old=document.getElementById("staffLogout");if(!old){const b=document.createElement("button");b.id="staffLogout";b.className="btn secondary";b.textContent="Sign Out";b.addEventListener("click",async()=>{await client.auth.signOut();location.reload()});document.querySelector(".top").appendChild(b)}
-   const notice=document.getElementById("dashboardNotice");if(notice)notice.textContent=profile.role==="admin"?"Administrator access verified. Review incoming student requests and manage office operations from this console.":"Staff access verified. Use the workspace modules to review assigned work and manage office records.";return true;
+   const notice=document.getElementById("dashboardNotice");if(notice)notice.textContent=profile.role==="admin"?"Administrator access verified. Review incoming student requests and manage office operations from this console.":"Staff access verified. Use the workspace modules to review assigned work and manage office records.";
+   if(profile.role==="admin"){loadStaffAccess();}
+   return true;
   }
+  async function loadStaffAccess(){
+   const message=el("staffAccessMessage"),rows=el("staffAccessRows");
+   if(!message||!rows)return;
+   message.textContent="Loading staff accounts…";
+   const {data,error}=await client.from("staff_profiles").select("id,full_name,email,staff_id,role,is_active,approval_status,created_at").order("created_at",{ascending:false});
+   if(error){message.textContent="Unable to load staff accounts: "+error.message;rows.innerHTML='<tr><td colspan="6" class="empty">Staff list unavailable.</td></tr>';return;}
+   const people=data||[];
+   el("staffPendingCount").textContent=people.filter(p=>!p.is_active||p.approval_status==="pending").length;
+   el("staffActiveCount").textContent=people.filter(p=>p.is_active&&p.approval_status==="approved").length;
+   el("staffAdminCount").textContent=people.filter(p=>p.role==="admin").length;
+   message.textContent=people.length+" staff profile(s). Approve pending registrations or suspend active access.";
+   rows.innerHTML=people.map(p=>{
+    const pending=!p.is_active||p.approval_status==="pending";
+    const status=pending?"Pending / inactive":(p.approval_status||"approved");
+    const action=p.role==="admin"?"Administrator account":(pending?'<button class="btn" type="button" data-staff-action="approve" data-staff-id="'+p.id+'">Approve</button>':'<button class="btn secondary" type="button" data-staff-action="suspend" data-staff-id="'+p.id+'">Suspend</button>');
+    return '<tr><td>'+escapeHtml(p.full_name||"—")+'</td><td>'+escapeHtml(p.email||"—")+'</td><td>'+escapeHtml(p.staff_id||"—")+'</td><td><span class="pill">'+escapeHtml(p.role||"staff")+'</span></td><td>'+escapeHtml(status)+'</td><td>'+action+'</td></tr>';
+   }).join("")||'<tr><td colspan="6" class="empty">No staff profiles found.</td></tr>';
+  }
+  el("refreshStaffAccess")?.addEventListener("click",loadStaffAccess);
+  el("staffAccessRows")?.addEventListener("click",async e=>{
+   const button=e.target.closest("button[data-staff-action]");if(!button)return;
+   const approve=button.dataset.staffAction==="approve",id=button.dataset.staffId;
+   button.disabled=true;button.textContent=approve?"Approving…":"Suspending…";
+   const changes=approve?{is_active:true,approval_status:"approved"}:{is_active:false,approval_status:"suspended"};
+   const {error}=await client.from("staff_profiles").update(changes).eq("id",id);
+   if(error){el("staffAccessMessage").textContent="Update failed: "+error.message;button.disabled=false;button.textContent=approve?"Approve":"Suspend";return;}
+   await loadStaffAccess();
+  });
   el("staffLoginForm").addEventListener("submit",async e=>{
    e.preventDefault();
    const {data,error}=await client.auth.signInWithPassword({email:el("loginEmail").value.trim().toLowerCase(),password:el("loginPassword").value});
