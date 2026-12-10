@@ -702,4 +702,65 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
 })();
 
 </script>
+
+<!-- KaMoRaLe / K4.Net homepage visual language adapted for COM-FSM Student Life.
+     Keeps the existing Student Life slideshow, gallery, announcements, and staff system intact. -->
+<style id="kamorale-homepage-template">
+.public-page{background:#f3faff;color:#12324a;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.public-header{min-height:74px;background:#083b63;color:#fff;padding:10px max(4%,calc((100% - 1120px)/2));gap:18px;box-shadow:none;border-bottom:1px solid #ffffff1c}
+.public-brand{color:#fff;gap:11px}
+.public-logo{width:58px;height:58px;flex:0 0 58px;border:2px solid #fff;box-shadow:0 2px 8px #001b2e44}
+.public-college strong{color:#fff;font:700 22px/1.1 Georgia,serif;letter-spacing:.02em}
+.public-college small{color:#d4f1ff;font-size:10px}
+.public-brand-divider{height:42px;background:#ffffff55;margin:0 5px}
+.public-title{color:#fff;font:700 23px/1.1 Georgia,serif}
+.public-nav{gap:18px}
+.public-nav a{color:#fff;font-size:13px;font-weight:650;padding:10px 3px;border-bottom:2px solid transparent}
+.public-nav a:hover,.public-nav a.active{color:#aeeaff;border-color:#aeeaff}
+.public-login{background:#fff;color:#083b63;border:1px solid #d4f1ff;border-radius:24px;padding:10px 17px}
+.public-main{width:100%;max-width:none;padding:0 0 38px;margin:0}
+.public-hero{width:100%;min-height:clamp(390px,58vw,620px);margin:0 0 42px;border-radius:0;background-color:#0b6586;padding:55px 5%;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:none}
+.public-hero:before{background:linear-gradient(90deg,rgba(5,55,94,.76),rgba(7,126,170,.42)),linear-gradient(0deg,rgba(5,30,48,.42),transparent 65%)}
+.public-hero-content{max-width:900px;margin:0 auto;text-align:center}
+.public-kicker{color:#d4f1ff;letter-spacing:.15em}
+.public-hero h1{font:700 clamp(2.6rem,8vw,5.6rem)/1.04 Georgia,serif;letter-spacing:-.04em;margin:.35rem 0 1rem}
+.public-hero p{max-width:680px;margin:0 auto;color:#f0f8fc;font-size:clamp(1.05rem,2.5vw,1.3rem);line-height:1.5}
+.hero-cta{display:inline-block;margin-top:23px;padding:11px 22px;border-radius:24px;background:#fff;color:#083b63;font-weight:750;box-shadow:none}
+.hero-slide-arrow{width:46px;height:46px;font-size:30px;background:#083b63a8;border:1px solid #ffffff75}
+.hero-dots{bottom:18px}
+.public-highlights,.public-announcements-section{width:min(1120px,92%);margin-left:auto;margin-right:auto}
+.public-highlights{padding:0;margin-bottom:36px}
+.public-highlights-head h2{font:700 28px/1.15 Georgia,serif;color:#12324a}
+.public-highlights-head p{color:#587488}
+.highlight-camera{background:#075985}
+.view-more-photos{border-color:#cfe2ee;color:#075985}
+.public-photo-grid{gap:14px}
+.public-photo-card{border-radius:14px;overflow:hidden;box-shadow:0 8px 24px #12324a18;background:#fff}
+.public-photo-card img{aspect-ratio:5/4;transition:transform .35s ease}
+.public-photo-card:hover img{transform:scale(1.04)}
+.public-announcements-section{margin-top:0;margin-bottom:30px;border:1px solid #cfe2ee;border-radius:14px;box-shadow:0 8px 24px #12324a0a}
+.public-announcements-heading h2{font:700 27px/1.15 Georgia,serif;color:#12324a}
+.public-announcements-kicker{color:#075985}
+.public-footer{background:#083b63;color:#e4f6ff;padding:24px 12px}
+@media(max-width:1100px){.public-header{padding:12px 4%;}.public-nav{gap:12px}}
+@media(max-width:650px){
+ .public-header{padding:10px 4%;gap:9px}
+ .public-logo{width:46px;height:46px;flex-basis:46px}
+ .public-college strong{font-size:18px}
+ .public-college small{font-size:9px}
+ .public-brand-divider{height:36px;margin:0 2px}
+ .public-title{font-size:19px}
+ .public-nav{gap:8px}
+ .public-nav a{font-size:11px;padding:7px 3px}
+ .public-login{padding:8px 10px;font-size:11px}
+ .public-hero{min-height:410px;padding:35px 26px;margin-bottom:30px}
+ .public-hero h1{font-size:clamp(2.4rem,10vw,3.5rem)}
+ .hero-slide-arrow{width:36px;height:36px;font-size:24px}
+ .public-highlights,.public-announcements-section{width:92%}
+ .public-highlights-head h2,.public-announcements-heading h2{font-size:21px}
+ .public-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){.public-photo-card img{transition:none}}
+</style>
+
 </body></html>
