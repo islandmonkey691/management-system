@@ -87,7 +87,8 @@
 <div id="loading" class="empty" style="margin:90px auto">Verifying administrator access…</div><div id="toast" class="notice hidden" style="position:fixed;bottom:18px;right:18px;z-index:20;max-width:360px"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script><script src="assets/supabase-client.js?v=20261211-3"></script>
 <script>
-const db=window.studentLifeSupabase, $=id=>document.getElementById(id);\nfunction withTimeout(promise,label,ms=15000){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label+' timed out. Check your connection and reload the dashboard.')),ms)})]).finally(()=>clearTimeout(timer))}
+const db=window.studentLifeSupabase, $=id=>document.getElementById(id);
+function withTimeout(promise,label,ms=15000){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label+' timed out. Check your connection and reload the dashboard.')),ms)})]).finally(()=>clearTimeout(timer))}
 let cache={requests:[],activityRequests:[],notices:[],activities:[],photos:[],articles:[]},currentUser=null;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=v=>v?new Date(v).toLocaleString():'—';
@@ -167,7 +168,8 @@ bindRecordForm('incoming-form','incoming_correspondence',()=>({sender:$('in-send
 bindRecordForm('outgoing-form','outgoing_correspondence',()=>({recipient:$('out-recipient').value.trim(),recipient_department:$('out-dept').value.trim()||null,subject:$('out-subject').value.trim(),category:$('out-category').value.trim()||null,response_due_date:$('out-due').value||null,notes:$('out-notes').value.trim()||null}));
 $('log-form').addEventListener('submit',async e=>{e.preventDefault();try{const {error}=await db.from('office_daily_logs').insert({category:$('log-category').value.trim(),description:$('log-description').value.trim(),person_or_department:$('log-person').value.trim()||null,action_taken:$('log-action').value.trim()||null,follow_up_required:$('log-follow').value==='true',follow_up_due_date:$('log-due').value||null,recorded_by:currentUser.id});if(error)throw error;$('log-form').reset();toast('Daily log saved.');await loadOfficeRecords();await refreshOverview()}catch(err){toast(err.message,true)}});
 $('follow-form').addEventListener('submit',async e=>{e.preventDefault();try{const {error}=await db.from('follow_ups').insert({related_type:$('fol-type').value,subject:$('fol-subject').value.trim(),follow_up_date:$('fol-date').value,action_taken:$('fol-action').value.trim()||null,created_by:currentUser.id});if(error)throw error;$('follow-form').reset();toast('Follow-up added.');await loadOfficeRecords();await refreshOverview()}catch(err){toast(err.message,true)}});
-\nasync function init(){
+
+async function init(){
  if(!db?.auth)throw new Error('Supabase client failed to load.');
  const sessionResult=await withTimeout(db.auth.getSession(),'Administrator session check');const session=sessionResult?.data?.session;const error=sessionResult?.error;if(error)throw error;if(!session?.user){
    $('loading').innerHTML='Your administrator session was not retained by this browser. <a href="admin.html" style="color:#0b5b86;font-weight:800">Return to sign in</a>. Open the site in Safari or Chrome if you are using an in-app browser.';
