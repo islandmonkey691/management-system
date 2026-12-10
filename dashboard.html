@@ -85,7 +85,7 @@
 <div class="notice">Office records are saved in the protected Student Life database. Status changes are available from each record list.</div></section>
 </main></div>
 <div id="loading" class="empty" style="margin:90px auto">Verifying administrator access…</div><div id="toast" class="notice hidden" style="position:fixed;bottom:18px;right:18px;z-index:20;max-width:360px"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script><script src="assets/supabase-client.js?v=20261211-3"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script><script src="assets/supabase-client.js?v=20261211-4"></script>
 <script>
 const db=window.studentLifeSupabase, $=id=>document.getElementById(id);
 function withTimeout(promise,label,ms=15000){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label+' timed out. Check your connection and reload the dashboard.')),ms)})]).finally(()=>clearTimeout(timer))}
