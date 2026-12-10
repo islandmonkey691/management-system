@@ -46,7 +46,7 @@
 @media(prefers-reduced-motion:reduce){.request-option{transition:none;scroll-behavior:auto}}
 
 /* Campus Highlights slideshow */
-.campus-category-slides{display:grid;grid-template-columns:1fr;gap:18px}.campus-category-block{min-width:0}.campus-category-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;color:#103653;font-size:15px;font-weight:800}.campus-category-title small{font-size:11px;font-weight:600;color:#718096}.campus-category-block .campus-slideshow{position:relative;min-height:290px;border-radius:15px;overflow:hidden;background:#102b46;display:grid;place-items:center}
+.campus-category-slides{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 12px;scrollbar-width:thin;overscroll-behavior-x:contain}.campus-category-block{flex:0 0 min(78%,680px);min-width:0;scroll-snap-align:start}.campus-category-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;color:#103653;font-size:15px;font-weight:800}.campus-category-title small{font-size:11px;font-weight:600;color:#718096}.campus-category-block .campus-slideshow{position:relative;min-height:290px;border-radius:15px;overflow:hidden;background:#102b46;display:grid;place-items:center}
 .campus-slide{position:relative;display:block;width:100%;min-height:290px;color:#fff;text-decoration:none;background:#102b46}
 .campus-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82}
 .campus-slide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071d32d9,#071d3240 85%)}
@@ -59,8 +59,8 @@
 .campus-slide-empty{padding:45px 20px;text-align:center;color:#eaf3fb}
 .campus-gallery-link{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;color:#718096;font-size:12px}
 .campus-gallery-link a{color:#1769aa;font-weight:800;text-decoration:none}
-.campus-gallery-link a:hover{text-decoration:underline}
-@media(max-width:620px){.campus-category-block .campus-slideshow,.campus-slide{min-height:235px}.campus-gallery-link{align-items:flex-start;flex-direction:column}}
+.campus-gallery-link a:hover{text-decoration:underline}.campus-slider-actions{display:flex;align-items:center;gap:8px}.campus-slider-actions button{width:34px;height:34px;border:1px solid #d5e2ec;border-radius:50%;background:#fff;color:#103653;font-size:22px;line-height:1;cursor:pointer}.campus-slider-actions button:hover{background:#eaf3fa}.campus-category-slides::-webkit-scrollbar{height:6px}.campus-category-slides::-webkit-scrollbar-thumb{background:#c5d5e2;border-radius:8px}
+@media(max-width:620px){.campus-category-block{flex-basis:88%}.campus-category-block .campus-slideshow,.campus-slide{min-height:235px}.campus-gallery-link{align-items:flex-start;flex-direction:column}.campus-slider-actions .pill{display:none}.campus-slider-actions button{width:32px;height:32px}}
 /* Public campus content and staff publishing tools */
 .public-page{background:linear-gradient(180deg,#f1f7fc 0%,#f7fafc 45%,#eef5fa 100%)}
 .public-hero{min-height:360px;background-image:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=88');border:1px solid #d9e8f4}.hero-slide-arrow{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:40px;height:40px;border:1px solid #ffffff88;border-radius:50%;background:#071d3288;color:#fff;font-size:25px;cursor:pointer}.hero-slide-arrow.prev{left:15px}.hero-slide-arrow.next{right:15px}.hero-dots{position:absolute;z-index:3;bottom:15px;left:50%;transform:translateX(-50%);display:flex;gap:7px}.hero-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#ffffff80;cursor:pointer}.hero-dots button.active{background:#fff;transform:scale(1.3)}
@@ -111,11 +111,11 @@
 <section class="public-hero" aria-label="Student Life welcome slideshow"><button class="hero-slide-arrow prev" type="button" id="heroPrev" aria-label="Previous slide">‹</button><div class="public-hero-content"><div class="public-kicker">COM-FSM · NATIONAL CAMPUS</div><h1>Your Campus.<br>Your Community.</h1><p>Find Student Life services, submit requests, and stay connected with opportunities and support across campus.</p><a class="hero-cta" href="#studentServices">Explore Student Life Services&nbsp; ↓</a></div><button class="hero-slide-arrow next" type="button" id="heroNext" aria-label="Next slide">›</button><div class="hero-dots" id="heroDots"></div></section>
 
 <section class="public-highlights" aria-labelledby="highlightsHeading">
- <div class="public-highlights-head"><div><h2 id="highlightsHeading">Campus Highlights</h2><p>Photos and moments from our Student Life community.</p></div><span class="pill">Life on Campus</span></div>
+ <div class="public-highlights-head"><div><h2 id="highlightsHeading">Campus Highlights</h2><p>Photos and moments from our Student Life community.</p></div><div class="campus-slider-actions"><span class="pill">Life on Campus</span><button type="button" id="campusSlideLeft" aria-label="Slide categories left">‹</button><button type="button" id="campusSlideRight" aria-label="Slide categories right">›</button></div></div>
  <div class="campus-category-slides" id="publicPhotoGrid" aria-live="polite">
   <div class="campus-slide-empty">Loading campus photo categories…</div>
  </div>
- <div class="campus-gallery-link"><span>Recent moments from across campus</span><a href="campus-photos.html">View All Photos <b aria-hidden="true">→</b></a></div>
+ <div class="campus-gallery-link"><span>Swipe or use the arrows to browse each category.</span></div>
 </section>
 <div class="public-content-grid">
 <div>
@@ -523,6 +523,9 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
     });
    }else{photoHost.innerHTML='<div class="campus-slide-empty">New campus photos will appear here soon.</div>';}
   }
+  const categoryTrack=$("publicPhotoGrid");
+  $("campusSlideLeft")?.addEventListener("click",()=>categoryTrack?.scrollBy({left:-Math.max(320,categoryTrack.clientWidth*.78),behavior:"smooth"}));
+  $("campusSlideRight")?.addEventListener("click",()=>categoryTrack?.scrollBy({left:Math.max(320,categoryTrack.clientWidth*.78),behavior:"smooth"}));
   const annHost=$("publicAnnouncements");
   if(annHost&&!announcements.error){annHost.innerHTML=announcements.data?.length?announcements.data.map(a=>'<article class="public-announcement-card"><div class="announcement-meta"><span class="announcement-tag '+(a.category==="Urgent Notice"?"urgent":"")+'">'+esc(a.category)+'</span><span style="font-size:10px;color:#7b8794">'+new Date(a.publish_at).toLocaleDateString()+'</span></div><strong>'+esc(a.title)+'</strong><p>'+esc(a.body)+'</p>'+(a.image_url?'<img loading="lazy" src="'+esc(a.image_url)+'" alt="'+esc(a.title)+'">':'')+'</article>').join(""):'<div class="announcement-item"><strong>No new announcements</strong><span>Please check back for Student Life updates.</span></div>';}
  }
