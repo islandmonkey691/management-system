@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explore Student Life | COM-FSM</title>
+<style>
+:root{--navy:#102b46;--blue:#1769aa;--ink:#182433;--muted:#68798a;--line:#dfe8f0;--gold:#f2bd58}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6fa;color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--navy);color:#fff;padding:17px max(4%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900}.brand strong{display:block;font-size:14px;line-height:1.25}.brand small{color:#c5d5e3;font-size:11px}
+header a{color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700}
+main{width:min(1120px,92%);margin:34px auto 60px}
+.intro{padding:34px;border-radius:18px;background:linear-gradient(120deg,#0d2b47,#14516b);color:#fff;box-shadow:0 12px 30px #102b4618}
+.kicker{font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:var(--gold);font-weight:850}
+h1{font-size:clamp(29px,5vw,42px);line-height:1.1;margin:10px 0}
+.intro p{max-width:620px;color:#e0eaf3;margin:0}
+.section-head{margin:30px 0 15px}.section-head h2{font-size:21px;color:var(--navy);margin:0 0 4px}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{display:flex;align-items:center;gap:15px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);box-shadow:0 5px 18px #102b4608;transition:.15s}
+.card:hover,.card:focus-visible{border-color:#7eafd5;transform:translateY(-2px);outline:3px solid #1769aa18}
+.icon{width:48px;height:48px;flex:0 0 48px;border-radius:13px;background:#eaf3fb;color:var(--blue);display:grid;place-items:center;font-size:22px;font-weight:800}
+.copy{min-width:0}.copy strong{display:block;color:var(--navy);font-size:15px}.copy span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.arrow{margin-left:auto;color:var(--blue);font-size:22px;font-weight:800}
+.note{margin-top:20px;padding:14px 16px;border:1px solid #e1eaf2;background:#fff;border-radius:11px;color:#657588;font-size:12px}
+footer{text-align:center;color:#82909e;font-size:11px;padding:24px}
+@media(max-width:600px){header{padding:13px 4%}.brand strong{font-size:12px}.brand small{font-size:10px}main{margin:20px auto 40px}.intro{padding:25px 22px}.grid{grid-template-columns:1fr}.card{padding:16px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">SL</div><div><strong>COM-FSM<br>STUDENT LIFE</strong><small>National Campus · Student Services</small></div></div>
+ <a href="index.html">← Main Page</a>
+</header>
+<main>
+ <section class="intro">
+  <div class="kicker">COM-FSM · National Campus</div>
+  <h1>Explore Student Life.</h1>
+  <p>Choose the request category that best matches what you need. Select a service below to open its dedicated form.</p>
+ </section>
+ <div class="section-head"><h2>Request Categories</h2><p>Student Life services and online request forms.</p></div>
+ <section class="grid" aria-label="Student Life request categories">
+  <a class="card" href="previews/public-club-registration/"><span class="icon">♧</span><span class="copy"><strong>Club &amp; Organization Registration</strong><span>Submit a new registration, renewal, or organization update.</span></span><span class="arrow">→</span></a>
+  <a class="card" href="activity-request.html"><span class="icon">▦</span><span class="copy"><strong>Student Activity &amp; Funding Request</strong><span>Submit an activity proposal and funding request.</span></span><span class="arrow">→</span></a>
+  <a class="card" href="previews/public-complaints/"><span class="icon">⚑</span><span class="copy"><strong>Complaint</strong><span>Submit a private concern to the Student Life Office.</span></span><span class="arrow">→</span></a>
+  <a class="card" href="previews/public-other-requests/"><span class="icon">＋</span><span class="copy"><strong>Other Student Life Requests</strong><span>Send a general request that does not fit another category.</span></span><span class="arrow">→</span></a>
+ </section>
+ <div class="note">For help with a form or submission, contact the COM-FSM Student Life Office, National Campus.</div>
+</main>
+<footer>COM-FSM Student Life · National Campus</footer>
+</body>
+</html>
