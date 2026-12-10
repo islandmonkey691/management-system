@@ -232,28 +232,36 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
   if(error){msg("Your sign-in succeeded, but your staff request could not be saved. Contact the Student Life system administrator. "+error.message);return false}
   msg("Staff account request submitted. It is pending administrator approval. You cannot access the dashboard yet.");return true;
  }
- el("staffLoginForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const {data,error}=await client.auth.signInWithPassword({email:el("loginEmail").value.trim().toLowerCase(),password:el("loginPassword").value});
-  if(error)return msg(error.message);
-  const user=data.user;
-  let {data:profile,error:profileError}=await client.from("staff_profiles").select("id,full_name,role,is_active,approval_status").eq("id",user.id).maybeSingle();
-  if(!profile&&!profileError){
-   await createPendingProfile(user,user.user_metadata?.full_name,user.email,user.user_metadata?.staff_id);
-   await client.auth.signOut();return;
+   async function showStaffDashboard(user){
+   let {data:profile,error:profileError}=await client.from("staff_profiles").select("id,full_name,role,is_active,approval_status").eq("id",user.id).maybeSingle();
+   if(!profile&&!profileError){
+    await createPendingProfile(user,user.user_metadata?.full_name,user.email,user.user_metadata?.staff_id);
+    await client.auth.signOut();return false;
+   }
+   if(profileError){msg("Unable to verify your staff access. Please contact the administrator.");await client.auth.signOut();return false}
+   if(!profile.is_active||profile.approval_status==="pending"){msg("Your account is awaiting administrator approval. Please contact the Student Life Office.");await client.auth.signOut();return false}
+   if(profile.role!=="admin"&&profile.role!=="staff"){msg("Your account does not have staff dashboard permission.");await client.auth.signOut();return false}
+   el("staffAuth").style.display="none";
+   document.querySelector(".public-page").style.display="none";
+   document.querySelector(".shell").style.setProperty("display","grid","important");
+   document.querySelector(".user span").textContent=profile.full_name||user.email;
+   const avatar=document.querySelector(".avatar");if(avatar)avatar.textContent=(profile.full_name||"SL").split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
+   const old=document.getElementById("staffLogout");if(!old){const b=document.createElement("button");b.id="staffLogout";b.className="btn secondary";b.textContent="Sign Out";b.addEventListener("click",async()=>{await client.auth.signOut();location.reload()});document.querySelector(".top").appendChild(b)}
+   const notice=document.querySelector(".notice");if(notice)notice.textContent="Staff access verified. Dashboard records are currently in preview mode and are not yet connected to live database storage.";return true;
   }
-  if(profileError){msg("Unable to verify your staff access. Please contact the administrator.");await client.auth.signOut();return}
-  if(!profile.is_active||profile.approval_status==="pending"){msg("Your account is awaiting administrator approval. Please contact the Student Life Office.");await client.auth.signOut();return}
-  if(profile.role!=="admin"&&profile.role!=="staff"){msg("Your account does not have staff dashboard permission.");await client.auth.signOut();return}
-  el("staffAuth").style.display="none";
-  document.querySelector(".public-page").style.display="none";
-  document.querySelector(".shell").style.setProperty("display","grid","important");
-  document.querySelector(".user span").textContent=profile.full_name||user.email;
-  const avatar=document.querySelector(".avatar");if(avatar)avatar.textContent=(profile.full_name||"SL").split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
-  const old=document.getElementById("staffLogout");if(!old){const b=document.createElement("button");b.id="staffLogout";b.className="btn secondary";b.textContent="Sign Out";b.addEventListener("click",async()=>{await client.auth.signOut();location.reload()});document.querySelector(".top").appendChild(b)}
-  const notice=document.querySelector(".notice");if(notice)notice.textContent="Staff access verified. Dashboard records are currently in preview mode and are not yet connected to live database storage.";
- });
- client.auth.getSession().then(async({data})=>{if(data.session){await client.auth.signOut()}});
+  el("staffLoginForm").addEventListener("submit",async e=>{
+   e.preventDefault();
+   const {data,error}=await client.auth.signInWithPassword({email:el("loginEmail").value.trim().toLowerCase(),password:el("loginPassword").value});
+   if(error)return msg(error.message);
+   await showStaffDashboard(data.user);
+  });
+  // Restore the existing Supabase session after refresh; never sign it out on page load.
+  client.auth.getSession().then(async({data,error})=>{
+   if(error||!data.session)return;
+   const {data:verified,error:verifyError}=await client.auth.getUser();
+   if(verifyError||!verified.user){await client.auth.signOut();return;}
+   await showStaffDashboard(verified.user);
+  });
 })();
 </script>
 
