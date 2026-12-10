@@ -107,7 +107,7 @@
    </div>
    <div hidden aria-hidden="true"><span id="activityCount">0</span><span id="outCount">0</span><span id="inCount">0</span><span id="pendingCount">0</span><table><tbody id="recent"></tbody></table></div><div class="notice" id="dashboardNotice">Your workspace is ready. Use the modules above to manage Student Life office work.</div>
   </section>
-  <section class="view" id="requests"><div class="heading"><div><h1>Incoming Public Requests</h1><p>Central inbox for Student Activity &amp; Funding, Club Registration, Complaints, and Other Requests. Review the complete submission, attachments, and status history.</p></div><button class="btn secondary" id="refreshRequests">Refresh</button></div><div class="panel"><div id="onlineRequestList" class="empty">Sign in with an authorized staff account to load submissions.</div></div></section>
+  <section class="view" id="requests"><div class="heading"><div><h1>Incoming Public Requests</h1><p>Central inbox for Student Activity &amp; Funding, Club Registration, Complaints, and Other Requests. Review the complete submission, attachments, current status, and staff review record.</p></div><button class="btn secondary" id="refreshRequests">Refresh</button></div><div class="panel"><div id="onlineRequestList" class="empty">Sign in with an authorized staff account to load submissions.</div></div></section>
   <section class="view" id="activities"><div class="heading"><div><h1>Activity Management</h1><p>Track Student Life programs, events, organizations, and outcomes.</p></div><button class="btn" data-kind="Activity">＋ New Activity</button></div><div class="panel"><h2>Activity Records</h2><div class="sub">Preview records created during this session.</div><div id="activityList" class="empty">No activity records yet.</div></div></section>
   <section class="view" id="outgoing"><div class="heading"><div><h1>Outgoing Correspondence</h1><p>Track letters, requests, recipients, and responses.</p></div><button class="btn" data-kind="Outgoing">＋ New Outgoing</button></div><div class="panel" id="outList" class="empty">No outgoing records yet.</div></section>
   <section class="view" id="incoming"><div class="heading"><div><h1>Incoming Correspondence</h1><p>Register received documents and assign action.</p></div><button class="btn" data-kind="Incoming">＋ Record Received</button></div><div class="panel" id="inList">No incoming records yet.</div></section>
@@ -425,10 +425,16 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
   const file=e.target.closest("button[data-service-file]");
   if(file){const {data,error}=await db.storage.from("student-life-documents").createSignedUrl(file.dataset.serviceFile,300);if(error){alert("Unable to open attachment: "+error.message);return;}window.open(data.signedUrl,"_blank","noopener");return;}
   const b=e.target.closest("button[data-service-review]");if(!b)return;
-  const status=b.dataset.status;let review_notes=null;
-  if(status==="Need Information"||status==="Declined")review_notes=prompt("Add a note for the internal record:")||null;
+  const status=b.dataset.status;
+  const update={status,reviewed_at:new Date().toISOString()};
+  if(status==="Need Information"||status==="Declined"){
+   const note=prompt("Add a note for the internal record:");
+   if(note===null)return;
+   update.review_notes=note.trim()||null;
+  }
   b.disabled=true;const {data:{user}}=await db.auth.getUser();
-  const {error}=await db.from("public_service_requests").update({status,reviewed_at:new Date().toISOString(),reviewed_by:user.id,review_notes}).eq("id",b.dataset.serviceReview);
+  update.reviewed_by=user.id;
+  const {error}=await db.from("public_service_requests").update(update).eq("id",b.dataset.serviceReview);
   if(error){alert("Could not update request: "+error.message);b.disabled=false;return;}
   await refreshAllRequests();
  });
