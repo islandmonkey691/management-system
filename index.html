@@ -50,7 +50,8 @@
 <label>Type of Student Organization<input name="organization_type" required></label>
 <label>Date of request<input name="request_date" type="date" required></label>
 <label class="full">Description of the Activity<textarea name="activity_description" required></textarea></label>
-<label>Date/Time of the Activity<input name="activity_datetime" required placeholder="Date and time"></label>
+<label>Date of Activity<input name="activity_date" type="date" required></label>
+<label>Time of Activity<input name="activity_time" type="time" required></label>
 <label>Anticipated number of participants<input name="participants" type="number" min="0" required></label>
 <label class="full">Complete roster of participants<textarea name="participant_roster" required placeholder="Include the complete roster of participants"></textarea></label>
 <label>Intended Outcome(s) of the Activity<textarea name="outcomes" required placeholder="Why are you doing this activity? What do you hope to achieve? How will this help your club and club participants?"></textarea></label>
@@ -165,7 +166,7 @@ $("activityRequestForm").addEventListener("submit",e=>{
  const data=new FormData(form);
  const labels={
  requester_name:"Requester Full Name",email_address:"Email Address (Requester / Student)",student_id:"Student ID Number",officer_position:"Officer Position / Title",organization:"Name of Recognized Student Organization",organization_type:"Type of Student Organization",request_date:"Date of request",
- activity_description:"Description of the Activity",activity_datetime:"Date/Time of the Activity",participants:"Anticipated number of participants",
+ activity_description:"Description of the Activity",activity_date:"Date of Activity",activity_time:"Time of Activity",participants:"Anticipated number of participants",
  participant_roster:"Complete roster of participants",outcomes:"Intended Outcome(s) of the Activity",benchmarks:"Benchmark(s) for Success",
  assessment:"Type of Assessment (including instrumentation)",funding_details:"Total Fund Assistance Requested",other_assistance:"Other types of assistance requested"
  };
