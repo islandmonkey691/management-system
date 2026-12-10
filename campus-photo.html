@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Photo | COM-FSM Student Life</title>
+<style>
+:root{--navy:#102b46;--blue:#1769aa;--muted:#6b7785;--line:#e1e8ef;--bg:#f3f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#182433;font:14px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--navy);color:#fff;padding:16px max(4%,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:800}.brand small{display:block;color:#c5d6e5;font-weight:400}.back{color:#fff;text-decoration:none;border:1px solid #ffffff55;padding:8px 12px;border-radius:8px;font-weight:700}
+main{width:min(1080px,92%);margin:30px auto 45px}.crumb{font-size:12px;color:var(--muted);margin-bottom:14px}.crumb a{color:var(--blue);text-decoration:none}.photo-panel{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.photo-panel img{display:block;width:100%;max-height:690px;object-fit:contain;background:#0b1e30}.copy{padding:22px 25px}.copy h1{color:var(--navy);font-size:clamp(24px,4vw,36px);margin:0 0 6px}.meta{font-size:12px;color:var(--muted)}.caption{font-size:15px;white-space:pre-wrap;margin:15px 0 0}.state{background:#fff;border:1px solid var(--line);border-radius:12px;padding:35px;text-align:center;color:var(--muted)}footer{text-align:center;color:#7b8794;padding:22px;font-size:11px}
+</style>
+</head>
+<body>
+<header><div class="brand">COM-FSM STUDENT LIFE<small>Campus Highlights · Photo Details</small></div><a class="back" href="campus-photos.html">← All Photos</a></header>
+<main><div class="crumb"><a href="./">Main Page</a> / <a href="campus-photos.html">Campus Photo Gallery</a> / Photo Details</div><section id="photo" class="state">Loading photo…</section></main>
+<footer>COM-FSM Student Life · National Campus</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{
+ const db=window.supabase.createClient("https://tahecyfdkpmiuzihcyrq.supabase.co","sb_publishable_pYxiLwSdA6MpsBTj0gWLjw_aqHxU-Fq");
+ const host=document.getElementById("photo"),id=new URLSearchParams(location.search).get("id");
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ async function load(){
+  if(!id){host.textContent="No photo was selected. Return to the gallery and choose a photo.";return;}
+  const {data,error}=await db.from("student_life_photos").select("title,caption,category,image_url,created_at").eq("id",id).eq("is_published",true).maybeSingle();
+  if(error||!data){host.textContent="This photo is unavailable or is no longer published.";return;}
+  document.title=data.title+" | COM-FSM Student Life";
+  host.className="photo-panel";
+  host.innerHTML='<img src="'+esc(data.image_url)+'" alt="'+esc(data.title)+'"><div class="copy"><h1>'+esc(data.title)+'</h1><div class="meta">'+esc(data.category||"Campus Life")+' · '+new Date(data.created_at).toLocaleDateString()+'</div>'+(data.caption?'<p class="caption">'+esc(data.caption)+'</p>':'')+'</div>';
+ }
+ load();
+})();
+</script>
+</body></html>
