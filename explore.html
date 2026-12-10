@@ -4,206 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#082d49">
-<meta name="description" content="Explore COM-FSM Student Life: campus activities, student organizations, events, services, and student requests.">
+<meta name="description" content="Explore activities, student organizations, residence life, peer leadership, and campus engagement at COM-FSM.">
 <title>Explore Student Life | COM-FSM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#082d49;--blue:#126da7;--sky:#78c7e8;--gold:#e7c879;--ink:#183b56;--muted:#58758c;--pale:#f2f8fd;--line:#d8eaf7}
+:root{--navy:#082d49;--blue:#1676ad;--sky:#78c7e8;--gold:#e7c879;--ink:#183b56;--muted:#58758c;--pale:#f2f8fd;--line:#d8eaf7}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--pale);color:var(--ink);font-family:'DM Sans',sans-serif}
-.topbar{height:70px;background:#e7f3ff;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1160px)/2));border-bottom:1px solid var(--line);gap:14px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#155b91;font-weight:900}.mark{width:42px;height:42px;flex:0 0 42px;object-fit:contain;border-radius:50%;background:#fff;border:2px solid var(--gold);padding:2px}
-.nav{display:flex;gap:8px}.nav a{color:#155b91;text-decoration:none;font-size:12px;font-weight:800;padding:10px 13px;border-radius:999px;background:#dff0ff}
-.hero{background:radial-gradient(ellipse at 15% 10%,#1c7193 0,transparent 36%),linear-gradient(135deg,#061f36,#0b4665 58%,#082d49);color:white;padding:72px 22px 76px;text-align:center;position:relative;overflow:hidden}
-.hero-inner{position:relative;z-index:1;max-width:880px;margin:auto}.eyebrow{font-size:11px;font-weight:800;letter-spacing:2.7px;text-transform:uppercase;color:#ccefff}
+.topbar{height:70px;background:#e7f3ff;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#155b91;font-weight:900;letter-spacing:.2px}
+.mark{width:42px;height:42px;flex:0 0 42px;object-fit:contain;border-radius:50%;background:#fff;border:2px solid #e7c879;padding:2px}
+.back{color:#155b91;text-decoration:none;font-size:13px;font-weight:800;padding:10px 14px;border-radius:999px;background:#dff0ff}
+.hero{background:radial-gradient(ellipse at 15% 10%,#1c7193 0,transparent 36%),linear-gradient(135deg,#061f36,#0b4665 58%,#082d49);color:white;padding:76px 22px 82px;text-align:center;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid #ffffff20;border-radius:50%;right:-230px;bottom:-340px;box-shadow:0 0 0 45px #ffffff08,0 0 0 95px #ffffff05}
+.hero-inner{position:relative;z-index:1;max-width:850px;margin:auto}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:2.7px;text-transform:uppercase;color:#ccefff}
 h1{font:800 clamp(38px,6vw,62px)/1.08 'Playfair Display',serif;letter-spacing:-1.5px;margin:15px 0}
-.hero p{max-width:700px;margin:0 auto;color:#e0f2fa;font-size:16px;line-height:1.8}
-.hero-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:25px}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:11px;padding:12px 17px;background:var(--blue);color:white;text-decoration:none;font-size:12px;font-weight:900;letter-spacing:.5px;cursor:pointer}
-.btn.light{background:#ffffff18;border:1px solid #ffffff66;color:white}.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f1cf79;outline-offset:3px}
-.content{max-width:1160px;margin:auto;padding:56px 22px 76px}.section-head{text-align:center;margin-bottom:27px}.section-head .eyebrow{color:#278bda}
-h2{font:700 clamp(27px,4vw,37px) 'Playfair Display',serif;margin:9px 0;color:#123f61}
-.section-head p{color:var(--muted);font-size:14px;line-height:1.7;margin:0 auto;max-width:680px}
-.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:55px}
-.quick{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;min-height:165px;box-shadow:0 10px 28px #17332f07}
-.quick .ico{width:43px;height:43px;border-radius:13px;background:#eaf5ff;display:grid;place-items:center;font-size:21px}
-.quick h3{font:700 18px 'Playfair Display',serif;color:#123f61;margin:13px 0 6px}.quick p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
-.section{margin-top:54px}.section-top{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}.section-top h2{margin:0}.section-top p{font-size:12px;color:var(--muted);margin:6px 0 0}
-.announcement-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.announcement{background:white;border:1px solid var(--line);border-radius:16px;padding:19px}.announcement .tag{display:inline-block;background:#eaf5ff;color:#126da7;padding:6px 9px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.5px}
-.announcement h3{font:700 18px 'Playfair Display',serif;color:#123f61;margin:12px 0 7px}.announcement p{font-size:13px;line-height:1.7;color:var(--muted);margin:0;white-space:pre-wrap}.announcement time{display:block;color:#8196a5;font-size:10px;margin-top:13px}
-.empty{grid-column:1/-1;background:#fff;border:1px dashed #c9dce9;border-radius:14px;padding:22px;text-align:center;color:#6c8799;font-size:13px}
-.gallery-shell{position:relative}.gallery-track{display:flex;gap:15px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:3px 2px 15px;scrollbar-width:thin}
-.photo{flex:0 0 min(340px,82vw);scroll-snap-align:start;background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 10px 28px #17332f08}
-.photo img{display:block;width:100%;height:220px;object-fit:cover;background:#dceaf3}.photo-info{padding:15px 17px}.photo-info h3{font:700 18px 'Playfair Display',serif;color:#123f61;margin:0 0 5px}.photo-info p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}.photo-controls{display:flex;gap:8px}.photo-controls button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:white;color:#126da7;font-size:18px;cursor:pointer}
-.services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.service{background:white;border:1px solid var(--line);border-radius:17px;padding:21px}.service .ico{font-size:22px}.service h3{font:700 19px 'Playfair Display',serif;color:#123f61;margin:12px 0 7px}.service p{font-size:12px;line-height:1.65;color:var(--muted);margin:0 0 15px}
-.service button{width:100%;border:0;border-radius:10px;padding:11px;background:#eaf5ff;color:#126da7;font-size:11px;font-weight:900;cursor:pointer}
-.request-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,.75fr);gap:20px;align-items:start}
-.form-panel,.help-panel{background:white;border:1px solid var(--line);border-radius:18px;padding:23px;box-shadow:0 10px 28px #17332f07}
-.form-panel h3,.help-panel h3{font:700 22px 'Playfair Display',serif;color:#123f61;margin:0 0 6px}.form-panel>p,.help-panel p{font-size:12px;color:var(--muted);line-height:1.65}
-label{display:block;font-size:11px;font-weight:800;color:#365b75;margin:14px 0 6px}
-input,select,textarea{width:100%;border:1px solid #cbdfea;border-radius:10px;background:#f8fbfd;padding:11px 12px;font:13px 'DM Sans',sans-serif;color:#183b56}
-textarea{min-height:110px;resize:vertical}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.span2{grid-column:1/-1}
-.submit{width:100%;margin-top:18px;background:#126da7;color:white;border:0;border-radius:11px;padding:13px;font-size:12px;font-weight:900;letter-spacing:.5px;cursor:pointer}
-.submit:disabled{opacity:.6;cursor:wait}.form-message{display:none;margin-top:14px;padding:12px;border-radius:10px;font-size:12px;line-height:1.6}.form-message.show{display:block}.form-message.success{background:#edf9f1;border:1px solid #ccebd5;color:#24643b}.form-message.error{background:#fff1f1;border:1px solid #f0c7c7;color:#8c3030}
-.help-panel{background:#e7f3ff}.help-panel ul{padding-left:18px;color:#426985;font-size:12px;line-height:1.9}
+.hero p{max-width:680px;margin:0 auto;color:#e0f2fa;font-size:16px;line-height:1.8}
+.hero-tag{display:inline-block;margin-top:25px;padding:10px 16px;border:1px solid #ffffff55;border-radius:999px;color:#f4dfaa;font-size:11px;font-weight:800;letter-spacing:1.4px}
+.content{max-width:1120px;margin:auto;padding:65px 22px 78px}
+.section-head{text-align:center;margin-bottom:30px}
+.section-head h2{font:700 clamp(28px,4vw,38px) 'Playfair Display',serif;margin:9px 0;color:#123f61}
+.section-head p{color:var(--muted);font-size:14px;line-height:1.7;margin:0 auto;max-width:650px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.card{background:white;border:1px solid var(--line);border-radius:19px;padding:24px;box-shadow:0 12px 32px #17332f08;min-height:220px;display:flex;flex-direction:column}
+.icon{width:47px;height:47px;border-radius:15px;background:#eaf5ff;display:grid;place-items:center;font-size:23px}
+.card h3{font:700 21px 'Playfair Display',serif;color:#123f61;margin:18px 0 8px}
+.card p{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 18px}
+.card a{margin-top:auto;color:#126da7;text-decoration:none;font-size:12px;font-weight:900;letter-spacing:.5px}
+.card a:hover{text-decoration:underline}
+.callout{margin-top:34px;border-radius:22px;background:#e3f2fc;border:1px solid #cfe6f5;padding:30px;text-align:center}
+.callout h2{font:700 26px 'Playfair Display',serif;color:#123f61;margin:0 0 8px}
+.callout p{color:var(--muted);font-size:14px;line-height:1.7;margin:0 auto 18px;max-width:620px}
+.contact-link{display:inline-block;background:#126da7;color:white;text-decoration:none;padding:12px 20px;border-radius:11px;font-size:12px;font-weight:900;letter-spacing:.6px}
 footer{background:#e7f3ff;color:#426985;text-align:center;padding:24px 16px;font-size:12px}
-@media(max-width:850px){.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.announcement-list{grid-template-columns:repeat(2,minmax(0,1fr))}.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.topbar{height:62px;padding:0 13px}.brand{font-size:12px}.mark{width:35px;height:35px}.nav a{font-size:10px;padding:9px 10px}.nav a.admin{display:none}.hero{padding:53px 17px 58px}.hero p{font-size:14px}.content{padding:43px 15px 58px}.quick-grid,.announcement-list,.services-grid{grid-template-columns:1fr 1fr;gap:10px}.quick{padding:15px;min-height:150px}.quick h3{font-size:16px}.section-top{align-items:center}.request-wrap{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.span2{grid-column:auto}.form-panel,.help-panel{padding:19px}}
-@media(max-width:390px){.quick-grid,.announcement-list,.services-grid{grid-template-columns:1fr}}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:64px 20px 70px}}
+@media(max-width:560px){.topbar{height:62px;padding:0 15px}.brand{font-size:13px}.mark{width:34px;height:34px}.back{font-size:12px;padding:9px 12px}.hero{padding:54px 18px 60px}.hero p{font-size:14px}.content{padding:48px 16px 58px}.grid{grid-template-columns:1fr;gap:12px}.card{min-height:0;padding:21px}.callout{padding:24px 18px}}
 </style>
 </head>
 <body>
 <header class="topbar">
-<a class="brand" href="index.html"><img class="mark" src="assets/comfsm-seal.png" alt="COM-FSM official seal"><span>COM-FSM | Student Life</span></a>
-<nav class="nav" aria-label="Main navigation"><a href="index.html">← Home</a><a class="admin" href="admin.html">Staff Login</a></nav>
+<a class="brand" href="index.html"><img class="mark" src="assets/comfsm-seal.jpg" alt="COM-FSM official seal"><span>COM-FSM | Student Life</span></a>
+<nav style="display:flex;gap:8px;align-items:center"><a class="back" href="index.html">← Main page</a><a class="back" href="admin.html">Admin Login</a></nav>
 </header>
 <main>
 <section class="hero">
 <div class="hero-inner">
 <div class="eyebrow">College of Micronesia–FSM</div>
 <h1>Explore Student Life</h1>
-<p>Discover your community, find opportunities, celebrate campus life, and connect with the Student Life team. Your college experience is more than the classroom.</p>
-<div class="hero-actions"><a class="btn" href="#services">EXPLORE OPPORTUNITIES ↓</a><a class="btn light" href="#requests">SUBMIT A REQUEST</a></div>
+<p>There is more to college than classes. Find your community, discover new interests, build leadership skills, and make memories through the many ways to get involved at COM-FSM.</p>
+<div class="hero-tag">CONNECT · PARTICIPATE · LEAD · GROW</div>
 </div>
 </section>
-<div class="content">
-<section aria-labelledby="discover-title">
-<div class="section-head"><div class="eyebrow">Discover</div><h2 id="discover-title">Find your place on campus</h2><p>Connect with people, build skills, and make meaningful memories through COM-FSM Student Life.</p></div>
-<div class="quick-grid">
-<article class="quick"><div class="ico">🎉</div><h3>Activities & Events</h3><p>Workshops, celebrations, wellness programs, cultural activities, and campus events.</p></article>
-<article class="quick"><div class="ico">🤝</div><h3>Clubs & Organizations</h3><p>Join a student organization, meet people with shared interests, or start a club.</p></article>
-<article class="quick"><div class="ico">🏡</div><h3>Residence Life</h3><p>Build friendships and help create a respectful, supportive residence community.</p></article>
-<article class="quick"><div class="ico">🌱</div><h3>Leadership & Peer Coaches</h3><p>Grow your leadership skills and support fellow students across campus.</p></article>
+<section class="content">
+<div class="section-head">
+<div class="eyebrow" style="color:#278bda">Find your place</div>
+<h2>Make the most of campus life</h2>
+<p>Explore the programs and opportunities supported by Student Life. Choose an area to learn more or connect with the Student Life team.</p>
+</div>
+<div class="grid">
+<article class="card"><div class="icon" aria-hidden="true">🎉</div><h3>Activities & Events</h3><p>Take part in campus celebrations, workshops, cultural activities, wellness programs, and events that bring students together.</p><a href="mailto:stepmara@comfsm.edu.fm?subject=Student%20Life%20Activities%20and%20Events">LEARN ABOUT EVENTS →</a></article>
+<article class="card"><div class="icon" aria-hidden="true">🤝</div><h3>Clubs & Organizations</h3><p>Meet people with shared interests, join a student organization, or start a club and turn your ideas into action.</p><a href="mailto:stepmara@comfsm.edu.fm?subject=Student%20Clubs%20and%20Organizations">GET INVOLVED →</a></article>
+<article class="card"><div class="icon" aria-hidden="true">🏡</div><h3>Residence Life</h3><p>Build friendships, take part in residence hall activities, and help create a respectful, supportive living community.</p><a href="mailto:stepmara@comfsm.edu.fm?subject=Residence%20Life">RESIDENCE LIFE →</a></article>
+<article class="card"><div class="icon" aria-hidden="true">🌱</div><h3>Peer Coaches</h3><p>Grow as a student leader while supporting fellow students through encouragement, connection, and peer engagement.</p><a href="mailto:stepmara@comfsm.edu.fm?subject=Peer%20Coaches%20Program">BECOME A PEER COACH →</a></article>
+<article class="card"><div class="icon" aria-hidden="true">🎓</div><h3>Student Leadership</h3><p>Develop confidence, teamwork, and responsibility through student leadership opportunities and campus representation.</p><a href="mailto:stepmara@comfsm.edu.fm?subject=Student%20Leadership">EXPLORE LEADERSHIP →</a></article>
+<article class="card"><div class="icon" aria-hidden="true">🌊</div><h3>Campus Engagement</h3><p>Connect with your campus community, volunteer, share your voice, and help make COM-FSM a welcoming place for everyone.</p><a href="mailto:stepmara@comfsm.edu.fm?subject=Campus%20Engagement">GET CONNECTED →</a></article>
+</div>
+<div class="callout">
+<h2>Have an idea or want to get involved?</h2>
+<p>The Student Life team is here to help you find an opportunity, connect with a club, or bring a positive idea to campus.</p>
+<a class="contact-link" href="mailto:stepmara@comfsm.edu.fm?subject=COM-FSM%20Student%20Life%20Inquiry">CONTACT STUDENT LIFE</a>
 </div>
 </section>
-<section class="section" id="announcements" aria-labelledby="announcements-title">
-<div class="section-top"><div><div class="eyebrow" style="color:#278bda">Stay informed</div><h2 id="announcements-title">Announcements & Updates</h2><p>Current notices shared by the Student Life team.</p></div></div>
-<div class="announcement-list" id="announcement-list"><div class="empty">Loading Student Life announcements…</div></div>
-</section>
-<section class="section" id="gallery" aria-labelledby="gallery-title">
-<div class="section-top"><div><div class="eyebrow" style="color:#278bda">Campus memories</div><h2 id="gallery-title">Student Life Gallery</h2><p>Moments, organizations, activities, and campus community highlights.</p></div><div class="photo-controls"><button type="button" id="gallery-prev" aria-label="Scroll gallery left">‹</button><button type="button" id="gallery-next" aria-label="Scroll gallery right">›</button></div></div>
-<div class="gallery-shell"><div class="gallery-track" id="gallery-track"><div class="empty">Loading campus photos…</div></div></div>
-</section>
-<section class="section" id="services" aria-labelledby="services-title">
-<div class="section-head"><div class="eyebrow" style="color:#278bda">Student services</div><h2 id="services-title">How can Student Life help?</h2><p>Choose the request that best matches what you need. Submissions go directly to the Student Life review queue.</p></div>
-<div class="services-grid">
-<article class="service"><div class="ico">🏛️</div><h3>Club & Organization Registration</h3><p>Register a new student organization or send information about your club.</p><button type="button" data-request="club_registration">START REGISTRATION →</button></article>
-<article class="service"><div class="ico">📋</div><h3>Student Activity & Funding Request</h3><p>Submit an activity proposal and funding request for Student Life review.</p><button type="button" data-request="activity_funding">SUBMIT PROPOSAL →</button></article>
-<article class="service"><div class="ico">💬</div><h3>Complaint or Concern</h3><p>Share a concern with Student Life for review and appropriate follow-up.</p><button type="button" data-request="complaint">SHARE A CONCERN →</button></article>
-<article class="service"><div class="ico">📝</div><h3>Other Student Life Requests</h3><p>Ask a question or request assistance with another Student Life matter.</p><button type="button" data-request="other_request">MAKE A REQUEST →</button></article>
-<article class="service"><div class="ico">🎓</div><h3>Student Leadership</h3><p>Ask about leadership, student representation, peer coaching, and volunteering.</p><button type="button" data-request="other_request" data-topic="Student leadership opportunity">EXPLORE LEADERSHIP →</button></article>
-<article class="service"><div class="ico">🌊</div><h3>Campus Engagement</h3><p>Share an idea, suggest an event, or find a way to participate in campus life.</p><button type="button" data-request="other_request" data-topic="Campus engagement idea">SHARE AN IDEA →</button></article>
-</div>
-</section>
-<section class="section" id="requests" aria-labelledby="requests-title">
-<div class="section-head"><div class="eyebrow" style="color:#278bda">We're here to help</div><h2 id="requests-title">Student Request Portal</h2><p>Complete the form below. Required fields are marked, and your submission will be sent securely to Student Life.</p></div>
-<div class="request-wrap">
-<section class="form-panel">
-<h3 id="form-title">Submit a request</h3><p id="form-description">Select a request type and provide enough information for the Student Life team to assist you.</p>
-<form id="request-form">
-<div class="fields">
-<div><label for="request-type">Request type *</label><select id="request-type" required><option value="club_registration">Club & Organization Registration</option><option value="activity_funding">Student Activity & Funding Request</option><option value="complaint">Complaint or Concern</option><option value="other_request">Other Student Life Request</option></select></div>
-<div><label for="campus">Campus *</label><select id="campus" required><option value="">Select campus</option><option>National</option><option>Chuuk</option><option>Kosrae</option><option>Pohnpei</option><option>Yap</option><option>CTEC</option><option>FMI</option></select></div>
-<div><label for="student-name">Full name *</label><input id="student-name" name="student-name" autocomplete="name" required maxlength="120" placeholder="Your full name"></div>
-<div><label for="student-id">Student ID</label><input id="student-id" name="student-id" maxlength="40" placeholder="Your student ID (if applicable)"></div>
-<div><label for="student-email">Email address *</label><input id="student-email" name="student-email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></div>
-<div><label for="organization">Club / organization</label><input id="organization" name="organization" maxlength="150" placeholder="If applicable"></div>
-<div class="span2"><label for="subject">Subject / activity title *</label><input id="subject" name="subject" required maxlength="180" placeholder="Briefly describe your request"></div>
-<div><label for="activity-date">Proposed activity date</label><input id="activity-date" name="activity-date" type="date"></div>
-<div><label for="estimated-budget">Estimated budget (USD)</label><input id="estimated-budget" name="estimated-budget" type="number" min="0" step="0.01" placeholder="0.00"></div>
-<div class="span2"><label for="details">Details *</label><textarea id="details" name="details" required maxlength="5000" placeholder="Tell us what you need, the purpose, and any important details."></textarea></div>
-<div class="span2"><label for="contact-preference">Preferred way to contact you</label><select id="contact-preference"><option>Email</option><option>College phone / office contact</option></select></div>
-</div>
-<button class="submit" id="submit-request" type="submit">SUBMIT TO STUDENT LIFE</button>
-<div class="form-message" id="form-message" role="status" aria-live="polite"></div>
-</form>
-</section>
-<aside class="help-panel"><h3>Before you submit</h3><p>Help us process your request faster by including clear and complete information.</p><ul><li>Use your active college email address.</li><li>Choose the correct campus and request category.</li><li>For activity proposals, include the purpose, date, location, participants, and estimated costs in the details.</li><li>For complaints, share facts and relevant dates. Avoid including unnecessary sensitive information.</li><li>Student Life may contact you if additional information is needed.</li></ul><p><strong>Need direct assistance?</strong><br><a href="mailto:stepmara@comfsm.edu.fm" style="color:#126da7;font-weight:800">Contact Student Life</a></p></aside>
-</div>
-</section>
-</div>
 </main>
 <footer>COM-FSM | Student Life<br><span style="opacity:.75">Student Engagement & Campus Life</span></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
-<script src="assets/supabase-client.js"></script>
-<script>
-const db=window.studentLifeSupabase;
-const announcements=document.getElementById('announcement-list');
-const gallery=document.getElementById('gallery-track');
-const form=document.getElementById('request-form');
-const typeSelect=document.getElementById('request-type');
-const message=document.getElementById('form-message');
-const submitButton=document.getElementById('submit-request');
-function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function showEmpty(target,text){target.innerHTML='<div class="empty">'+escapeHtml(text)+'</div>';}
-async function loadAnnouncements(){
- const {data,error}=await db.from('student_life_announcements').select('id,title,body,category,publish_at').eq('is_published',true).lte('publish_at',new Date().toISOString()).or('expires_at.is.null,expires_at.gt.'+new Date().toISOString()).order('publish_at',{ascending:false}).limit(9);
- if(error){showEmpty(announcements,'Announcements are temporarily unavailable. Please check again later.');return;}
- if(!data?.length){showEmpty(announcements,'No new announcements at this time. Check back for upcoming Student Life updates.');return;}
- announcements.innerHTML=data.map(item=>'<article class="announcement"><span class="tag">'+escapeHtml(item.category)+'</span><h3>'+escapeHtml(item.title)+'</h3><p>'+escapeHtml(item.body)+'</p><time>'+new Date(item.publish_at).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})+'</time></article>').join('');
-}
-async function loadGallery(){
- const {data,error}=await db.from('student_life_photos').select('id,title,caption,category,image_url,display_order').eq('is_published',true).order('display_order',{ascending:true}).order('created_at',{ascending:false}).limit(30);
- if(error){showEmpty(gallery,'The photo gallery is temporarily unavailable.');return;}
- if(!data?.length){showEmpty(gallery,'Student Life photos will appear here when they are published.');return;}
- gallery.innerHTML=data.map(photo=>'<article class="photo"><img src="'+escapeHtml(photo.image_url)+'" alt="'+escapeHtml(photo.title)+'" loading="lazy"><div class="photo-info"><h3>'+escapeHtml(photo.title)+'</h3><p>'+escapeHtml(photo.caption||photo.category||'COM-FSM Student Life')+'</p></div></article>').join('');
-}
-document.getElementById('gallery-prev').addEventListener('click',()=>gallery.scrollBy({left:-350,behavior:'smooth'}));
-document.getElementById('gallery-next').addEventListener('click',()=>gallery.scrollBy({left:350,behavior:'smooth'}));
-function selectRequest(type,topic){
- typeSelect.value=type;
- if(topic)document.getElementById('subject').value=topic;
- document.getElementById('requests').scrollIntoView({behavior:'smooth'});
- document.getElementById('subject').focus({preventScroll:true});
-}
-document.querySelectorAll('[data-request]').forEach(button=>button.addEventListener('click',()=>selectRequest(button.dataset.request,button.dataset.topic||'')));
-typeSelect.addEventListener('change',()=>{
- const descriptions={
- club_registration:'Provide your proposed organization name, purpose, membership plans, and advisor information if available.',
- activity_funding:'Describe the proposed activity, objectives, date, location, expected participants, and itemized estimated costs.',
- complaint:'Describe your concern clearly, including relevant dates and what assistance or follow-up you are requesting.',
- other_request:'Tell us what assistance, information, or support you are requesting from Student Life.'
- };
- document.getElementById('form-description').textContent=descriptions[typeSelect.value];
-});
-form.addEventListener('submit',async event=>{
- event.preventDefault();
- submitButton.disabled=true;submitButton.textContent='SUBMITTING…';message.className='form-message';message.textContent='';
- try{
-  const type=typeSelect.value;
-  const name=document.getElementById('student-name').value.trim();
-  const email=document.getElementById('student-email').value.trim();
-  const campus=document.getElementById('campus').value;
-  const subject=document.getElementById('subject').value.trim();
-  const details=document.getElementById('details').value.trim();
-  const year=new Date().getFullYear();
-  const token=crypto.randomUUID().replace(/-/g,'').slice(0,8).toUpperCase();
-  let result;
-  if(type==='activity_funding'){
-   const reference='SL-REQ-'+year+'-'+token;
-   const payload={request_type:'activity_funding',submitter_name:name,submitter_email:email,student_id:document.getElementById('student-id').value.trim()||null,campus,organization:document.getElementById('organization').value.trim()||null,subject,activity_date:document.getElementById('activity-date').value||null,estimated_budget:document.getElementById('estimated-budget').value||null,details,contact_preference:document.getElementById('contact-preference').value,submitted_via:'Explore Student Life'};
-   result=await db.from('student_activity_requests').insert({reference_no:reference,request_data:payload,roster_path:'public-intake/no-attachment',status:'Submitted'});
-   if(!result.error)result.reference=reference;
-  }else{
-   const reference='SL-'+year+'-'+token;
-   const payload={campus,organization:document.getElementById('organization').value.trim()||null,subject,details,activity_date:document.getElementById('activity-date').value||null,estimated_budget:document.getElementById('estimated-budget').value||null,contact_preference:document.getElementById('contact-preference').value,submitted_via:'Explore Student Life'};
-   result=await db.from('public_service_requests').insert({reference_no:reference,request_type:type,submitter_name:name,submitter_email:email,student_id:document.getElementById('student-id').value.trim()||null,request_data:payload,status:'Submitted'});
-   if(!result.error)result.reference=reference;
-  }
-  if(result.error)throw result.error;
-  message.className='form-message success show';
-  message.textContent='Your request was submitted successfully. Reference number: '+result.reference+'. Please save this number for your records.';
-  form.reset();typeSelect.dispatchEvent(new Event('change'));
- }catch(error){
-  message.className='form-message error show';
-  message.textContent='We could not submit your request. '+(error.message||'Please try again or contact Student Life.');
- }finally{submitButton.disabled=false;submitButton.textContent='SUBMIT TO STUDENT LIFE';}
-});
-loadAnnouncements();loadGallery();
-</script>
 </body>
 </html>
