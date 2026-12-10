@@ -62,74 +62,87 @@ const supabase = window.studentLifeSupabase;
 const form = document.getElementById('login-form');
 const button = document.getElementById('submit-button');
 const notice = document.getElementById('notice');
-function showNotice(message, type='error') {
+let redirecting = false;
+
+function showNotice(message, type = 'error') {
   notice.textContent = message;
   notice.className = 'notice ' + type;
 }
-if (!supabase || !supabase.auth) {
-  showNotice('The secure sign-in service did not load. Please refresh this page. If this message remains, contact Student Life support.', 'error');
-  button.disabled = true;
+
+function setBusy(busy) {
+  button.disabled = busy;
+  button.textContent = busy ? 'CHECKING ACCESS…' : 'SIGN IN SECURELY';
 }
-async function routeIfAdmin() {
-  if (!supabase) return;
-  const { data: { session }, error } = await supabase.auth.getSession();
-  if (error) {
-    // Remove an expired/revoked browser token so it cannot poison the next login.
-    try { window.localStorage.removeItem('comfsm-student-life-auth'); } catch (_) {}
-    return;
-  }
-  if (!session?.user) return;
-  const { data: profile, error: profileError } = await supabase.from('staff_profiles')
+
+async function verifyAdministrator(user) {
+  if (!user?.id) throw new Error('Your sign-in did not return a valid user session.');
+  const { data: profile, error } = await supabase
+    .from('staff_profiles')
     .select('role,is_active,approval_status')
-    .eq('id', session.user.id).maybeSingle();
-  if (profileError) {
-    showNotice('Your saved session was found, but administrator access could not be verified. Please tap Sign In to continue.', 'info');
-    return;
+    .eq('id', user.id)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error('Your password was accepted, but Student Life could not verify your administrator profile: ' + error.message);
   }
-  if (profile?.role === 'admin' && profile.is_active === true && profile.approval_status === 'approved') {
-    showNotice('Access verified. Opening your dashboard…', 'info');
-    location.href = 'dashboard.html';
+  if (!profile || profile.role !== 'admin' || profile.is_active !== true || profile.approval_status !== 'approved') {
+    await supabase.auth.signOut({ scope: 'local' });
+    throw new Error('This account is not approved for Student Life administrator access.');
   }
+  return profile;
 }
-const sessionCheck = routeIfAdmin().catch(error => showNotice('Unable to check your saved session: ' + (error.message || 'Please sign in again.')));
+
+if (!supabase?.auth) {
+  showNotice('The secure sign-in service did not load. Reload this page. If the problem continues, contact Student Life support.');
+  setBusy(true);
+} else {
+  // Restore an existing valid session without racing the sign-in form.
+  (async () => {
+    try {
+      const { data: { session }, error } = await supabase.auth.getSession();
+      if (error) throw error;
+      if (!session?.user) return;
+      await verifyAdministrator(session.user);
+      redirecting = true;
+      showNotice('Administrator access verified. Opening your dashboard…', 'info');
+      window.location.replace(new URL('dashboard.html', window.location.href).href);
+    } catch (error) {
+      // A stale browser session must never block a fresh password sign-in.
+      try { await supabase.auth.signOut({ scope: 'local' }); } catch (_) {}
+      showNotice('Please sign in to continue.', 'info');
+    }
+  })();
+}
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (redirecting || !supabase?.auth) return;
+
   const email = document.getElementById('admin-email').value.trim();
   const password = document.getElementById('admin-password').value;
   if (!email || !password) {
-    showNotice('Please enter both your administrator email and password.');
+    showNotice('Enter your administrator email and password.');
     return;
   }
-  if (!supabase || !supabase.auth) {
-    showNotice('The secure sign-in service is unavailable. Refresh this page and try again.');
-    return;
-  }
-  button.disabled = true;
-  button.textContent = 'CHECKING ACCESS…';
-  showNotice('Connecting securely and checking your administrator access…', 'info');
+
+  setBusy(true);
+  showNotice('Signing in and verifying administrator access…', 'info');
+
   try {
-    // Wait for the initial session check, then discard this app's stale local
-    // auth cache before creating a fresh password session.
-    await sessionCheck;
-    try { window.localStorage.removeItem('comfsm-student-life-auth'); } catch (_) {}
+    // Do not edit Supabase's localStorage directly: doing so leaves the SDK's
+    // in-memory session out of sync and can cause a login/redirect loop.
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) throw error;
+
     const user = data.user || data.session?.user;
-    if (!user) throw new Error('Sign-in completed, but no user session was returned. Please try again.');
-    const { data: profile, error: profileError } = await supabase.from('staff_profiles')
-      .select('role,is_active,approval_status')
-      .eq('id', user.id).maybeSingle();
-    if (profileError) throw new Error('Your sign-in worked, but your administrator profile could not be checked: ' + profileError.message);
-    if (!profile || profile.role !== 'admin' || profile.is_active !== true || profile.approval_status !== 'approved') {
-      await supabase.auth.signOut({ scope: 'local' });
-      throw new Error('Your administrator profile is not active and approved. Please contact Student Life.');
-    }
-    showNotice('Access verified. Opening your dashboard…', 'info');
-    location.href = 'dashboard.html';
+    await verifyAdministrator(user);
+
+    redirecting = true;
+    showNotice('Administrator access verified. Opening your dashboard…', 'info');
+    window.location.replace(new URL('dashboard.html', window.location.href).href);
   } catch (error) {
-    showNotice(error.message || 'Sign-in failed. Please check your details and try again.');
-    button.disabled = false;
-    button.textContent = 'SIGN IN SECURELY';
+    showNotice(error?.message || 'Sign-in failed. Check your details and try again.');
+    setBusy(false);
   }
 });
 </script>
