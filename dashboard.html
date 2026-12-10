@@ -87,7 +87,7 @@
 <div id="loading" class="empty" style="margin:90px auto">Verifying administrator access…</div><div id="toast" class="notice hidden" style="position:fixed;bottom:18px;right:18px;z-index:20;max-width:360px"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script><script src="assets/supabase-client.js?v=20261211-3"></script>
 <script>
-const db=window.studentLifeSupabase, $=id=>document.getElementById(id);
+const db=window.studentLifeSupabase, $=id=>document.getElementById(id);\nfunction withTimeout(promise,label,ms=15000){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label+' timed out. Check your connection and reload the dashboard.')),ms)})]).finally(()=>clearTimeout(timer))}
 let cache={requests:[],activityRequests:[],notices:[],activities:[],photos:[],articles:[]},currentUser=null;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=v=>v?new Date(v).toLocaleString():'—';
@@ -169,15 +169,15 @@ $('log-form').addEventListener('submit',async e=>{e.preventDefault();try{const {
 $('follow-form').addEventListener('submit',async e=>{e.preventDefault();try{const {error}=await db.from('follow_ups').insert({related_type:$('fol-type').value,subject:$('fol-subject').value.trim(),follow_up_date:$('fol-date').value,action_taken:$('fol-action').value.trim()||null,created_by:currentUser.id});if(error)throw error;$('follow-form').reset();toast('Follow-up added.');await loadOfficeRecords();await refreshOverview()}catch(err){toast(err.message,true)}});
 \nasync function init(){
  if(!db?.auth)throw new Error('Supabase client failed to load.');
- const {data:{session},error}=await db.auth.getSession();if(error)throw error;if(!session?.user){
+ const sessionResult=await withTimeout(db.auth.getSession(),'Administrator session check');const session=sessionResult?.data?.session;const error=sessionResult?.error;if(error)throw error;if(!session?.user){
    $('loading').innerHTML='Your administrator session was not retained by this browser. <a href="admin.html" style="color:#0b5b86;font-weight:800">Return to sign in</a>. Open the site in Safari or Chrome if you are using an in-app browser.';
    return;
  }
- currentUser=session.user;const {data:profile,error:pe}=await db.from('staff_profiles').select('full_name,role,is_active,approval_status').eq('id',currentUser.id).maybeSingle();if(pe)throw pe;
+ currentUser=session.user;const profileResult=await withTimeout(db.from('staff_profiles').select('full_name,role,is_active,approval_status').eq('id',currentUser.id).maybeSingle(),'Administrator profile verification');const profile=profileResult.data;const pe=profileResult.error;if(pe)throw pe;
  if(!profile||profile.role!=='admin'||profile.is_active!==true||profile.approval_status!=='approved'){await db.auth.signOut({scope:'local'});location.replace('admin.html');return}
  $('admin-label').textContent=profile.full_name||currentUser.email||'Administrator';$('loading').classList.add('hidden');$('workspace').classList.remove('hidden');
  try{await refreshOverview();await loadOfficeRecords();$('connection-status').textContent='Connected. Dashboard data is live.'}catch(e){$('connection-status').textContent='Connected, but some overview data could not load: '+e.message;$('connection-status').classList.add('error')}
 }
 $('signout-button').addEventListener('click',async()=>{await db.auth.signOut({scope:'local'});location.replace('admin.html')});
-init().catch(e=>{$('loading').textContent='Dashboard could not load: '+e.message;console.error(e)});
+init().catch(e=>{$('loading').innerHTML='Administrator verification could not finish: '+esc(e.message)+' <a href="admin.html" style="color:#0b5b86;font-weight:800">Return to sign in</a>.';console.error(e)});
 </script></body></html>
