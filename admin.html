@@ -73,7 +73,12 @@ if (!supabase || !supabase.auth) {
 async function routeIfAdmin() {
   if (!supabase) return;
   const { data: { session }, error } = await supabase.auth.getSession();
-  if (error || !session?.user) return;
+  if (error) {
+    // Remove an expired/revoked browser token so it cannot poison the next login.
+    try { window.localStorage.removeItem('comfsm-student-life-auth'); } catch (_) {}
+    return;
+  }
+  if (!session?.user) return;
   const { data: profile, error: profileError } = await supabase.from('staff_profiles')
     .select('role,is_active,approval_status')
     .eq('id', session.user.id).maybeSingle();
@@ -86,7 +91,7 @@ async function routeIfAdmin() {
     location.href = 'dashboard.html';
   }
 }
-routeIfAdmin().catch(error => showNotice('Unable to check your saved session: ' + (error.message || 'Please sign in again.')));
+const sessionCheck = routeIfAdmin().catch(error => showNotice('Unable to check your saved session: ' + (error.message || 'Please sign in again.')));
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const email = document.getElementById('admin-email').value.trim();
@@ -103,6 +108,10 @@ form.addEventListener('submit', async (event) => {
   button.textContent = 'CHECKING ACCESS…';
   showNotice('Connecting securely and checking your administrator access…', 'info');
   try {
+    // Wait for the initial session check, then discard this app's stale local
+    // auth cache before creating a fresh password session.
+    await sessionCheck;
+    try { window.localStorage.removeItem('comfsm-student-life-auth'); } catch (_) {}
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) throw error;
     const user = data.user || data.session?.user;
