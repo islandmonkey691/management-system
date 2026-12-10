@@ -13,11 +13,11 @@
 :root{--navy:#082d49;--blue:#1676ad;--sky:#78c7e8;--gold:#e7c879;--white:#fff;--muted:#d8eaf3}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:'DM Sans',sans-serif;background:#082d49;color:var(--white)}
-.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:54px 20px 76px;background:radial-gradient(ellipse at 18% 18%,#1c7193 0,transparent 34%),radial-gradient(ellipse at 85% 82%,#0c5b79 0,transparent 38%),linear-gradient(145deg,#061f36,#0b4665 58%,#082d49)}
-.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;pointer-events:none}
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;position:relative;isolation:isolate;overflow:hidden;padding:54px 20px 88px;background:#082d49}.hero-slides{position:absolute;inset:0;z-index:-2}.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.8s ease-in-out;will-change:opacity}.hero-slide.active{opacity:1}.hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,rgba(3,23,41,.78),rgba(4,35,57,.53) 52%,rgba(2,24,42,.72))}.slide-controls{position:absolute;z-index:3;left:0;right:0;bottom:52px;display:flex;align-items:center;justify-content:center;gap:12px}.slide-arrow{width:35px;height:35px;border:1px solid #ffffff80;border-radius:50%;background:#082d49a8;color:#fff;font-size:19px;cursor:pointer;backdrop-filter:blur(7px)}.slide-arrow:hover{background:#126da7}.slide-dots{display:flex;align-items:center;gap:7px}.slide-dot{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#ffffff80;cursor:pointer}.slide-dot.active{width:21px;border-radius:8px;background:#e7c879}.slide-arrow:focus-visible,.slide-dot:focus-visible{outline:2px solid #e7c879;outline-offset:3px}
+.hero:before,.hero:after{content:"";position:absolute;z-index:1;border:1px solid #ffffff18;border-radius:50%;pointer-events:none}
 .hero:before{width:650px;height:650px;right:-210px;top:-300px;box-shadow:0 0 0 45px #ffffff08,0 0 0 95px #ffffff05}
 .hero:after{width:480px;height:480px;left:-230px;bottom:-280px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05}
-.hero-content{position:relative;z-index:1;width:min(100%,680px);text-align:center}
+.hero-content{position:relative;z-index:2;width:min(100%,680px);text-align:center}
 .brand-mark{width:94px;height:94px;margin:0 auto 20px;display:block;object-fit:contain;border-radius:50%;background:#fff;border:3px solid #e7c879;padding:5px;filter:drop-shadow(0 8px 18px #00172755)}
 .eyebrow{font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#ccefff}
 h1{font:800 clamp(43px,8vw,78px)/1.02 'Playfair Display',serif;letter-spacing:-2px;margin:13px 0 10px;text-shadow:0 4px 25px #001b32}
@@ -31,14 +31,20 @@ h1 span{color:var(--gold)}
 .primary-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:14px 18px;border:0;border-radius:12px;background:#126da7;color:white;text-decoration:none;font-size:12px;font-weight:900;letter-spacing:1px;transition:background .2s,transform .2s}
 .primary-link:hover{background:#0c5889;transform:translateY(-1px)}
 .card-note{font-size:12px;color:#6a8497;margin-top:15px}
-.hero-credit{position:absolute;z-index:1;bottom:22px;left:15px;right:15px;text-align:center;color:#d9eff8;font-size:10px;letter-spacing:1.8px;font-weight:800}
-@media(max-width:600px){.hero{padding:35px 16px 70px}.brand-mark{width:52px;height:52px;margin-bottom:16px}h1{letter-spacing:-1.3px}.campuses{letter-spacing:.7px}.campuses span{padding:0 2px}.welcome-card{padding:24px 20px 21px}.welcome-card h2{font-size:24px}.hero-credit{font-size:8px;letter-spacing:1px;line-height:1.6}}
+.hero-credit{position:absolute;z-index:3;bottom:22px;left:15px;right:15px;text-align:center;color:#d9eff8;font-size:10px;letter-spacing:1.8px;font-weight:800}
+@media(prefers-reduced-motion:reduce){.hero-slide{transition:none}}@media(max-width:600px){.hero{padding:35px 16px 86px}.brand-mark{width:52px;height:52px;margin-bottom:16px}h1{letter-spacing:-1.3px}.campuses{letter-spacing:.7px}.campuses span{padding:0 2px}.welcome-card{padding:24px 20px 21px}.welcome-card h2{font-size:24px}.hero-credit{font-size:8px;letter-spacing:1px;line-height:1.6}}
 </style>
 </head>
 <body>
 <main>
 <a href="admin.html" style="position:absolute;z-index:5;top:18px;right:20px;padding:10px 14px;border:1px solid #ffffff55;border-radius:999px;color:#eaf7ff;text-decoration:none;font-size:11px;font-weight:900;letter-spacing:.6px;background:#ffffff12">ADMIN LOGIN ↗</a>
 <section class="hero" aria-label="COM-FSM Student Life welcome">
+  <div class="hero-slides" aria-hidden="true">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=2200&q=85')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=2200&q=85')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=2200&q=85')"></div>
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-content">
     <img class="brand-mark" src="assets/comfsm-seal.png" alt="College of Micronesia–FSM official seal">
     <div class="eyebrow">College of Micronesia–FSM</div>
@@ -52,6 +58,15 @@ h1 span{color:var(--gold)}
       <div class="card-note">Your campus. Your community. Your experience.</div>
     </div>
   </div>
+  <div class="slide-controls" aria-label="Welcome background slideshow controls">
+    <button class="slide-arrow" type="button" id="slide-prev" aria-label="Previous background photo">‹</button>
+    <div class="slide-dots" id="slide-dots" aria-label="Choose background photo">
+      <button class="slide-dot active" type="button" aria-label="Show photo 1"></button>
+      <button class="slide-dot" type="button" aria-label="Show photo 2"></button>
+      <button class="slide-dot" type="button" aria-label="Show photo 3"></button>
+    </div>
+    <button class="slide-arrow" type="button" id="slide-next" aria-label="Next background photo">›</button>
+  </div>
   <div class="hero-credit">COLLEGE OF MICRONESIA–FEDERATED STATES OF MICRONESIA</div>
 </section>
 <section id="about" style="background:#f2f8fd;color:#183b56;padding:64px 22px 72px">
@@ -63,5 +78,37 @@ h1 span{color:var(--gold)}
 </section>
 <footer style="background:#e7f3ff;color:#426985;text-align:center;padding:24px 16px;font-size:12px">COM-FSM | Student Life<br><span style="opacity:.75">Student Engagement & Campus Life</span></footer>
 </main>
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.hero-slide'));
+  const dots = Array.from(document.querySelectorAll('.slide-dot'));
+  const previous = document.getElementById('slide-prev');
+  const next = document.getElementById('slide-next');
+  if (!slides.length || !dots.length) return;
+  let current = 0;
+  let timer;
+  const show = (index) => {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === current);
+      dot.setAttribute('aria-pressed', String(i === current));
+    });
+  };
+  const restart = () => {
+    window.clearInterval(timer);
+    timer = window.setInterval(() => show(current + 1), 6500);
+  };
+  previous.addEventListener('click', () => { show(current - 1); restart(); });
+  next.addEventListener('click', () => { show(current + 1); restart(); });
+  dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); restart(); }));
+  const hero = document.querySelector('.hero');
+  hero.addEventListener('mouseenter', () => window.clearInterval(timer));
+  hero.addEventListener('mouseleave', restart);
+  hero.addEventListener('focusin', () => window.clearInterval(timer));
+  hero.addEventListener('focusout', restart);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) restart();
+})();
+</script>
 </body>
 </html>
