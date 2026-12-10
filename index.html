@@ -50,17 +50,17 @@
 <section class="request-panel">
 <h2>Student Life Services</h2><p class="lead">Choose the request category that best matches what you need.</p>
 <div class="request-options">
-<button type="button" class="request-option" disabled aria-disabled="true"><span class="request-icon">♧</span><span><strong>Register a Student Club or Organization</strong><small>Registration form coming soon.</small></span></button>
+<a class="request-option request-link" href="previews/public-club-registration/"><span class="request-icon">♧</span><span><strong>Register a Student Club or Organization</strong><small>Submit a new registration, renewal, or organization update.</small></span><span class="request-arrow">→</span></a>
 <a class="request-option request-link" href="activity-request.html"><span class="request-icon">▦</span><span><strong>Student Activity &amp; Funding Request</strong><small>Open the activity and funding request form.</small></span><span class="request-arrow">→</span></a>
-<button type="button" class="request-option" disabled aria-disabled="true"><span class="request-icon">⚑</span><span><strong>Complaint</strong><small>Complaint form coming soon.</small></span></button>
-<button type="button" class="request-option" disabled aria-disabled="true"><span class="request-icon">＋</span><span><strong>Other</strong><small>Other request form coming soon.</small></span></button>
+<a class="request-option request-link" href="previews/public-complaints/"><span class="request-icon">⚑</span><span><strong>Complaint</strong><small>Submit a private concern to Student Life.</small></span><span class="request-arrow">→</span></a>
+<a class="request-option request-link" href="previews/public-other-requests/"><span class="request-icon">＋</span><span><strong>Other</strong><small>Submit a general Student Life request.</small></span><span class="request-arrow">→</span></a>
 </div>
 
 </section>
-<p class="public-note">Student Activity &amp; Funding is currently available online. Registration, complaint, and other request forms will be added later.</p>
+<p class="public-note">Student Activity &amp; Funding, club registration, complaints, and other requests are available online.</p>
 </div>
 <aside class="public-side-stack">
-<section class="public-info-panel" aria-labelledby="trackHeading"><h2 id="trackHeading">Track Your Request</h2><p>Enter the reference number you received after submitting your request.</p><form id="trackRequestForm" class="track-row"><input id="trackReference" aria-label="Request reference number" placeholder="SL-REQ-2026-XXXXXXXX" autocomplete="off" required><button type="submit">Check</button></form><div id="trackResult" class="track-result" role="status" aria-live="polite"></div></section>
+<section class="public-info-panel" aria-labelledby="trackHeading"><h2 id="trackHeading">Track Your Request</h2><p>Enter your reference number and the email address used when submitting.</p><form id="trackRequestForm" class="track-row"><input id="trackReference" aria-label="Request reference number" placeholder="SL-REQ-2026-XXXXXXXX" autocomplete="off" required><input id="trackEmail" type="email" aria-label="Email address used at submission" placeholder="Email used at submission" autocomplete="email" required><button type="submit">Check</button></form><div id="trackResult" class="track-result" role="status" aria-live="polite"></div></section>
 <section class="public-info-panel" aria-labelledby="announcementsHeading"><h2 id="announcementsHeading">Student Life Announcements</h2><p>Updates and reminders from the Student Life Office.</p><div class="announcement-item"><strong>Welcome to the Student Life Service Portal</strong><span>Use this portal to submit and follow up on Student Life requests.</span></div><div class="announcement-item"><strong>Activity &amp; Funding Requests</strong><span>Submit complete proposals at least two weeks before your scheduled activity.</span></div><div class="announcement-item"><strong>Supporting documents</strong><span>Attach the required participant roster and any available pro forma.</span></div></section>
 <section class="public-info-panel"><div class="public-help"><div class="public-help-icon">?</div><div><strong>Need assistance?</strong><small>Contact the COM-FSM Student Life Office for help with forms, submissions, or request follow-up.</small></div></div></section>
 </aside>
@@ -266,14 +266,12 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
  const form=$("activityRequestForm"),message=$("submissionMessage"),submit=$("submitActivityRequest"),list=$("onlineRequestList");
  const trackerForm=$("trackRequestForm"),trackerInput=$("trackReference"),trackerResult=$("trackResult");
  if(trackerForm)trackerForm.addEventListener("submit",async e=>{
-  e.preventDefault();const ref=trackerInput.value.trim().toUpperCase();if(!ref)return;
+  e.preventDefault();const ref=trackerInput.value.trim().toUpperCase(),email=$("trackEmail")?.value.trim();if(!ref||!email)return;
   trackerResult.classList.add("show");trackerResult.textContent="Checking your request…";
-  const {data,error}=await db.from("student_activity_requests").select("reference_no,status,submitted_at").eq("reference_no",ref).maybeSingle();
-  if(error){trackerResult.textContent="We could not check the request right now. Please try again later or contact the Student Life Office.";return;}
-  if(!data){trackerResult.textContent="No request was found with that reference number. Please check the number and try again.";return;}
+  const {data,error}=await db.functions.invoke("public-request-status",{body:{reference_no:ref,email}});
+  if(error||data?.error){trackerResult.textContent=data?.error||"We could not check the request. Verify your reference number and email address.";return;}
   const status=String(data.status||"Submitted"),date=data.submitted_at?new Date(data.submitted_at).toLocaleDateString():"";
-  const safeStatus=status.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  trackerResult.innerHTML="<strong>"+ref+"</strong><br><span class='track-status'>"+safeStatus+"</span><br>"+(date?"Submitted: "+date+"<br>":"")+"For questions about this request, contact the Student Life Office.";
+  trackerResult.textContent="Reference: "+data.reference_no+" · Status: "+status+(date?" · Submitted: "+date:"")+". Contact Student Life if you need assistance.";
  });
  if(form){
  const safeName=f=>(f.name.split(/[\\/]/).pop()||"attachment").replace(/[^a-zA-Z0-9._-]/g,"_").slice(-100);
@@ -372,9 +370,38 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
    }
   const b=e.target.closest("button[data-review]");if(b){b.disabled=true;const {data:{user}}=await db.auth.getUser();const {error}=await db.from("student_activity_requests").update({status:b.dataset.status,reviewed_at:new Date().toISOString(),reviewed_by:user.id}).eq("id",b.dataset.review);if(error){alert("Could not update request: "+error.message);b.disabled=false;return;}await loadRequests();}
  });
- $("refreshRequests").addEventListener("click",loadRequests);
- db.auth.onAuthStateChange((event,session)=>{if(session)setTimeout(loadRequests,0);});
- document.querySelectorAll(".nav button[data-view]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.view==="requests")loadRequests();}));
+
+ let cachedServiceRequests=[];
+ async function loadServiceRequests(){
+  const {data:{session}}=await db.auth.getSession();if(!session)return;
+  const {data,error}=await db.from("public_service_requests").select("*").order("submitted_at",{ascending:false});
+  if(error){list.insertAdjacentHTML("beforeend","<p class='empty'>Unable to load additional public requests: "+esc(error.message)+"</p>");return;}
+  cachedServiceRequests=data||[];if(!cachedServiceRequests.length)return;
+  const label=t=>({club_registration:"Club Registration",complaint:"Complaint",other_request:"Other Request"}[t]||t);
+  list.insertAdjacentHTML("beforeend",cachedServiceRequests.map(r=>{
+   const summary=esc(JSON.stringify(r.request_data||{},null,2));
+   const files=(r.attachment_paths||[]).map((p,i)=>'<button class="btn secondary" data-service-file="'+esc(p)+'">Attachment '+(i+1)+'</button>').join("");
+   const reviewButtons=r.status==="Completed"||r.status==="Declined"?"":'<button class="btn secondary" data-service-review="'+r.id+'" data-status="Under Review">Mark Under Review</button><button class="btn secondary" data-service-review="'+r.id+'" data-status="Need Information">Need Information</button><button class="btn" data-service-review="'+r.id+'" data-status="Approved">Approve</button><button class="btn secondary" data-service-review="'+r.id+'" data-status="Declined">Decline</button>';
+   const complete=r.status==="Approved"?'<button class="btn secondary" data-service-review="'+r.id+'" data-status="Completed">Mark Completed</button>':"";
+   return '<article style="border-top:2px solid #dbe5ee;padding:17px 0"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><strong>'+esc(r.reference_no)+' · '+esc(label(r.request_type))+'</strong><span class="pill">'+esc(r.status)+'</span></div><p style="margin:7px 0"><b>'+esc(r.submitter_name||"Name not provided")+'</b> · '+esc(r.submitter_email||"")+' · '+esc(r.student_id||"")+'</p><p style="margin:5px 0;color:#6b7785;font-size:12px">Submitted: '+esc(new Date(r.submitted_at).toLocaleString())+'</p><details style="margin:8px 0"><summary>View submitted details</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 system-ui;background:#f6f8fa;padding:12px;border-radius:8px">'+summary+'</pre></details><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+files+reviewButtons+complete+'</div></article>';
+  }).join(""));
+ }
+ async function refreshAllRequests(){await loadRequests();await loadServiceRequests();}
+ list.addEventListener("click",async e=>{
+  const file=e.target.closest("button[data-service-file]");
+  if(file){const {data,error}=await db.storage.from("student-life-documents").createSignedUrl(file.dataset.serviceFile,300);if(error){alert("Unable to open attachment: "+error.message);return;}window.open(data.signedUrl,"_blank","noopener");return;}
+  const b=e.target.closest("button[data-service-review]");if(!b)return;
+  const status=b.dataset.status;let review_notes=null;
+  if(status==="Need Information"||status==="Declined")review_notes=prompt("Add a note for the internal record:")||null;
+  b.disabled=true;const {data:{user}}=await db.auth.getUser();
+  const {error}=await db.from("public_service_requests").update({status,reviewed_at:new Date().toISOString(),reviewed_by:user.id,review_notes}).eq("id",b.dataset.serviceReview);
+  if(error){alert("Could not update request: "+error.message);b.disabled=false;return;}
+  await refreshAllRequests();
+ });
+
+ $("refreshRequests").addEventListener("click",refreshAllRequests);
+ db.auth.onAuthStateChange((event,session)=>{if(session)setTimeout(refreshAllRequests,0);});
+ document.querySelectorAll(".nav button[data-view]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.view==="requests")refreshAllRequests();}));
 })();
 </script>
 
