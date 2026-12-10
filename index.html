@@ -867,5 +867,12 @@ $("proFormaFile").addEventListener("change",e=>{const f=e.target.files[0];$("pro
  .shell .nav button{padding:9px 11px}
  .shell .content{width:94%;padding:20px 0 34px}
 }
+
+/* Homepage banner slideshow layer: keep uploaded photos visible beneath the tint and content. */
+.public-hero{position:relative;isolation:isolate;overflow:hidden}
+.public-hero .hero-slide-background{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:1;transition:opacity .9s ease;pointer-events:none}
+.public-hero:before{z-index:1}
+.public-hero .public-hero-content{position:relative;z-index:3}
+.public-hero .hero-slide-arrow,.public-hero .hero-dots{z-index:4}
 </style>
 </body></html>
