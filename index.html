@@ -81,44 +81,40 @@
 <div class="shell">
 <aside class="side">
  <div class="brand"><div class="logo">SL</div><div><strong>COM-FSM<br>STUDENT LIFE</strong><small>Management System</small></div></div>
- <div class="navlabel">Workspace</div>
- <nav class="nav" id="nav">
-  <button class="active" data-view="dashboard"><span>▦</span>Dashboard</button>
-  <button data-view="requests"><span>▤</span>Online Requests</button>
-  <button data-view="activities"><span>◷</span>Activity Management</button>
-  <button data-view="outgoing"><span>↗</span>Outgoing Correspondence</button>
-  <button data-view="incoming"><span>↙</span>Incoming Correspondence</button>
-  <button data-view="logs"><span>☷</span>Office Daily Logs</button>
-  <button data-view="followups"><span>✓</span>Follow-ups</button>
-  <div class="navlabel">Records</div>
-  <button data-view="reports"><span>▤</span>Reports</button>
-  <button data-view="archive"><span>▣</span>Document Archive</button>
-  <button data-view="staff"><span>♙</span>Staff Management</button>
-  <button data-view="settings"><span>⚙</span>Settings</button>
- </nav>
- <div class="sidefoot">National Campus · Internal office workspace</div>
+ <div class="navlabel">Main workspace</div>
+  <nav class="nav" id="nav">
+   <button class="active" data-view="dashboard"><span>⌂</span>Overview</button>
+   <div class="navlabel">Student services</div><button data-view="requests"><span>▤</span>Online Request Inbox</button><button data-view="activities"><span>◷</span>Activity Management</button>
+   <div class="navlabel">Office operations</div><button data-view="incoming"><span>↙</span>Incoming Correspondence</button><button data-view="outgoing"><span>↗</span>Outgoing Correspondence</button><button data-view="logs"><span>☷</span>Daily Office Logs</button><button data-view="followups"><span>✓</span>Follow-up Tasks</button>
+   <div class="navlabel">Information</div><button data-view="reports"><span>▤</span>Reports & Summaries</button><button data-view="archive"><span>▣</span>Document Archive</button>
+   <div class="navlabel admin-only">Administration</div><button class="admin-only" data-view="staff"><span>♙</span>Staff & Access</button><button class="admin-only" data-view="settings"><span>⚙</span>System Settings</button>
+  </nav>
+  <div class="sidefoot">National Campus · Internal office workspace</div>
 </aside>
 <main class="main">
  <header class="top"><div class="crumb">COM-FSM / Student Life / <b id="crumb">Dashboard</b></div><div class="user"><div class="avatar">SL</div><span>Staff Workspace</span></div></header>
  <div class="content">
   <section class="view active" id="dashboard">
-   <div class="heading"><div><h1>Student Life Dashboard</h1><p>Overview of office activities, correspondence, and daily records.</p></div><button class="btn" id="newRecord">＋ New Record</button></div>
-   <div class="cards">
-    <div class="card"><div class="cardtop"><span>Activity Records</span><div class="ico">◷</div></div><div class="num" id="activityCount">0</div><div class="hint">Activities recorded</div></div>
-    <div class="card"><div class="cardtop"><span>Outgoing Requests</span><div class="ico">↗</div></div><div class="num" id="outCount">0</div><div class="hint">Correspondence sent</div></div>
-    <div class="card"><div class="cardtop"><span>Incoming Records</span><div class="ico">↙</div></div><div class="num" id="inCount">0</div><div class="hint">Correspondence received</div></div>
-    <div class="card"><div class="cardtop"><span>Pending Actions</span><div class="ico">⌛</div></div><div class="num" id="pendingCount">0</div><div class="hint">Items requiring follow-up</div></div>
+   <div class="workspace-welcome"><div><div class="workspace-kicker" id="roleKicker">STUDENT LIFE WORKSPACE</div><h1 id="dashboardTitle">Student Life Overview</h1><p id="dashboardSubtitle">Manage requests, activities, and daily office operations from one place.</p></div><button class="btn" id="newRecord">＋ Create Office Record</button></div>
+   <div class="dashboard-section-title"><div><h2>Request activity</h2><p>Live status of online submissions</p></div><button class="text-action" data-jump="requests">Open request inbox →</button></div>
+   <div class="cards request-stats">
+    <div class="card stat-pending"><div class="cardtop"><span>Awaiting Review</span><div class="ico">⌛</div></div><div class="num" id="requestPendingCount">—</div><div class="hint">Submitted / under review</div></div>
+    <div class="card"><div class="cardtop"><span>Approved Requests</span><div class="ico">✓</div></div><div class="num" id="requestApprovedCount">—</div><div class="hint">Approved by Student Life</div></div>
+    <div class="card"><div class="cardtop"><span>Rejected Requests</span><div class="ico">×</div></div><div class="num" id="requestRejectedCount">—</div><div class="hint">Not approved</div></div>
+    <div class="card"><div class="cardtop"><span>Total Submissions</span><div class="ico">▤</div></div><div class="num" id="requestTotalCount">—</div><div class="hint">All online requests</div></div>
    </div>
-   <div class="layout">
-    <div class="panel"><h2>Recent Office Records</h2><div class="sub">The latest entries added to this preview.</div><div class="tablewrap"><table><thead><tr><th>Reference</th><th>Record</th><th>Subject / Title</th><th>Status</th></tr></thead><tbody id="recent"><tr><td colspan="4" class="empty">No records yet. Use a quick action to add a preview entry.</td></tr></tbody></table></div></div>
-    <div class="panel"><h2>Quick Actions</h2><div class="sub">Start a new office record.</div><div class="actions">
-     <button class="action" data-kind="Activity"><b>＋ New Activity</b><small>Student events and programs</small></button>
-     <button class="action" data-kind="Outgoing"><b>↗ Outgoing Request</b><small>Letters and requests sent</small></button>
-     <button class="action" data-kind="Incoming"><b>↙ Record Received</b><small>Incoming letters and documents</small></button>
-     <button class="action" data-kind="Office Log"><b>☷ Office Daily Log</b><small>Daily office notes and actions</small></button>
-    </div></div>
+   <div class="dashboard-section-title"><div><h2>Office workspace</h2><p>Go directly to the area you need</p></div></div>
+   <div class="module-grid">
+    <button class="module-card module-primary" data-jump="requests"><span class="module-icon">▤</span><span><b>Online Request Inbox</b><small>Review student activity and funding requests, check attachments, and record decisions.</small></span><strong>Open inbox →</strong></button>
+    <button class="module-card" data-jump="activities"><span class="module-icon">◷</span><span><b>Activity Management</b><small>Organize events, activity records, outcomes, and supporting reports.</small></span><strong>Manage activities →</strong></button>
+    <button class="module-card" data-jump="incoming"><span class="module-icon">↙</span><span><b>Incoming Correspondence</b><small>Register letters, forms, and documents received by the office.</small></span><strong>View incoming →</strong></button>
+    <button class="module-card" data-jump="outgoing"><span class="module-icon">↗</span><span><b>Outgoing Correspondence</b><small>Track official letters, requests, and documents sent out.</small></span><strong>View outgoing →</strong></button>
+    <button class="module-card" data-jump="logs"><span class="module-icon">☷</span><span><b>Daily Office Logs</b><small>Keep a dated record of office activities and actions.</small></span><strong>Open daily logs →</strong></button>
+    <button class="module-card" data-jump="followups"><span class="module-icon">✓</span><span><b>Follow-up Tasks</b><small>Monitor pending actions, deadlines, and responses.</small></span><strong>View follow-ups →</strong></button>
+    <button class="module-card" data-jump="reports"><span class="module-icon">▥</span><span><b>Reports & Summaries</b><small>Access activity, request, and office reporting areas.</small></span><strong>Open reports →</strong></button>
+    <button class="module-card admin-only" data-jump="staff"><span class="module-icon">♙</span><span><b>Staff & Access Management</b><small>Administer staff access and account permissions.</small></span><strong>Manage staff →</strong></button>
    </div>
-   <div class="notice"><b>Preview mode:</b> This is the first dashboard interface. Entries added here stay only in this browser temporarily. Staff authentication, secure database storage, file uploads, and official reporting are not connected yet. Do not enter confidential or real student/staff information.</div>
+   <div class="notice" id="dashboardNotice">Your workspace is ready. Use the modules above to manage Student Life office work.</div>
   </section>
   <section class="view" id="requests"><div class="heading"><div><h1>Online Student Activity Requests</h1><p>Review submissions and open uploaded supporting documents.</p></div><button class="btn secondary" id="refreshRequests">Refresh</button></div><div class="panel"><div id="onlineRequestList" class="empty">Sign in with an authorized staff account to load submissions.</div></div></section>
   <section class="view" id="activities"><div class="heading"><div><h1>Activity Management</h1><p>Track Student Life programs, events, organizations, and outcomes.</p></div><button class="btn" data-kind="Activity">＋ New Activity</button></div><div class="panel"><h2>Activity Records</h2><div class="sub">Preview records created during this session.</div><div id="activityList" class="empty">No activity records yet.</div></div></section>
@@ -160,6 +156,7 @@ const targets={"Activity":"activityList","Outgoing":"outList","Incoming":"inList
 Object.entries(targets).forEach(([k,id])=>{const list=records.filter(r=>r.kind===k);$(id).innerHTML=list.length?'<div class="tablewrap"><table><thead><tr><th>Reference</th><th>Date</th><th>Subject</th><th>Person / Organization</th><th>Status</th></tr></thead><tbody>'+list.map(r=>'<tr><td>'+r.ref+'</td><td>'+r.date+'</td><td>'+escapeHtml(r.subject)+'</td><td>'+escapeHtml(r.person||"—")+'</td><td><span class="pill">'+r.status+'</span></td></tr>').join("")+'</tbody></table></div>':'<div class="empty">No records yet.</div>'})}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-view]");if(!b)return;document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===b.dataset.view));$("crumb").textContent=b.textContent.trim()});
+document.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>{const target=document.querySelector('.nav button[data-view="'+b.dataset.jump+'"]');if(target)target.click()}));
 document.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>{const target=document.querySelector('.nav button[data-view="'+b.dataset.jump+'"]');if(target)target.click()}));
 document.querySelectorAll("[data-request]").forEach(button=>button.addEventListener("click",()=>{
  document.querySelectorAll("[data-request]").forEach(item=>item.classList.toggle("selected",item===button));
