@@ -64,7 +64,7 @@ footer{text-align:center;padding:22px 15px;color:#d9eff8;font-size:11px;letter-s
 </main>
 <footer>COM-FSM | Student Life · Administrator Access</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
-<script src="assets/supabase-client.js?v=20261211-6"></script>
+<script src="assets/supabase-client.js?v=20261211-7"></script>
 <script>
 const supabase = window.studentLifeSupabase;
 const form = document.getElementById('login-form');
@@ -128,11 +128,25 @@ forgotButton.addEventListener('click', async () => {
   forgotButton.disabled = true;
   forgotButton.textContent = 'SENDING RESET LINK…';
   try {
-    const { error } = await withTimeout(supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: new URL('admin.html', window.location.href).href
-    }), 'Password reset request');
-    if (error) throw error;
-    showNotice('If this email belongs to an account, Supabase will send a password-reset link. Open the email on this device and follow the link to set a new password.', 'info');
+    // Call Supabase Auth's recovery endpoint directly. This avoids relying on
+    // a possibly stale or unloaded auth client for the password-reset action.
+    const response = await withTimeout(fetch(
+      SUPABASE_URL + '/auth/v1/recover?redirect_to=' + encodeURIComponent(new URL('admin.html', window.location.href).href),
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_PUBLISHABLE_KEY
+        },
+        body: JSON.stringify({ email })
+      }
+    ), 'Password reset request');
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const message = result.msg || result.message || result.error_description || result.error || ('Supabase returned HTTP ' + response.status);
+      throw new Error(message);
+    }
+    showNotice('Password reset request accepted. Check your inbox and spam folder for the reset email.', 'info');
   } catch (error) {
     showNotice(error?.message || 'Could not request a password reset.');
   } finally {
