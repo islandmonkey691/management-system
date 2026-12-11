@@ -44,7 +44,7 @@ footer{text-align:center;padding:22px 15px;color:#d9eff8;font-size:11px;letter-s
 <div class="eyebrow">Student Engagement & Campus Life</div>
 <h1>Administrator Login</h1>
 <p>Sign in with your authorized Student Life administrator account. Access is checked against your approved staff profile.</p>
-<form id="login-form">
+<form id="login-form" onsubmit="event.preventDefault(); return false;">
 <label class="field-label" for="admin-email">Administrator email</label>
 <input id="admin-email" type="email" autocomplete="username" placeholder="name@comfsm.edu.fm" required>
 <label class="field-label" for="admin-password">Password</label>
@@ -66,6 +66,21 @@ footer{text-align:center;padding:22px 15px;color:#d9eff8;font-size:11px;letter-s
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
 <script src="assets/supabase-client.js?v=20261211-7"></script>
 <script>
+/* Prevent a native browser form navigation even if a later script statement fails. */
+window.addEventListener('error', (event) => {
+  const n = document.getElementById('notice');
+  if (n && !n.textContent) {
+    n.textContent = 'The login page script failed to start: ' + (event.message || 'unknown JavaScript error') + '. Please contact Student Life support.';
+    n.className = 'notice error';
+  }
+});
+window.addEventListener('unhandledrejection', (event) => {
+  const n = document.getElementById('notice');
+  if (n) {
+    n.textContent = 'The login page encountered an unexpected error: ' + (event.reason?.message || String(event.reason || 'unknown error'));
+    n.className = 'notice error';
+  }
+});
 const supabase = window.studentLifeSupabase;
 const form = document.getElementById('login-form');
 const button = document.getElementById('submit-button');
