@@ -50,19 +50,28 @@ footer{text-align:center;padding:22px 15px;color:#d9eff8;font-size:11px;letter-s
 <label class="field-label" for="admin-password">Password</label>
 <input id="admin-password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
 <button id="submit-button" type="submit">SIGN IN SECURELY</button>
+<button id="forgot-password" type="button" style="margin-top:10px;background:transparent;color:#126da7;padding:8px">FORGOT PASSWORD?</button>
+<div id="password-reset-panel" style="display:none">
+<label class="field-label" for="new-password">New password</label>
+<input id="new-password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters">
+<label class="field-label" for="confirm-password">Confirm new password</label>
+<input id="confirm-password" type="password" autocomplete="new-password" minlength="8" placeholder="Re-enter new password">
+<button id="save-new-password" type="button">SAVE NEW PASSWORD</button>
+</div>
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
 </form>
 </section>
 </main>
 <footer>COM-FSM | Student Life · Administrator Access</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
-<script src="assets/supabase-client.js?v=20261211-5"></script>
+<script src="assets/supabase-client.js?v=20261211-6"></script>
 <script>
 const supabase = window.studentLifeSupabase;
 const form = document.getElementById('login-form');
 const button = document.getElementById('submit-button');
 const notice = document.getElementById('notice');
 let redirecting = false;
+let recoveryMode = false;
 function withTimeout(promise,label,ms=15000){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label+' timed out. Check your connection and try again.')),ms)})]).finally(()=>clearTimeout(timer))}
 
 function showNotice(message, type = 'error') {
@@ -93,6 +102,70 @@ async function verifyAdministrator(user) {
   return profile;
 }
 
+const forgotButton = document.getElementById('forgot-password');
+const resetPanel = document.getElementById('password-reset-panel');
+const resetSaveButton = document.getElementById('save-new-password');
+function showRecoveryMode() {
+  recoveryMode = true;
+  document.getElementById('admin-email').disabled = true;
+  document.getElementById('admin-password').closest('label')?.classList.add('hidden');
+  document.getElementById('admin-password').style.display = 'none';
+  forgotButton.style.display = 'none';
+  button.style.display = 'none';
+  resetPanel.style.display = 'block';
+  showNotice('Choose a new password for your Student Life administrator account.', 'info');
+}
+supabase?.auth?.onAuthStateChange((event) => {
+  if (event === 'PASSWORD_RECOVERY') showRecoveryMode();
+});
+forgotButton.addEventListener('click', async () => {
+  const email = document.getElementById('admin-email').value.trim();
+  if (!email) {
+    showNotice('Enter your administrator email first, then select Forgot Password.');
+    document.getElementById('admin-email').focus();
+    return;
+  }
+  forgotButton.disabled = true;
+  forgotButton.textContent = 'SENDING RESET LINK…';
+  try {
+    const { error } = await withTimeout(supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: new URL('admin.html', window.location.href).href
+    }), 'Password reset request');
+    if (error) throw error;
+    showNotice('If this email belongs to an account, Supabase will send a password-reset link. Open the email on this device and follow the link to set a new password.', 'info');
+  } catch (error) {
+    showNotice(error?.message || 'Could not request a password reset.');
+  } finally {
+    forgotButton.disabled = false;
+    forgotButton.textContent = 'FORGOT PASSWORD?';
+  }
+});
+resetSaveButton.addEventListener('click', async () => {
+  const password = document.getElementById('new-password').value;
+  const confirm = document.getElementById('confirm-password').value;
+  if (password.length < 8) return showNotice('Use a password with at least 8 characters.');
+  if (password !== confirm) return showNotice('The two passwords do not match.');
+  resetSaveButton.disabled = true;
+  resetSaveButton.textContent = 'UPDATING PASSWORD…';
+  try {
+    const { error } = await withTimeout(supabase.auth.updateUser({ password }), 'Password update');
+    if (error) throw error;
+    await supabase.auth.signOut({ scope: 'local' });
+    showNotice('Password updated. Return to sign in using your new password.', 'info');
+    recoveryMode = false;
+    resetPanel.style.display = 'none';
+    document.getElementById('admin-email').disabled = false;
+    document.getElementById('admin-password').style.display = '';
+    button.style.display = '';
+    forgotButton.style.display = '';
+    setBusy(false);
+  } catch (error) {
+    showNotice(error?.message || 'Could not update the password.');
+  } finally {
+    resetSaveButton.disabled = false;
+    resetSaveButton.textContent = 'SAVE NEW PASSWORD';
+  }
+});
 if (!supabase?.auth) {
   showNotice('The secure sign-in service did not load. Reload this page. If the problem continues, contact Student Life support.');
   setBusy(true);
