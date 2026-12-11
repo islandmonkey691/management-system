@@ -63,178 +63,184 @@ footer{text-align:center;padding:22px 15px;color:#d9eff8;font-size:11px;letter-s
 </section>
 </main>
 <footer>COM-FSM | Student Life · Administrator Access</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
-<script src="assets/supabase-client.js?v=20261211-9"></script>
 <script>
-/* Prevent a native browser form navigation even if a later script statement fails. */
-window.addEventListener('error', (event) => {
-  const n = document.getElementById('notice');
-  if (n && !n.textContent) {
-    n.textContent = 'The login page script failed to start: ' + (event.message || 'unknown JavaScript error') + '. Please contact Student Life support.';
-    n.className = 'notice error';
-  }
-});
-window.addEventListener('unhandledrejection', (event) => {
-  const n = document.getElementById('notice');
-  if (n) {
-    n.textContent = 'The login page encountered an unexpected error: ' + (event.reason?.message || String(event.reason || 'unknown error'));
-    n.className = 'notice error';
-  }
-});
-const supabase = window.studentLifeSupabase;
-const form = document.getElementById('login-form');
-const button = document.getElementById('submit-button');
-const notice = document.getElementById('notice');
-let redirecting = false;
-let recoveryMode = false;
-function withTimeout(promise,label,ms=15000){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label+' timed out. Check your connection and try again.')),ms)})]).finally(()=>clearTimeout(timer))}
+(() => {
+  const AUTH_URL = "https://tahecyfdkpmiuzihcyrq.supabase.co";
+  const AUTH_KEY = "sb_publishable_pYxiLwSdA6MpsBTj0gWLjw_aqHxU-Fq";
+  const form = document.getElementById("login-form");
+  const emailInput = document.getElementById("admin-email");
+  const passwordInput = document.getElementById("admin-password");
+  const signInButton = document.getElementById("submit-button");
+  const forgotButton = document.getElementById("forgot-password");
+  const resetPanel = document.getElementById("password-reset-panel");
+  const saveButton = document.getElementById("save-new-password");
+  const notice = document.getElementById("notice");
+  let client = null;
+  let recoveryMode = false;
+  let busy = false;
 
-function showNotice(message, type = 'error') {
-  notice.textContent = message;
-  notice.className = 'notice ' + type;
-}
-
-function setBusy(busy) {
-  button.disabled = busy;
-  button.textContent = busy ? 'CHECKING ACCESS…' : 'SIGN IN SECURELY';
-}
-
-async function verifyAdministrator(user) {
-  if (!user?.id) throw new Error('Your sign-in did not return a valid user session.');
-  const { data: profile, error } = await withTimeout(supabase
-    .from('staff_profiles')
-    .select('role,is_active,approval_status')
-    .eq('id', user.id)
-    .maybeSingle(), 'Administrator profile verification');
-
-  if (error) {
-    throw new Error('Your password was accepted, but Student Life could not verify your administrator profile: ' + error.message);
+  function message(text, kind = "error") {
+    notice.textContent = text;
+    notice.className = "notice " + kind;
   }
-  if (!profile || profile.role !== 'admin' || profile.is_active !== true || profile.approval_status !== 'approved') {
-    await supabase.auth.signOut({ scope: 'local' });
-    throw new Error('This account is not approved for Student Life administrator access.');
+  function setBusy(value) {
+    busy = value;
+    signInButton.disabled = value;
+    signInButton.textContent = value ? "CHECKING ACCESS…" : "SIGN IN SECURELY";
   }
-  return profile;
-}
-
-const forgotButton = document.getElementById('forgot-password');
-const resetPanel = document.getElementById('password-reset-panel');
-const resetSaveButton = document.getElementById('save-new-password');
-function showRecoveryMode() {
-  recoveryMode = true;
-  document.getElementById('admin-email').disabled = true;
-  document.getElementById('admin-password').closest('label')?.classList.add('hidden');
-  document.getElementById('admin-password').style.display = 'none';
-  forgotButton.style.display = 'none';
-  button.style.display = 'none';
-  resetPanel.style.display = 'block';
-  showNotice('Choose a new password for your Student Life administrator account.', 'info');
-}
-supabase?.auth?.onAuthStateChange((event) => {
-  if (event === 'PASSWORD_RECOVERY') showRecoveryMode();
-});
-forgotButton.addEventListener('click', async () => {
-  const email = document.getElementById('admin-email').value.trim();
-  if (!email) {
-    showNotice('Enter your administrator email first, then select Forgot Password.');
-    document.getElementById('admin-email').focus();
-    return;
+  function loadSdk(urls) {
+    return new Promise((resolve, reject) => {
+      let index = 0;
+      const tryNext = () => {
+        if (index >= urls.length) {
+          reject(new Error("The secure sign-in library could not load from either provider. Check your connection or browser content blocker and reload."));
+          return;
+        }
+        const script = document.createElement("script");
+        script.src = urls[index++];
+        script.async = true;
+        script.onload = () => window.supabase?.createClient
+          ? resolve()
+          : (script.remove(), tryNext());
+        script.onerror = () => { script.remove(); tryNext(); };
+        document.head.appendChild(script);
+      };
+      tryNext();
+    });
   }
-  forgotButton.disabled = true;
-  forgotButton.textContent = 'SENDING RESET LINK…';
-  try {
-    // Call Supabase Auth's recovery endpoint directly. This avoids relying on
-    // a possibly stale or unloaded auth client for the password-reset action.
-    const response = await withTimeout(fetch(
-      SUPABASE_URL + '/auth/v1/recover?redirect_to=' + encodeURIComponent(new URL('admin.html', window.location.href).href),
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': SUPABASE_PUBLISHABLE_KEY
-        },
-        body: JSON.stringify({ email })
+  const sdkReady = loadSdk([
+    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js",
+    "https://unpkg.com/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"
+  ]).then(() => {
+    client = window.supabase.createClient(AUTH_URL, AUTH_KEY, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+        storageKey: "comfsm-student-life-auth-v2"
       }
-    ), 'Password reset request');
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      const message = result.msg || result.message || result.error_description || result.error || ('Supabase returned HTTP ' + response.status);
-      throw new Error(message);
+    });
+    window.studentLifeSupabase = client;
+    client.auth.onAuthStateChange((event) => {
+      if (event === "PASSWORD_RECOVERY") {
+        recoveryMode = true;
+        emailInput.disabled = true;
+        passwordInput.style.display = "none";
+        forgotButton.style.display = "none";
+        signInButton.style.display = "none";
+        resetPanel.style.display = "block";
+        message("Choose a new password for your Student Life administrator account.", "info");
+      }
+    });
+    message("Secure sign-in is ready. Enter your administrator credentials.", "info");
+    return client;
+  }).catch(error => {
+    message(error.message || "The secure sign-in service could not start.");
+    throw error;
+  });
+
+  // Attach handlers before the remote SDK finishes loading so clicks always respond.
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (busy) return;
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+    if (!email || !password) {
+      message("Enter your administrator email and password.");
+      return;
     }
-    showNotice('Password reset request accepted. Check your inbox and spam folder for the reset email.', 'info');
-  } catch (error) {
-    showNotice(error?.message || 'Could not request a password reset.');
-  } finally {
-    forgotButton.disabled = false;
-    forgotButton.textContent = 'FORGOT PASSWORD?';
-  }
-});
-resetSaveButton.addEventListener('click', async () => {
-  const password = document.getElementById('new-password').value;
-  const confirm = document.getElementById('confirm-password').value;
-  if (password.length < 8) return showNotice('Use a password with at least 8 characters.');
-  if (password !== confirm) return showNotice('The two passwords do not match.');
-  resetSaveButton.disabled = true;
-  resetSaveButton.textContent = 'UPDATING PASSWORD…';
-  try {
-    const { error } = await withTimeout(supabase.auth.updateUser({ password }), 'Password update');
-    if (error) throw error;
-    await supabase.auth.signOut({ scope: 'local' });
-    showNotice('Password updated. Return to sign in using your new password.', 'info');
-    recoveryMode = false;
-    resetPanel.style.display = 'none';
-    document.getElementById('admin-email').disabled = false;
-    document.getElementById('admin-password').style.display = '';
-    button.style.display = '';
-    forgotButton.style.display = '';
-    setBusy(false);
-  } catch (error) {
-    showNotice(error?.message || 'Could not update the password.');
-  } finally {
-    resetSaveButton.disabled = false;
-    resetSaveButton.textContent = 'SAVE NEW PASSWORD';
-  }
-});
-if (!supabase?.auth) {
-  showNotice('The secure sign-in service did not load. Reload this page. If the problem continues, contact Student Life support.');
-  setBusy(true);
-}
-form.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  if (redirecting || !supabase?.auth) return;
-
-  const email = document.getElementById('admin-email').value.trim();
-  const password = document.getElementById('admin-password').value;
-  if (!email || !password) {
-    showNotice('Enter your administrator email and password.');
-    return;
-  }
-
-  setBusy(true);
-  showNotice('Signing in and verifying administrator access…', 'info');
-
-  try {
-    // Do not edit Supabase's localStorage directly: doing so leaves the SDK's
-    // in-memory session out of sync and can cause a login/redirect loop.
-    const { data, error } = await withTimeout(supabase.auth.signInWithPassword({ email, password }),'Sign-in');
-    if (error) throw error;
-
-    const { data: persisted, error: sessionError } = await withTimeout(supabase.auth.getSession(),'Session check');
-    if (sessionError) throw sessionError;
-    const user = persisted?.session?.user || data.user || data.session?.user;
-    if (!persisted?.session) {
-      throw new Error('Your password was accepted, but this browser did not retain the sign-in session. Please open this page in Safari or Chrome, not an in-app preview.');
+    setBusy(true);
+    message("Connecting securely and checking administrator access…", "info");
+    try {
+      const auth = await Promise.race([
+        sdkReady,
+        new Promise((_, reject) => setTimeout(() => reject(new Error("Secure sign-in is taking too long. Reload the page and try again.")), 20000))
+      ]);
+      const { data, error } = await auth.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      const { data: sessionData, error: sessionError } = await auth.auth.getSession();
+      if (sessionError) throw sessionError;
+      const user = sessionData?.session?.user || data?.user;
+      if (!sessionData?.session || !user?.id) {
+        throw new Error("The password was accepted, but this browser did not retain the session. Allow site data/cookies for islandmonkey691.github.io and try again.");
+      }
+      const { data: profile, error: profileError } = await auth
+        .from("staff_profiles")
+        .select("role,is_active,approval_status")
+        .eq("id", user.id)
+        .maybeSingle();
+      if (profileError) throw new Error("Signed in, but administrator verification failed: " + profileError.message);
+      if (!profile || profile.role !== "admin" || profile.is_active !== true || profile.approval_status !== "approved") {
+        await auth.auth.signOut({ scope: "local" });
+        throw new Error("This account is not approved for Student Life administrator access.");
+      }
+      message("Administrator verified. Opening dashboard…", "info");
+      window.location.assign(new URL("dashboard.html", window.location.href).href);
+    } catch (error) {
+      message(error?.message || "Sign-in failed. Please try again.");
+      setBusy(false);
     }
-    await verifyAdministrator(user);
+  });
 
-    redirecting = true;
-    showNotice('Administrator access verified. Opening your dashboard…', 'info');
-    window.location.replace(new URL('dashboard.html', window.location.href).href);
-  } catch (error) {
-    showNotice(error?.message || 'Sign-in failed. Check your details and try again.');
-    setBusy(false);
-  }
-});
+  forgotButton.addEventListener("click", async () => {
+    const email = emailInput.value.trim();
+    if (!email) {
+      message("Enter your administrator email first, then select Forgot Password.");
+      emailInput.focus();
+      return;
+    }
+    forgotButton.disabled = true;
+    forgotButton.textContent = "SENDING RESET LINK…";
+    message("Requesting a password reset…", "info");
+    try {
+      const response = await fetch(
+        AUTH_URL + "/auth/v1/recover?redirect_to=" + encodeURIComponent(new URL("admin.html", window.location.href).href),
+        { method: "POST", headers: { "Content-Type": "application/json", "apikey": AUTH_KEY }, body: JSON.stringify({ email }) }
+      );
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.msg || result.message || result.error_description || result.error || ("Supabase returned HTTP " + response.status));
+      message("If this email is registered, a password reset message has been sent. Check your inbox and spam folder.", "info");
+    } catch (error) {
+      message(error?.message || "Could not request a password reset. Check your connection and try again.");
+    } finally {
+      forgotButton.disabled = false;
+      forgotButton.textContent = "FORGOT PASSWORD?";
+    }
+  });
+
+  saveButton.addEventListener("click", async () => {
+    const password = document.getElementById("new-password").value;
+    const confirm = document.getElementById("confirm-password").value;
+    if (password.length < 8) return message("Use a password with at least 8 characters.");
+    if (password !== confirm) return message("The two passwords do not match.");
+    saveButton.disabled = true;
+    saveButton.textContent = "UPDATING PASSWORD…";
+    try {
+      const auth = await sdkReady;
+      const { error } = await auth.auth.updateUser({ password });
+      if (error) throw error;
+      await auth.auth.signOut({ scope: "local" });
+      recoveryMode = false;
+      resetPanel.style.display = "none";
+      emailInput.disabled = false;
+      passwordInput.style.display = "";
+      signInButton.style.display = "";
+      forgotButton.style.display = "";
+      setBusy(false);
+      message("Password updated. Sign in using your new password.", "info");
+    } catch (error) {
+      message(error?.message || "Could not update the password.");
+    } finally {
+      saveButton.disabled = false;
+      saveButton.textContent = "SAVE NEW PASSWORD";
+    }
+  });
+
+  // Make failures visible rather than leaving controls apparently unresponsive.
+  window.addEventListener("error", event => message("Page error: " + (event.message || "unknown JavaScript error")));
+  window.addEventListener("unhandledrejection", event => message("Page error: " + (event.reason?.message || String(event.reason || "unknown error"))));
+  signInButton.disabled = false;
+  signInButton.textContent = "SIGN IN SECURELY";
+})();
 </script>
 </body>
-</html>
