@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082d49">
+<meta name="description" content="COM-FSM Student Life public request and submission portal.">
+<title>Student Life Request Portal | COM-FSM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#082d49;--blue:#126da7;--ink:#183b56;--muted:#637f94;--line:#d8e7f1;--pale:#edf6fc;--gold:#e7c879}
+*{box-sizing:border-box}body{margin:0;background:#f3f7fa;color:var(--ink);font-family:'DM Sans',sans-serif}header{background:linear-gradient(120deg,#061f36,#0b4665);color:white;padding:18px max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;color:white;text-decoration:none;font-weight:800}.mark{width:43px;height:43px;border:2px solid var(--gold);border-radius:50%;background:#fff;object-fit:contain;padding:3px}.brand small{display:block;color:#c6dceb;font-size:10px;letter-spacing:1.5px;margin-top:3px}.staff{color:white;text-decoration:none;border:1px solid #ffffff70;border-radius:99px;padding:10px 15px;font-size:12px;font-weight:700}.hero{background:linear-gradient(120deg,#0b4665,#126da7);color:white;padding:54px 20px 65px}.hero-inner{max-width:1000px;margin:auto}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:#b9e0f6}.hero h1{font:700 clamp(32px,5vw,48px) 'Playfair Display',serif;margin:12px 0}.hero p{max-width:650px;color:#e0eff8;line-height:1.7;margin:0;font-size:15px}.wrap{max-width:1000px;margin:-28px auto 60px;padding:0 18px}.layout{display:grid;grid-template-columns: minmax(0,1.45fr) minmax(240px,.75fr);gap:20px;align-items:start}.panel,.sidecard{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 35px #173b5510}.panel{padding:clamp(20px,4vw,34px)}.sidecard{padding:23px;margin-bottom:16px}.panel h2{font:700 25px 'Playfair Display',serif;margin:0 0 7px}.sub{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 25px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{margin-bottom:17px}.field.full{grid-column:1/-1}label{display:block;font-size:12px;font-weight:800;margin-bottom:7px;color:#294e68}input,select,textarea{width:100%;border:1px solid #cbdce8;border-radius:10px;padding:12px 13px;font:500 14px 'DM Sans',sans-serif;color:var(--ink);background:#fff;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #126da719}textarea{min-height:125px;resize:vertical}.hint{font-size:11px;color:var(--muted);margin-top:6px}.required{color:#b54747}.btn{border:0;background:var(--blue);color:white;border-radius:10px;padding:13px 20px;font-weight:800;font-size:13px;cursor:pointer}.btn:disabled{opacity:.5;cursor:not-allowed}.notice{background:#fff8e8;border:1px solid #f1dfb5;color:#72551b;border-radius:12px;padding:13px 15px;font-size:12px;line-height:1.6;margin:18px 0}.sidecard h3{margin:0 0 12px;font-size:15px}.steps{display:grid;gap:13px}.step{display:flex;gap:11px;font-size:12px;line-height:1.5;color:var(--muted)}.num{width:25px;height:25px;border-radius:50%;background:var(--pale);color:var(--blue);display:grid;place-items:center;font-weight:800;flex:0 0 25px}.sidecard p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}.status{display:inline-block;background:#fff2d8;color:#7c5b17;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:800;letter-spacing:.5px}footer{text-align:center;color:#7890a2;font-size:11px;padding:0 20px 30px}.message{display:none;margin-top:14px;padding:12px;border-radius:10px;background:#edf6fc;color:#174c70;font-size:12px;line-height:1.5}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}header{padding:14px 18px}.hero{padding:40px 20px 55px}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="./"><img class="mark" src="../assets/comfsm-logo.png" alt="COM-FSM logo" onerror="this.style.display='none'"><span>COM-FSM <small>STUDENT LIFE</small></span></a>
+<a class="staff" href="../admin.html">Staff / Admin Login</a>
+</header>
+<section class="hero"><div class="hero-inner"><div class="eyebrow">Student Engagement & Campus Life</div><h1>Student Life Request Portal</h1><p>Submit a request, activity proposal, or concern to the Student Life Office. Your submission will be reviewed by the appropriate campus staff.</p></div></section>
+<main class="wrap"><div class="layout">
+<section class="panel">
+<h2>Start a request</h2><p class="sub">Complete the information below. Fields marked with an asterisk are required.</p>
+<form id="request-form">
+<div class="grid">
+<div class="field"><label for="requestType">Request type <span class="required">*</span></label><select id="requestType" required><option value="">Choose a request type</option><option>Student Activity Proposal</option><option>Activity Funding Request</option><option>Club / Organization Request</option><option>Facility or Equipment Request</option><option>Student Concern or Complaint</option><option>Other Student Life Request</option></select></div>
+<div class="field"><label for="campus">Campus <span class="required">*</span></label><select id="campus" required><option value="">Select campus</option><option>National</option><option>Chuuk</option><option>Kosrae</option><option>Pohnpei</option><option>Yap</option><option>CTEC</option><option>FMI</option></select></div>
+<div class="field"><label for="name">Full name <span class="required">*</span></label><input id="name" autocomplete="name" required placeholder="Your full name"></div>
+<div class="field"><label for="email">Email address <span class="required">*</span></label><input id="email" type="email" autocomplete="email" required placeholder="name@example.com"></div>
+<div class="field"><label for="studentId">Student ID (if applicable)</label><input id="studentId" placeholder="Your student ID"></div>
+<div class="field"><label for="organization">Club / Organization</label><input id="organization" placeholder="Organization name, if applicable"></div>
+<div class="field full"><label for="subject">Request title <span class="required">*</span></label><input id="subject" required maxlength="140" placeholder="Briefly describe your request"></div>
+<div class="field full"><label for="details">Request details <span class="required">*</span></label><textarea id="details" required maxlength="5000" placeholder="Explain what you are requesting, why it is needed, and any relevant dates or details."></textarea><div class="hint">Please do not include passwords or sensitive personal information.</div></div>
+</div>
+<div class="notice"><strong>Submission service setup:</strong> This request form interface is being prepared. Online submission will be enabled after the shared Supabase request table and staff review permissions are verified.</div>
+<button class="btn" type="button" disabled>Online submission not yet enabled</button>
+<div class="message" id="message" role="status"></div>
+</form>
+</section>
+<aside>
+<div class="sidecard"><h3>What happens next?</h3><div class="steps"><div class="step"><span class="num">1</span><span>Complete the request form with accurate information.</span></div><div class="step"><span class="num">2</span><span>Student Life staff review and route the request to the appropriate office.</span></div><div class="step"><span class="num">3</span><span>Staff follow up using the contact information provided.</span></div></div></div>
+<div class="sidecard"><h3>Before you submit</h3><p>For activity proposals and funding requests, prepare your activity details, proposed date, expected participants, and supporting documents.</p></div>
+<div class="sidecard"><h3>Need assistance?</h3><p>Contact your campus Student Life Office for help choosing the correct request type or preparing your submission.</p></div>
+</aside>
+</div></main>
+<footer>College of Micronesia–FSM · Student Life · Student Request Portal</footer>
+</body></html>
